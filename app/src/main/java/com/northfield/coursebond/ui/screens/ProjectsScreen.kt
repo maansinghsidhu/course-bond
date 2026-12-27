@@ -1,8 +1,8 @@
 package com.northfield.coursebond.ui.screens
 
-import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import androidx.activity.compose.LocalActivity
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -57,7 +57,7 @@ fun ProjectsScreen(
     onAppAction: (AppAction) -> Unit,
 ) {
     val context = LocalContext.current
-    val activity = context as? Activity
+    val activity = LocalActivity.current
     var showNewWall by remember { mutableStateOf(false) }
 
     val jsonImporter =

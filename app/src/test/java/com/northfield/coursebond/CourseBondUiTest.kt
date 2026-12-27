@@ -6,7 +6,6 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performTextReplacement
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -20,7 +19,7 @@ class CourseBondUiTest {
     val composeRule = createAndroidComposeRule<MainActivity>()
 
     @Test
-    fun coldStartRendersStudioCanvasAndNavigatesAllTabs() {
+    fun fullStudioNavigationOpeningAndProPreviewFlow() {
         composeRule.waitUntil(timeoutMillis = 5_000) {
             composeRule.onAllNodesWithTag("course_elevation_canvas").fetchSemanticsNodes().isNotEmpty()
         }
@@ -30,24 +29,14 @@ class CourseBondUiTest {
 
         composeRule.onNodeWithTag("btn_ruler_course_up").performClick()
 
+        composeRule.onNodeWithTag("btn_add_opening").performScrollTo().performClick()
+        composeRule.onNodeWithTag("input_opening_label").assertIsDisplayed()
+        composeRule.onNodeWithTag("chip_opening_DOOR").performClick()
+        composeRule.onNodeWithTag("chip_bearing_8").performClick()
+        composeRule.onNodeWithTag("btn_save_opening").performClick()
+
         composeRule.onNodeWithTag("nav_SCHEDULE").performClick()
         composeRule.onNodeWithTag("val_schedule_units").assertIsDisplayed()
-
-        composeRule.onNodeWithTag("nav_INSPECTOR").performClick()
-        composeRule.onNodeWithTag("btn_unlock_inspector_pro").assertIsDisplayed()
-
-        composeRule.onNodeWithTag("nav_PROJECTS").performClick()
-        composeRule.onNodeWithTag("btn_new_wall").assertIsDisplayed()
-    }
-
-    @Test
-    fun openingDialogAndDebugProPreviewUnlockFlow() {
-        composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("btn_add_opening").fetchSemanticsNodes().isNotEmpty()
-        }
-        composeRule.onNodeWithTag("btn_add_opening").performScrollTo().performClick()
-        composeRule.onNodeWithTag("input_opening_label").performTextReplacement("Bay Door")
-        composeRule.onNodeWithTag("btn_save_opening").performClick()
 
         composeRule.onNodeWithTag("btn_header_tier_pill").performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
@@ -57,6 +46,7 @@ class CourseBondUiTest {
         composeRule.onNodeWithTag("btn_close_paywall").performClick()
 
         composeRule.onNodeWithTag("nav_PROJECTS").performClick()
+        composeRule.onNodeWithTag("btn_new_wall").assertIsDisplayed()
         composeRule.onNodeWithTag("switch_debug_pro_preview").performScrollTo().performClick()
 
         composeRule.onNodeWithTag("nav_INSPECTOR").performClick()
