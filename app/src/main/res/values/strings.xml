@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CourseBond</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_schedule">Schedule</string>
+    <string name="nav_inspector">Inspect</string>
+    <string name="nav_projects">Projects</string>
+
+    <string name="badge_free">Free</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="shortcut_cmu_short">CMU Wall</string>
+    <string name="shortcut_cmu_long">New 8-inch CMU Wall</string>
+    <string name="shortcut_inspect_short">Inspect Wall</string>
+    <string name="shortcut_inspect_long">AI Wall Bond Inspector</string>
+
+    <string name="widget_description">Active wall unit count and mortar batch mixing ratio</string>
+    <string name="widget_batch_ratio_label">Batch Ratio</string>
+
+    <string name="elevation_canvas_title">Course Elevation Studio</string>
+    <string name="elevation_canvas_subtitle">%1$d courses · %2$s joint · %3$s</string>
+    <string name="cd_elevation_canvas">%1$d courses, %2$s bond, %3$s mortar joint</string>
+    <string name="cd_zoom_in">Zoom in elevation</string>
+    <string name="cd_zoom_out">Zoom out elevation</string>
+    <string name="cd_zoom_reset">Reset elevation zoom</string>
+    <string name="cd_course_up">Add one masonry course</string>
+    <string name="cd_course_down">Remove one masonry course</string>
+    <string name="ruler_course_unit">Course</string>
+    <string name="legend_units">Units</string>
+    <string name="legend_grout_wire">Grout / Wire</string>
+    <string name="legend_lintel_bearing">Lintel Bearing</string>
+
+    <string name="empty_studio_title">No Active Masonry Wall</string>
+    <string name="empty_studio_body">Create a brick or CMU wall to inspect course bond geometry, mortar batches, and lintels offline.</string>
+    <string name="action_create_first_wall">Create First Wall</string>
+
+    <string name="kpi_units">Units</string>
+    <string name="kpi_units_sub">-%1$d cut · +%2$d waste</string>
+    <string name="kpi_mortar_bags">80lb Mortar</string>
+    <string name="kpi_mortar_sub">Type %1$s · %2$s</string>
+    <string name="kpi_grout_yd">Grout yd³</string>
+    <string name="kpi_grout_sub">%1$d cells</string>
+
+    <string name="split_live_batch_title">Live Mortar Batch &amp; Schedule</string>
+    <string name="split_mortar_summary">Type %1$s (%2$s): %3$d × 80-lb bags (%4$d × 70-lb)</string>
+    <string name="split_grout_wire_summary">Grout: %1$s yd³ · Wire: %2$d × 10-ft rolls</string>
+    <string name="action_view_full_schedule">Open Full Schedule &amp; Bid</string>
+
+    <string name="section_unit_and_bond">Masonry Unit &amp; Bond</string>
+    <string name="unit_modular_brick">Modular Brick</string>
+    <string name="unit_standard_brick">Standard Brick</string>
+    <string name="unit_queen_brick">Queen Brick</string>
+    <string name="unit_king_brick">King Brick</string>
+    <string name="unit_cmu_4">4\" CMU</string>
+    <string name="unit_cmu_6">6\" CMU</string>
+    <string name="unit_cmu_8">8\" CMU</string>
+    <string name="unit_cmu_12">12\" CMU</string>
+
+    <string name="label_bond_pattern">Bond Pattern</string>
+    <string name="bond_running">Running</string>
+    <string name="bond_stack">Stack</string>
+    <string name="bond_flemish">Flemish</string>
+
+    <string name="section_wall_dimensions">Dimensions &amp; Mortar Joint</string>
+    <string name="field_wall_length_ft">Length (ft)</string>
+    <string name="field_wall_height_ft">Height (ft)</string>
+    <string name="label_mortar_joint_and_type">Mortar Joint &amp; ASTM Type</string>
+
+    <string name="section_reinforcement_openings">Reinforcement &amp; Openings</string>
+    <string name="label_rebar_grout_spacing">Vertical Rebar Cell Grouting</string>
+    <string name="label_ladder_wire_toggle">Horizontal wire every 2nd course</string>
+    <string name="label_openings_count">Openings (%1$d)</string>
+    <string name="action_add_opening">Add Opening</string>
+    <string name="opening_lintel_line">%1$s · %2$d\" bearing · -%3$d units</string>
+    <string name="cd_remove_opening">Remove opening</string>
+
+    <string name="dialog_add_opening_title">Add Window or Door Opening</string>
+    <string name="field_opening_label">Opening Label</string>
+    <string name="field_width_ft">Width (ft)</string>
+    <string name="field_height_ft">Height (ft)</string>
+    <string name="field_sill_ft">Sill (ft)</string>
+    <string name="field_offset_ft">Left Offset (ft)</string>
+    <string name="field_lintel_bearing">Jamb Bearing per Side</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_close">Close</string>
+    <string name="action_retry">Retry</string>
+
+    <string name="dialog_new_wall_title">New Masonry Wall</string>
+    <string name="field_project_name">Project Name</string>
+    <string name="field_wall_name">Wall Elevation Name</string>
+    <string name="action_create_wall">Create Wall</string>
+
+    <string name="schedule_batch_title">Mortar Batch &amp; Unit Quantities</string>
+    <string name="schedule_units_order">Total Units to Order</string>
+    <string name="schedule_premixed_80">Premixed Mortar (80-lb)</string>
+    <string name="schedule_premixed_70">Premixed Mortar (70-lb)</string>
+    <string name="schedule_bulk_ratio_header">Bulk Mix Ratio · Type %1$s (%2$s)</string>
+    <string name="schedule_portland_lime">Portland (94-lb) / Lime (50-lb)</string>
+    <string name="schedule_mason_sand">Washed Mason Sand</string>
+
+    <string name="schedule_reinforcement_title">Structural Reinforcement &amp; Lintels</string>
+    <string name="schedule_grout_volume">Core Grout (%1$s)</string>
+    <string name="schedule_wire_rolls">Ladder/Truss Wire (10-ft)</string>
+
+    <string name="schedule_export_title">Brickyard Order Export</string>
+    <string name="action_copy_order">Copy Text</string>
+    <string name="action_export_csv">Share CSV</string>
+    <string name="action_export_json">Wall JSON</string>
+
+    <string name="schedule_mortar_matrix_title">ASTM Mortar Type Comparison</string>
+    <string name="pro_matrix_locked_body">Unlock Pro to compare Type M, S, N, and O bulk cement, lime, and sand quantities side by side.</string>
+    <string name="schedule_pro_bid_title">Branded Client PDF Bid</string>
+    <string name="pro_bid_locked_body">Unlock Pro to generate client-ready PDF masonry proposals with custom labor and scaffold rates.</string>
+    <string name="field_client_name">Client / Contractor Name</string>
+    <string name="field_labor_rate">Labor ($/sq ft)</string>
+    <string name="field_scaffold_fee">Scaffold ($ flat)</string>
+    <string name="bid_total_proposal">Proposal Total: %1$s</string>
+    <string name="action_generate_pdf_bid">Generate PDF Bid</string>
+    <string name="action_share_pdf">Share PDF</string>
+
+    <string name="inspector_title">AI Wall Bond &amp; Repointing Assessor</string>
+    <string name="inspector_subtitle">Pick a photo of an existing brick or CMU wall to classify bond pattern, unit size, and mortar repointing bags using Gemini 2.5 Flash.</string>
+    <string name="field_inspector_wall_label">Wall Location Label</string>
+    <string name="action_pick_wall_photo">Pick Wall Photo</string>
+    <string name="action_sample_wall">Sample Wall</string>
+    <string name="inspector_analyzing">Analyzing bond pattern and joint condition…</string>
+    <string name="inspector_repointing_line">Severity: %1$s · %2$d bags/100 sf · %3$s</string>
+    <string name="inspector_history_title">Saved Wall Inspections</string>
+    <string name="inspector_history_empty">No saved wall inspections yet. Pick a photo or run a sample wall scan.</string>
+
+    <string name="projects_vault_title">Multi-Wall Project Vault</string>
+    <string name="projects_vault_empty">No walls saved yet. Tap New Wall to start estimating.</string>
+    <string name="action_import_json">Import</string>
+    <string name="action_new_wall">New Wall</string>
+    <string name="cd_delete_wall">Delete wall</string>
+
+    <string name="presets_title">Custom Regional Unit Presets</string>
+    <string name="presets_locked_body">Save custom regional brick and architectural block dimensions with Pro.</string>
+    <string name="field_preset_name">Preset Name</string>
+    <string name="field_preset_len_in">Len (in)</string>
+    <string name="field_preset_height_in">Ht (in)</string>
+    <string name="action_save_preset">Save</string>
+
+    <string name="projects_cloud_sync_title">Crew Cloud Backup &amp; Sync</string>
+    <string name="cloud_sync_subtitle">Sign in optionally with Google to back up walls, custom unit presets, and inspection logs to your private cloud vault.</string>
+    <string name="cloud_signed_in_as">Signed in as %1$s</string>
+    <string name="action_google_sign_in">Sign in with Google</string>
+    <string name="action_sync_now">Sync Now</string>
+    <string name="action_sign_out">Sign Out</string>
+
+    <string name="settings_title">Studio Preferences</string>
+    <string name="settings_dynamic_color">Use Material You dynamic colors</string>
+    <string name="debug_pro_preview_title">Debug / Test Pro Preview</string>
+    <string name="debug_pro_preview_desc">Unlock Pro tools locally in debug builds for QA testing</string>
+    <string name="action_upgrade_pro">Upgrade to CourseBond Pro</string>
+    <string name="action_pro_active">CourseBond Pro Active</string>
+    <string name="action_unlock_pro">Unlock Pro</string>
+    <string name="action_privacy_policy">Privacy Policy</string>
+
+    <string name="paywall_title">CourseBond Pro</string>
+    <string name="paywall_subtitle">Commercial masonry estimating, AI wall inspection, PDF bids, and multi-device sync.</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash wall photo bond &amp; repointing estimator</string>
+    <string name="paywall_benefit_pdf">Client-ready branded PDF masonry bids &amp; lintel schedules</string>
+    <string name="paywall_benefit_sync">Private crew cloud backup &amp; custom unit presets</string>
+    <string name="paywall_benefit_matrix">ASTM Type M / S / N / O bulk mortar comparison matrix</string>
+    <string name="paywall_pending_notice">A Google Play purchase is pending confirmation and will unlock automatically once settled.</string>
+    <string name="plan_yearly_title">Annual Pro</string>
+    <string name="plan_yearly_desc">Full masonry studio &amp; cloud sync</string>
+    <string name="plan_best_value">Best Value</string>
+    <string name="plan_monthly_title">Monthly Pro</string>
+    <string name="plan_monthly_desc">Flexible month-to-month access</string>
+    <string name="plan_lifetime_title">Lifetime Pro</string>
+    <string name="plan_lifetime_desc">One-time unlock, no recurring fees</string>
+    <string name="action_restore_purchases">Restore Purchases</string>
+</resources>

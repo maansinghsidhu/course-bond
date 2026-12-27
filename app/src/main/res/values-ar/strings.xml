@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" translatable="false">CourseBond</string>
+    <string name="nav_studio">الاستوديو</string>
+    <string name="nav_schedule">الجدول</string>
+    <string name="nav_inspector">الفحص</string>
+    <string name="nav_projects">المشاريع</string>
+
+    <string name="badge_free">مجاني</string>
+    <string name="badge_pro">احترافي</string>
+
+    <string name="shortcut_cmu_short">جدار بلك</string>
+    <string name="shortcut_cmu_long">جدار بلك خرساني جديد مقاس 20 سم</string>
+    <string name="shortcut_inspect_short">فحص الجدار</string>
+    <string name="shortcut_inspect_long">فاحص رباط الجدار بالذكاء الاصطناعي</string>
+
+    <string name="widget_description">عدد وحدات الجدار النشطة ونسبة خلط الملاط</string>
+    <string name="widget_batch_ratio_label">نسبة الخلطة</string>
+
+    <string name="elevation_canvas_title">استوديو ارتفاع المداميك</string>
+    <string name="elevation_canvas_subtitle">%1$d مدماك · %2$s لحام · %3$s</string>
+    <string name="cd_elevation_canvas">%1$d مدماك، رباط %2$s، لحام ملاط %3$s</string>
+    <string name="cd_zoom_in">تكبير الارتفاع</string>
+    <string name="cd_zoom_out">تصغير الارتفاع</string>
+    <string name="cd_zoom_reset">إعادة ضبط تكبير الارتفاع</string>
+    <string name="cd_course_up">إضافة مدماك بناء واحد</string>
+    <string name="cd_course_down">إزالة مدماك بناء واحد</string>
+    <string name="ruler_course_unit">مدماك</string>
+    <string name="legend_units">الوحدات</string>
+    <string name="legend_grout_wire">ملاط الحشو / سلك التسليح</string>
+    <string name="legend_lintel_bearing">ركيزة عتبة النوافذ</string>
+
+    <string name="empty_studio_title">لا يوجد جدار بناء نشط</string>
+    <string name="empty_studio_body">أنشئ جداراً من الطوب أو البلك لفحص هندسة رباط المداميك، خلطات الملاط، والأعتاب بلا إنترنت.</string>
+    <string name="action_create_first_wall">إنشاء الجدار الأول</string>
+
+    <string name="kpi_units">الوحدات</string>
+    <string name="kpi_units_sub">-%1$d قص · +%2$d هالك</string>
+    <string name="kpi_mortar_bags">ملاط 40 كجم</string>
+    <string name="kpi_mortar_sub">نوع %1$s · %2$s</string>
+    <string name="kpi_grout_yd">ملاط حشو ياردة مكعبة</string>
+    <string name="kpi_grout_sub">%1$d خلايا</string>
+
+    <string name="split_live_batch_title">خلطة الملاط المباشرة والجدول</string>
+    <string name="split_mortar_summary">نوع %1$s (%2$s): %3$d × أكياس 40-كجم (%4$d × 30-كجم)</string>
+    <string name="split_grout_wire_summary">ملاط الحشو: %1$s yd³ · السلك: %2$d × رول بطول 3 متر</string>
+    <string name="action_view_full_schedule">فتح الجدول الكامل وعرض السعر</string>
+
+    <string name="section_unit_and_bond">وحدة البناء والرباط</string>
+    <string name="unit_modular_brick">طوب معماري</string>
+    <string name="unit_standard_brick">طوب قياسي</string>
+    <string name="unit_queen_brick">طوب كوين</string>
+    <string name="unit_king_brick">طوب كينج</string>
+    <string name="unit_cmu_4">بلك 10 سم</string>
+    <string name="unit_cmu_6">بلك 15 سم</string>
+    <string name="unit_cmu_8">بلك 20 سم</string>
+    <string name="unit_cmu_12">بلك 30 سم</string>
+
+    <string name="label_bond_pattern">نمط الرباط</string>
+    <string name="bond_running">رباط متلاحق (Running)</string>
+    <string name="bond_stack">رباط متطابق (Stack)</string>
+    <string name="bond_flemish">رباط فلمنكي (Flemish)</string>
+
+    <string name="section_wall_dimensions">الأبعاد ولحام الملاط</string>
+    <string name="field_wall_length_ft">الطول (قدم)</string>
+    <string name="field_wall_height_ft">الارتفاع (قدم)</string>
+    <string name="label_mortar_joint_and_type">لحام الملاط ونوع ASTM</string>
+
+    <string name="section_reinforcement_openings">التسليح والفتحات</string>
+    <string name="label_rebar_grout_spacing">حشو خلايا حديد التسليح الرأسي</string>
+    <string name="label_ladder_wire_toggle">سلك أفقي كل مدماكين</string>
+    <string name="label_openings_count">الفتحات (%1$d)</string>
+    <string name="action_add_opening">إضافة فتحة</string>
+    <string name="opening_lintel_line">%1$s · ارتكاز %2$d بوصة · -%3$d وحدة</string>
+    <string name="cd_remove_opening">إزالة الفتحة</string>
+
+    <string name="dialog_add_opening_title">إضافة فتحة نافذة أو باب</string>
+    <string name="field_opening_label">تسمية الفتحة</string>
+    <string name="field_width_ft">العرض (قدم)</string>
+    <string name="field_height_ft">الارتفاع (قدم)</string>
+    <string name="field_sill_ft">منسوب عتبة النافذة (قدم)</string>
+    <string name="field_offset_ft">الإزاحة اليسرى (قدم)</string>
+    <string name="field_lintel_bearing">ارتكاز العتبة لكل جانب</string>
+    <string name="action_cancel">إلغاء</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_retry">إعادة المحاولة</string>
+
+    <string name="dialog_new_wall_title">جدار بناء جديد</string>
+    <string name="field_project_name">اسم المشروع</string>
+    <string name="field_wall_name">اسم واجهة الجدار</string>
+    <string name="action_create_wall">إنشاء الجدار</string>
+
+    <string name="schedule_batch_title">خلطة الملاط وكميات الوحدات</string>
+    <string name="schedule_units_order">إجمالي الوحدات المطلوبة للطلب</string>
+    <string name="schedule_premixed_80">ملاط جاهز (40 كجم)</string>
+    <string name="schedule_premixed_70">ملاط جاهز (30 كجم)</string>
+    <string name="schedule_bulk_ratio_header">نسبة الخلط السائب · نوع %1$s (%2$s)</string>
+    <string name="schedule_portland_lime">أسمنت بورتلاند (50 كجم) / نورة (25 كجم)</string>
+    <string name="schedule_mason_sand">رمل بنائين مغسول</string>
+
+    <string name="schedule_reinforcement_title">التسليح الإنشائي والأعتاب</string>
+    <string name="schedule_grout_volume">ملاط حشو النوى (%1$s)</string>
+    <string name="schedule_wire_rolls">أسلاك تسليح أفقية (3 متر)</string>
+
+    <string name="schedule_export_title">تصدير طلبية مواد البناء</string>
+    <string name="action_copy_order">نسخ النص</string>
+    <string name="action_export_csv">مشاركة ملف CSV</string>
+    <string name="action_export_json">ملف JSON للجدار</string>
+
+    <string name="schedule_mortar_matrix_title">مقارنة أنواع ملاط ASTM</string>
+    <string name="pro_matrix_locked_body">قم بترقية النسخة الاحترافية للمقارنة جنباً إلى جنب بين كميات الأسمنت السائب والجير والرمال للأنواع M، S، N، و O.</string>
+    <string name="schedule_pro_bid_title">عرض سعر PDF احترافي للعميل</string>
+    <string name="pro_bid_locked_body">افتح النسخة الاحترافية لإنشاء عروض أسعار أعمال الطوب بصيغة PDF جاهزة للعملاء مع معدلات أجور العمالة والسقالات المخصصة.</string>
+    <string name="field_client_name">اسم العميل / المقاول</string>
+    <string name="field_labor_rate">أجور العمالة ($/قدم مربع)</string>
+    <string name="field_scaffold_fee">تكلفة السقالات (مبلغ مقطوع $)</string>
+    <string name="bid_total_proposal">إجمالي عرض السعر: %1$s</string>
+    <string name="action_generate_pdf_bid">إنشاء عرض سعر PDF</string>
+    <string name="action_share_pdf">مشاركة ملف PDF</string>
+
+    <string name="inspector_title">فاحص رباط الجدران والملاط بالذكاء الاصطناعي</string>
+    <string name="inspector_subtitle">التقط أو اختر صورة لجدار طوب או بلك موجود لتصنيف نمط الرباط، حجم الوحدات، وتقدير أكياس الملاط اللازمة للترميم باستخدام Gemini 2.5 Flash.</string>
+    <string name="field_inspector_wall_label">تسمية موقع الجدار</string>
+    <string name="action_pick_wall_photo">اختيار صورة الجدار</string>
+    <string name="action_sample_wall">جدار تجريبي</string>
+    <string name="inspector_analyzing">جاري تحليل نمط الرباط وحالة المفاصل…</string>
+    <string name="inspector_repointing_line">درجة التالف: %1$s · %2$d أكياس/100 قدم مربع · %3$s</string>
+    <string name="inspector_history_title">فحوصات الجدران المحفوظة</string>
+    <string name="inspector_history_empty">لا توجد فحوصات جدران محفوظة بعد. اختر صورة أو قم بتشغيل فحص جدار تجريبي.</string>
+
+    <string name="projects_vault_title">خزنة مشاريع الجدران المتعددة</string>
+    <string name="projects_vault_empty">لم يتم حفظ أي جدران بعد. انقر على جدار جديد لبدء التقدير.</string>
+    <string name="action_import_json">استيراد</string>
+    <string name="action_new_wall">جدار جديد</string>
+    <string name="cd_delete_wall">حذف الجدار</string>
+
+    <string name="presets_title">الإعدادات المسبقة للوحدات الإقليمية</string>
+    <string name="presets_locked_body">احفظ أبعاد الطوب الإقليمية والكتل المعمارية المخصصة مع النسخة الاحترافية.</string>
+    <string name="field_preset_name">اسم الإعداد المسبق</string>
+    <string name="field_preset_len_in">الطول (بوصة)</string>
+    <string name="field_preset_height_in">الارتفاع (بوصة)</string>
+    <string name="action_save_preset">حفظ</string>
+
+    <string name="projects_cloud_sync_title">نسخ احتياطي ومزامنة سحابية للفريق</string>
+    <string name="cloud_sync_subtitle">سجل الدخول اختيارياً باستخدام Google لعمل نسخ احتياطي للجدران، إعدادات الوحدات المخصصة، وسجلات الفحص إلى خزنتك السحابية الخاصة.</string>
+    <string name="cloud_signed_in_as">تم تسجيل الدخول باسم %1$s</string>
+    <string name="action_google_sign_in">تسجيل الدخول باستخدام Google</string>
+    <string name="action_sync_now">المزامنة الآن</string>
+    <string name="action_sign_out">تسجيل الخروج</string>
+
+    <string name="settings_title">تفضيلات الاستوديو</string>
+    <string name="settings_dynamic_color">استخدام ألوان Material You الديناميكية</string>
+    <string name="debug_pro_preview_title">تصحيح / اختبار معاينة النسخة الاحترافية</string>
+    <string name="debug_pro_preview_desc">افتح أدوات النسخة الاحترافية محلياً في إصدارات التصحيح لاختبار الجودة</string>
+    <string name="action_upgrade_pro">الترقية إلى CourseBond Pro</string>
+    <string name="action_pro_active">CourseBond Pro مفعل</string>
+    <string name="action_unlock_pro">فتح النسخة الاحترافية</string>
+    <string name="action_privacy_policy">سياسة الخصوصية</string>
+
+    <string name="paywall_title">CourseBond Pro</string>
+    <string name="paywall_subtitle">تقديرات أعمال البناء التجارية، فحص الجدران بالذكاء الاصطناعي، عروض أسعار PDF، والمزامنة بين الأجهزة.</string>
+    <string name="paywall_benefit_ai">مقدر رباط الجدران وصيانة الملاط عبر Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_pdf">عروض أسعار أعمال طوب بصيغة PDF احترافية ومخصصة للعملاء</string>
+    <string name="paywall_benefit_sync">نسخ احتياطي سحابي خاص للفريق وإعدادات وحدات مخصصة</string>
+    <string name="paywall_benefit_matrix">مصفوفة مقارنة الملاط السائب حسب معيار ASTM لأنواع M / S / N / O</string>
+    <string name="paywall_pending_notice">عملية الشراء عبر Google Play في انتظار التأكيد وسيتم فتح الميزات تلقائياً بمجمل الاكتمال.</string>
+    <string name="plan_yearly_title">الاشتراك السنوي الاحترافي</string>
+    <string name="plan_yearly_desc">استوديو البناء الكامل ومزامنة السحابة</string>
+    <string name="plan_best_value">القيمة الأفضل</string>
+    <string name="plan_monthly_title">الاشتراك الشهري الاحترافي</string>
+    <string name="plan_monthly_desc">وصول مرن شهر بشهر</string>
+    <string name="plan_lifetime_title">الاشتراك الدائم الاحترافي</string>
+    <string name="plan_lifetime_desc">فتح لمرة واحدة بدون رسوم متكررة</string>
+    <string name="action_restore_purchases">استعادة المشتريات</string>
+</resources>

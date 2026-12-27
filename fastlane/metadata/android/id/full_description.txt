@@ -1,0 +1,16 @@
+CourseBond adalah kalkulator lajur pasangan struktural offline yang dibuat untuk tukang batu, mandor, dan estimator.
+
+Studio Elevasi Lajur Interaktif:
+• Hitung kebutuhan bata Moduler, Standar, Queen, King atau blok CMU 4\", 6\", 8\", dan 12\" dengan geometri siar mortar 3/8\" (atau 1/4\" / 1/2\") yang akurat.
+• Visualisasikan ikatan Running, Stack, dan Flemish secara langsung pada kanvas elevasi yang dapat diperbesar dengan bukaan jendela dan pintu ketuk-untuk-inspeksi.
+• Ukur lintel sudut baja, pracetak, atau balok pengikat dengan tumpuan kusen 4\" hingga 8\" dan potongan unit otomatis.
+• Hitung sak mortar premix 70-lb/80-lb Tipe M, S, N, dan O ditambah rasio semen Portland curah, kapur, dan pasir pasang.
+• Perkirakan kubik yard grout isi-inti CMU bertulang (16\", 24\", 32\", 48\" O.C. atau padat) dan rol kawat tangga/truss horizontal 10-ft.
+• Geser tinggi dinding berdasarkan kenaikan lajur persis dengan Penggaris Lajur Detent Haptik, lihat rasio panel terbagi pada tablet/perangkat lipat, dan pin Widget Glans Adukan Mortar ke layar beranda Anda.
+• Ekspor pesanan toko material bersih sebagai CSV, JSON, atau teks biasa tanpa iklan dan tanpa pendaftaran wajib.
+
+CourseBond Pro (Peningkatan Opsional):
+• Inspektur Foto Dinding Gemini 2.5 Flash melalui Pemilih Foto tanpa izin untuk mengklasifikasikan pola ikatan dan sak mortar perbaikan.
+• Proposal pasangan bata PDF bermerek siap-klien dengan tarif tukang dan perancah khusus.
+• Matriks perbandingan mortar curah ASTM Tipe M/S/N/O dan prasetel unit regional kustom.
+• Pencadangan dan sinkronisasi cloud multi-perangkat pribadi melalui Masuk dengan Google opsional.

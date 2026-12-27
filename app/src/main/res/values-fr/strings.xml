@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CourseBond</string>
+    <string name="nav_studio">Atelier</string>
+    <string name="nav_schedule">Métré</string>
+    <string name="nav_inspector">Inspecter</string>
+    <string name="nav_projects">Ouvrages</string>
+
+    <string name="badge_free">Gratuit</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="shortcut_cmu_short">Mur en parpaings</string>
+    <string name="shortcut_cmu_long">Nouveau mur de parpaings de 20 cm</string>
+    <string name="shortcut_inspect_short">Inspecter mur</string>
+    <string name="shortcut_inspect_long">Inspecteur IA d\'appareillage et joints</string>
+
+    <string name="widget_description">Nombre d\'éléments actifs et dosage du mortier</string>
+    <string name="widget_batch_ratio_label">Dosage du gâchage</string>
+
+    <string name="elevation_canvas_title">Atelier d\'Élévation de Maçonnerie</string>
+    <string name="elevation_canvas_subtitle">%1$d rangs · joint %2$s · %3$s</string>
+    <string name="cd_elevation_canvas">%1$d rangs, appareillage %2$s, joint de mortier %3$s</string>
+    <string name="cd_zoom_in">Zoom avant sur l\'élévation</string>
+    <string name="cd_zoom_out">Zoom arrière sur l\'élévation</string>
+    <string name="cd_zoom_reset">Réinitialiser le zoom</string>
+    <string name="cd_course_up">Ajouter un rang de maçonnerie</string>
+    <string name="cd_course_down">Retirer un rang de maçonnerie</string>
+    <string name="ruler_course_unit">Rang</string>
+    <string name="legend_units">Éléments</string>
+    <string name="legend_grout_wire">Béton de remplissage / Treillis</string>
+    <string name="legend_lintel_bearing">Appui de linteau</string>
+
+    <string name="empty_studio_title">Aucun Mur Actif</string>
+    <string name="empty_studio_body">Créez un mur en briques ou en parpaings pour estimer les rangs, les gâchées de mortier et les linteaux hors ligne.</string>
+    <string name="action_create_first_wall">Créer un premier mur</string>
+
+    <string name="kpi_units">Éléments</string>
+    <string name="kpi_units_sub">-%1$d coupes · +%2$d chutes</string>
+    <string name="kpi_mortar_bags">Mortier 35kg</string>
+    <string name="kpi_mortar_sub">Type %1$s · %2$s</string>
+    <string name="kpi_grout_yd">Béton alvéoles m³</string>
+    <string name="kpi_grout_sub">%1$d alvéoles</string>
+
+    <string name="split_live_batch_title">Gâchée Active et Métré</string>
+    <string name="split_mortar_summary">Type %1$s (%2$s) : %3$d sacs de 35 kg</string>
+    <string name="split_grout_wire_summary">Remplissage : %1$s m³ · Treillis : %2$d rouleaux de 3 m</string>
+    <string name="action_view_full_schedule">Ouvrir le Métré Complet et Devis</string>
+
+    <string name="section_unit_and_bond">Élément de Maçonnerie &amp; Appareillage</string>
+    <string name="unit_modular_brick">Brique Modulaire</string>
+    <string name="unit_standard_brick">Brique Standard</string>
+    <string name="unit_queen_brick">Brique Queen</string>
+    <string name="unit_king_brick">Brique King</string>
+    <string name="unit_cmu_4">Parpaing 10 cm</string>
+    <string name="unit_cmu_6">Parpaing 15 cm</string>
+    <string name="unit_cmu_8">Parpaing 20 cm</string>
+    <string name="unit_cmu_12">Parpaing 30 cm</string>
+
+    <string name="label_bond_pattern">Type d\'Appareillage</string>
+    <string name="bond_running">En panaché (Panne)</string>
+    <string name="bond_stack">Joints continus (Pile)</string>
+    <string name="bond_flemish">Appareillage Flamand</string>
+
+    <string name="section_wall_dimensions">Dimensions et Épaisseur de Joint</string>
+    <string name="field_wall_length_ft">Longueur (m)</string>
+    <string name="field_wall_height_ft">Hauteur (m)</string>
+    <string name="label_mortar_joint_and_type">Joint de mortier &amp; Type ASTM</string>
+
+    <string name="section_reinforcement_openings">Armatures &amp; Baies</string>
+    <string name="label_rebar_grout_spacing">Remplissage armé des alvéoles</string>
+    <string name="label_ladder_wire_toggle">Treillis d\'assise tous les 2 rangs</string>
+    <string name="label_openings_count">Baies (%1$d)</string>
+    <string name="action_add_opening">Ajouter une Baie</string>
+    <string name="opening_lintel_line">%1$s · appui %2$d\" · -%3$d unités</string>
+    <string name="cd_remove_opening">Supprimer la baie</string>
+
+    <string name="dialog_add_opening_title">Ajouter une Fenêtre ou une Porte</string>
+    <string name="field_opening_label">Libellé de la Baie</string>
+    <string name="field_width_ft">Largeur</string>
+    <string name="field_height_ft">Hauteur</string>
+    <string name="field_sill_ft">Appui (Seuil)</string>
+    <string name="field_offset_ft">Décalage Gauche</string>
+    <string name="field_lintel_bearing">Portée d\'appui par tableau</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_close">Fermer</string>
+    <string name="action_retry">Réessayer</string>
+
+    <string name="dialog_new_wall_title">Nouveau Mur en Maçonnerie</string>
+    <string name="field_project_name">Nom du Chantier</string>
+    <string name="field_wall_name">Nom de l\'Élévation</string>
+    <string name="action_create_wall">Créer le Mur</string>
+
+    <string name="schedule_batch_title">Gâchée de Mortier &amp; Quantités</string>
+    <string name="schedule_units_order">Total des Éléments à Commander</string>
+    <string name="schedule_premixed_80">Mortier Prémélangé (35 kg)</string>
+    <string name="schedule_premixed_70">Mortier Prémélangé (30 kg)</string>
+    <string name="schedule_bulk_ratio_header">Dosage sur Chantier · Type %1$s (%2$s)</string>
+    <string name="schedule_portland_lime">Ciment Portland / Chaux</string>
+    <string name="schedule_mason_sand">Sable à Maçonner Lavé</string>
+
+    <string name="schedule_reinforcement_title">Armatures &amp; Linteaux</string>
+    <string name="schedule_grout_volume">Béton de Remplissage (%1$s)</string>
+    <string name="schedule_wire_rolls">Treillis d\'assise (3 m)</string>
+
+    <string name="schedule_export_title">Exportation Commande Négociant</string>
+    <string name="action_copy_order">Copier le Texte</string>
+    <string name="action_export_csv">Partager en CSV</string>
+    <string name="action_export_json">JSON du Mur</string>
+
+    <string name="schedule_mortar_matrix_title">Comparatif des Mortiers ASTM</string>
+    <string name="pro_matrix_locked_body">Débloquez Pro pour comparer les dosages de ciment, chaux et sable pour les types M, S, N et O côte à côte.</string>
+    <string name="schedule_pro_bid_title">Devis Client Professionnel en PDF</string>
+    <string name="pro_bid_locked_body">Débloquez Pro pour générer des propositions de maçonnerie prêtes pour le client avec tarifs de pose et d\'échafaudage.</string>
+    <string name="field_client_name">Nom du Client / Entrepreneur</string>
+    <string name="field_labor_rate">Main-d\'œuvre ($ / m²)</string>
+    <string name="field_scaffold_fee">Échafaudage ($ forfait)</string>
+    <string name="bid_total_proposal">Total de la Proposition : %1$s</string>
+    <string name="action_generate_pdf_bid">Générer le Devis PDF</string>
+    <string name="action_share_pdf">Partager le PDF</string>
+
+    <string name="inspector_title">Évaluateur IA d\'Appareillage et de Repointoiement</string>
+    <string name="inspector_subtitle">Sélectionnez la photo d\'un mur existant en briques ou parpaings pour classifier l\'appareillage, le type d\'élément et les besoins en repointoiement avec Gemini 2.5 Flash.</string>
+    <string name="field_inspector_wall_label">Emplacement du Mur</string>
+    <string name="action_pick_wall_photo">Choisir une Photo de Mur</string>
+    <string name="action_sample_wall">Mur Témoin</string>
+    <string name="inspector_analyzing">Analyse de l\'appareillage et des joints…</string>
+    <string name="inspector_repointing_line">Dégradation : %1$s · %2$d sacs/100 m² · %3$s</string>
+    <string name="inspector_history_title">Inspections Enregistrées</string>
+    <string name="inspector_history_empty">Aucune inspection enregistrée. Choisissez une photo ou lancez un scan témoin.</string>
+
+    <string name="projects_vault_title">Coffre-fort des Ouvrages</string>
+    <string name="projects_vault_empty">Aucun mur enregistré. Appuyez sur Nouveau Mur pour commencer l\'estimation.</string>
+    <string name="action_import_json">Importer</string>
+    <string name="action_new_wall">Nouveau Mur</string>
+    <string name="cd_delete_wall">Supprimer le mur</string>
+
+    <string name="presets_title">Formats Régionaux Personnalisés</string>
+    <string name="presets_locked_body">Enregistrez des dimensions de briques et blocs locaux personnalisés avec Pro.</string>
+    <string name="field_preset_name">Nom du Format</string>
+    <string name="field_preset_len_in">Longueur (cm)</string>
+    <string name="field_preset_height_in">Hauteur (cm)</string>
+    <string name="action_save_preset">Enregistrer</string>
+
+    <string name="projects_cloud_sync_title">Sauvegarde Cloud &amp; Synchronisation</string>
+    <string name="cloud_sync_subtitle">Connectez-vous optionnellement avec Google pour sauvegarder vos murs, formats personnalisés et journaux d\'inspection dans votre coffre cloud privé.</string>
+    <string name="cloud_signed_in_as">Connecté en tant que %1$s</string>
+    <string name="action_google_sign_in">Se connecter avec Google</string>
+    <string name="action_sync_now">Synchroniser</string>
+    <string name="action_sign_out">Se déconnecter</string>
+
+    <string name="settings_title">Préférences de l\'Atelier</string>
+    <string name="settings_dynamic_color">Utiliser les couleurs dynamiques Material You</string>
+    <string name="debug_pro_preview_title">Déboguer / Tester la Vision Pro</string>
+    <string name="debug_pro_preview_desc">Débloquez les outils Pro localement en version de debug pour vos tests QA</string>
+    <string name="action_upgrade_pro">Passer à CourseBond Pro</string>
+    <string name="action_pro_active">CourseBond Pro Actif</string>
+    <string name="action_unlock_pro">Débloquer Pro</string>
+    <string name="action_privacy_policy">Politique de Confidentialité</string>
+
+    <string name="paywall_title">CourseBond Pro</string>
+    <string name="paywall_subtitle">Métré de maçonnerie commerciale, inspection de mur par IA, devis PDF et synchronisation cloud.</string>
+    <string name="paywall_benefit_ai">Estimateur d\'appareillage et de repointoiement par IA (Gemini 2.5 Flash)</string>
+    <string name="paywall_benefit_pdf">Devis professionnels de maçonnerie en PDF avec métré de linteaux</string>
+    <string name="paywall_benefit_sync">Sauvegarde cloud d\'équipe et formats d\'éléments personnalisés</string>
+    <string name="paywall_benefit_matrix">Matrice comparative des mortiers ASTM M, S, N et O</string>
+    <string name="paywall_pending_notice">Un achat Google Play est en attente de confirmation et se débloquera automatiquement.</string>
+    <string name="plan_yearly_title">Pro Annuel</string>
+    <string name="plan_yearly_desc">Atelier maçonnerie complet &amp; cloud</string>
+    <string name="plan_best_value">Meilleure Offre</string>
+    <string name="plan_monthly_title">Pro Mensuel</string>
+    <string name="plan_monthly_desc">Accès mensuel flexible</string>
+    <string name="plan_lifetime_title">Pro à Vie</string>
+    <string name="plan_lifetime_desc">Achat unique, sans abonnement</string>
+    <string name="action_restore_purchases">Restaurer les Achats</string>
+</resources>

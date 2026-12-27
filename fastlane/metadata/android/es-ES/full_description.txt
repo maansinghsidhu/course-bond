@@ -1,0 +1,15 @@
+CourseBond es la aplicación offline definitiva para maestros albañiles, aparejadores y estimadores de obra de fábrica.
+
+Calcula con precisión milimétrica ladrillos modulares, estándar, King, Queen o bloques de hormigón (CMU) de 10, 15, 20 o 30 cm considerando juntas de mortero exactas (10 mm / 3/8"). Visualiza alzados interactivos en directo con aparejos a soga, a hueso y flamencos, añade huecos de puertas y ventanas, calcula dinteles con apoyos en jambas y obtén los sacos exactos de mortero premezclado o dosificaciones en obra de cemento, cal y arena.
+
+Funciones clave de CourseBond:
+• Estudio de alzado interactivo con zoom y regla de hiladas con detención háptica.
+• Cálculo automático de sacos de mortero (tipo ASTM M, S, N, O) y hormigón de relleno de celdas.
+• Exportación de pedidos para almacén en CSV, texto plano o JSON.
+• Versión 100% offline sin anuncios ni registros obligatorios.
+
+Funciones Pro opcionales:
+• Inspector IA de muros por foto con Gemini 2.5 Flash para clasificar aparejos y daños en juntas.
+• Generación de presupuestos profesionales en PDF para clientes con tarifas de mano de obra y andamios.
+• Sincronización en la nube encriptada y formatos regionales personalizados.
+• Matriz comparativa de morteros ASTM.

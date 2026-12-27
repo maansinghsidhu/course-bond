@@ -1,0 +1,1 @@
+Calcula hiladas de fábrica, mortero y dinteles para obra de ladrillo y bloque.

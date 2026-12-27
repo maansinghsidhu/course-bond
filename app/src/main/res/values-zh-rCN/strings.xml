@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CourseBond</string>
+    <string name="nav_studio">工作室</string>
+    <string name="nav_schedule">预算表</string>
+    <string name="nav_inspector">墙体检测</string>
+    <string name="nav_projects">工程档案</string>
+
+    <string name="badge_free">免费版</string>
+    <string name="badge_pro">专业版</string>
+
+    <string name="shortcut_cmu_short">砌块墙</string>
+    <string name="shortcut_cmu_long">新建 8英寸混凝土砌块墙</string>
+    <string name="shortcut_inspect_short">检测墙体</string>
+    <string name="shortcut_inspect_long">AI 墙面砌筑与勾缝检测器</string>
+
+    <string name="widget_description">活动砌块数量与砂浆拌合配比</string>
+    <string name="widget_batch_ratio_label">拌合比率</string>
+
+    <string name="elevation_canvas_title">皮数杆立面工作室</string>
+    <string name="elevation_canvas_subtitle">%1$d 皮 · 灰缝 %2$s · %3$s</string>
+    <string name="cd_elevation_canvas">%1$d 皮高度，%2$s 组砌方式，%3$s 水平灰缝</string>
+    <string name="cd_zoom_in">放大立面</string>
+    <string name="cd_zoom_out">缩小立面</string>
+    <string name="cd_zoom_reset">重置立面缩放</string>
+    <string name="cd_course_up">增加一皮砌体</string>
+    <string name="cd_course_down">减少一皮砌体</string>
+    <string name="ruler_course_unit">皮</string>
+    <string name="legend_units">砌块数</string>
+    <string name="legend_grout_wire">灌孔混凝土 / 拉结筋</string>
+    <string name="legend_lintel_bearing">过梁支承长</string>
+
+    <string name="empty_studio_title">尚无活动砌体墙</string>
+    <string name="empty_studio_body">创建砖墙或砌块墙，离线核算皮数几何、砂浆拌合量及过梁配置。</string>
+    <string name="action_create_first_wall">创建首面墙体</string>
+
+    <string name="kpi_units">砌块数量</string>
+    <string name="kpi_units_sub">-%1$d 裁割 · +%2$d 损耗</string>
+    <string name="kpi_mortar_bags">砂浆 40kg包</string>
+    <string name="kpi_mortar_sub">标号 %1$s · %2$s</string>
+    <string name="kpi_grout_yd">灌孔细石砼 yd³</string>
+    <string name="kpi_grout_sub">%1$d 核心孔</string>
+
+    <string name="split_live_batch_title">现场砂浆拌合与用料明细</string>
+    <string name="split_mortar_summary">标号 %1$s (%2$s): %3$d 包(40kg) (%4$d 包30kg)</string>
+    <string name="split_grout_wire_summary">灌孔: %1$s yd³ · 拉结网片: %2$d × 3米卷</string>
+    <string name="action_view_full_schedule">打开完整明细与报价单</string>
+
+    <string name="section_unit_and_bond">砌块规格与组砌方式</string>
+    <string name="unit_modular_brick">模数砖</string>
+    <string name="unit_standard_brick">标准红砖</string>
+    <string name="unit_queen_brick">皇后砖</string>
+    <string name="unit_king_brick">国王砖</string>
+    <string name="unit_cmu_4">4英寸 CMU砌块</string>
+    <string name="unit_cmu_6">6英寸 CMU砌块</string>
+    <string name="unit_cmu_8">8英寸 CMU砌块</string>
+    <string name="unit_cmu_12">12英寸 CMU砌块</string>
+
+    <string name="label_bond_pattern">组砌样式</string>
+    <string name="bond_running">全顺式 (Running)</string>
+    <string name="bond_stack">对缝式 (Stack)</string>
+    <string name="bond_flemish">十字 Flemish</string>
+
+    <string name="section_wall_dimensions">尺寸与水平灰缝</string>
+    <string name="field_wall_length_ft">长度 (英尺)</string>
+    <string name="field_wall_height_ft">高度 (英尺)</string>
+    <string name="label_mortar_joint_and_type">水平灰缝厚度 &amp; ASTM 标号</string>
+
+    <string name="section_reinforcement_openings">构造配筋与门窗洞口</string>
+    <string name="label_rebar_grout_spacing">竖向钢筋孔灌浆间距</string>
+    <string name="label_ladder_wire_toggle">每两皮设置水平拉结筋</string>
+    <string name="label_openings_count">洞口 (%1$d)</string>
+    <string name="action_add_opening">添加门窗洞口</string>
+    <string name="opening_lintel_line">%1$s · 支承 %2$d\" · -%3$d块</string>
+    <string name="cd_remove_opening">移除洞口</string>
+
+    <string name="dialog_add_opening_title">添加门窗洞口</string>
+    <string name="field_opening_label">洞口名称</string>
+    <string name="field_width_ft">宽度 (ft)</string>
+    <string name="field_height_ft">高度 (ft)</string>
+    <string name="field_sill_ft">窗台高 (ft)</string>
+    <string name="field_offset_ft">左侧偏移 (ft)</string>
+    <string name="field_lintel_bearing">两侧门框过梁搁置长度</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_close">关闭</string>
+    <string name="action_retry">重试</string>
+
+    <string name="dialog_new_wall_title">新建砌体墙</string>
+    <string name="field_project_name">项目名称</string>
+    <string name="field_wall_name">墙面立面代号</string>
+    <string name="action_create_wall">创建墙体</string>
+
+    <string name="schedule_batch_title">砂浆拌合与砌块数量统计</string>
+    <string name="schedule_units_order">订购总数量</string>
+    <string name="schedule_premixed_80">预拌砌筑砂浆 (40kg)</string>
+    <string name="schedule_premixed_70">预拌砌筑砂浆 (30kg)</string>
+    <string name="schedule_bulk_ratio_header">现场散料配比 · 标号 %1$s (%2$s)</string>
+    <string name="schedule_portland_lime">波特兰水泥 (50kg) / 消石灰 (25kg)</string>
+    <string name="schedule_mason_sand">优质中粗砌筑砂</string>
+
+    <string name="schedule_reinforcement_title">结构配筋与过梁配置</string>
+    <string name="schedule_grout_volume">芯柱灌孔细石砼 (%1$s)</string>
+    <string name="schedule_wire_rolls">梯式/桁架拉结筋 (3米卷)</string>
+
+    <string name="schedule_export_title">砖厂订单导出</string>
+    <string name="action_copy_order">复制文本</string>
+    <string name="action_export_csv">分享 CSV</string>
+    <string name="action_export_json">墙体 JSON</string>
+
+    <string name="schedule_mortar_matrix_title">ASTM 砂浆标号对比矩阵</string>
+    <string name="pro_matrix_locked_body">解锁专业版可并排对比 M、S、N、O 级砂浆的散装水泥、石灰及砂料用量。</string>
+    <string name="schedule_pro_bid_title">品牌化客户报价单 PDF</string>
+    <string name="pro_bid_locked_body">解锁专业版可生成包含自定义人工费与脚手架费用的客户级砌筑工程 PDF 报价书。</string>
+    <string name="field_client_name">客户 / 施工总包名称</string>
+    <string name="field_labor_rate">人工单价 ($/平米)</string>
+    <string name="field_scaffold_fee">脚手架费 (总价)</string>
+    <string name="bid_total_proposal">报价总计: %1$s</string>
+    <string name="action_generate_pdf_bid">生成 PDF 报价单</string>
+    <string name="action_share_pdf">分享 PDF</string>
+
+    <string name="inspector_title">AI 墙面组砌与勾缝评定器</string>
+    <string name="inspector_subtitle">通过免权限照片选择器拍摄或选取现有砖墙照片，利用 Gemini 2.5 Flash 自动识别组砌样式、砌块规格及勾缝修补砂浆用量。</string>
+    <string name="field_inspector_wall_label">墙面位置标签</string>
+    <string name="action_pick_wall_photo">选择墙面照片</string>
+    <string name="action_sample_wall">加载示例墙体</string>
+    <string name="inspector_analyzing">正在分析组砌样式与灰缝状况…</string>
+    <string name="inspector_repointing_line">风化侵蚀度: %1$s · %2$d 包/10平米 · %3$s</string>
+    <string name="inspector_history_title">已保存的墙体检测</string>
+    <string name="inspector_history_empty">暂无保存的墙体检测记录。请选择照片或运行示例墙扫描。</string>
+
+    <string name="projects_vault_title">多墙工程档案库</string>
+    <string name="projects_vault_empty">暂未保存任何墙体。点击“新建墙”开始工程估算。</string>
+    <string name="action_import_json">导入</string>
+    <string name="action_new_wall">新建墙</string>
+    <string name="cd_delete_wall">删除墙体</string>
+
+    <string name="presets_title">自定义区域砌块预设</string>
+    <string name="presets_locked_body">升级专业版以保存自定义尺寸的区域特色红砖与建筑砌块规格。</string>
+    <string name="field_preset_name">预设名称</string>
+    <string name="field_preset_len_in">长度 (英寸)</string>
+    <string name="field_preset_height_in">高度 (英寸)</string>
+    <string name="action_save_preset">保存预设</string>
+
+    <string name="projects_cloud_sync_title">施工班组云端备份与同步</string>
+    <string name="cloud_sync_subtitle">可选登录 Google 账号，将墙体工程、自定义砌块预设及检测日志安全备份至私人云端档案库。</string>
+    <string name="cloud_signed_in_as">已登录账号: %1$s</string>
+    <string name="action_google_sign_in">使用 Google 登录</string>
+    <string name="action_sync_now">立即同步</string>
+    <string name="action_sign_out">退出登录</string>
+
+    <string name="settings_title">工作室偏好设置</string>
+    <string name="settings_dynamic_color">启用 Material You 动态色彩</string>
+    <string name="debug_pro_preview_title">调试 / 测试专业版预览</string>
+    <string name="debug_pro_preview_desc">在调试版中本地解锁专业工具以供 QA 测试</string>
+    <string name="action_upgrade_pro">升级至 CourseBond 专业版</string>
+    <string name="action_pro_active">CourseBond 专业版已激活</string>
+    <string name="action_unlock_pro">解锁专业版</string>
+    <string name="action_privacy_policy">隐私政策</string>
+
+    <string name="paywall_title">CourseBond 专业版</string>
+    <string name="paywall_subtitle">商业级砌体工程估算、AI 墙体检测、PDF 报价单及多设备云同步。</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash 墙面照片组砌与勾缝砂浆估算</string>
+    <string name="paywall_benefit_pdf">客户级品牌化 PDF 砌筑报价单与过梁明细表</string>
+    <string name="paywall_benefit_sync">私人班组云端备份与自定义砌块尺寸预设</string>
+    <string name="paywall_benefit_matrix">ASTM M / S / N / O 级砂浆散料配比对比矩阵</string>
+    <string name="paywall_pending_notice">Google Play 购买正在等待确认，结算完成后将自动解锁。</string>
+    <string name="plan_yearly_title">年度专业版</string>
+    <string name="plan_yearly_desc">完整砌筑工作室与云同步权限</string>
+    <string name="plan_best_value">超值推荐</string>
+    <string name="plan_monthly_title">月度专业版</string>
+    <string name="plan_monthly_desc">灵活按月订阅访问</string>
+    <string name="plan_lifetime_title">永久买断专业版</string>
+    <string name="plan_lifetime_desc">一次买断，永久畅享无后续订阅费</string>
+    <string name="action_restore_purchases">恢复购买</string>
+</resources>

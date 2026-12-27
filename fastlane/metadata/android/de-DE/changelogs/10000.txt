@@ -1,0 +1,1 @@
+Initiale Android-Version von CourseBond mit Schichtstudio, Mörtel- und Kernbetonberechnung, Glance-Widget und optionalen Pro-Funktionen mit Gemini 2.5 Flash.

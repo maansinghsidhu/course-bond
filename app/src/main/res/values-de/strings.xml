@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CourseBond</string>
+    <string name="nav_studio">Studio</string>
+    <string name="nav_schedule">Mengen</string>
+    <string name="nav_inspector">Prüfen</string>
+    <string name="nav_projects">Wände</string>
+
+    <string name="badge_free">Kostenlos</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="shortcut_cmu_short">Hohlblockmauer</string>
+    <string name="shortcut_cmu_long">Neue 20-cm-Schalsteinmauer</string>
+    <string name="shortcut_inspect_short">Mauer prüfen</string>
+    <string name="shortcut_inspect_long">KI-Mauerwerks- und Fugenprüfer</string>
+
+    <string name="widget_description">Aktive Steinanzahl und Mörtelmischungsverhältnis</string>
+    <string name="widget_batch_ratio_label">Mischungsverhältnis</string>
+
+    <string name="elevation_canvas_title">Mauerwerks-Schichtstudio</string>
+    <string name="elevation_canvas_subtitle">%1$d Schichten · Fuge %2$s · %3$s</string>
+    <string name="cd_elevation_canvas">%1$d Schichten, Verband %2$s, Mörtelfuge %3$s</string>
+    <string name="cd_zoom_in">Ansicht vergrößern</string>
+    <string name="cd_zoom_out">Ansicht verkleinern</string>
+    <string name="cd_zoom_reset">Zoom zurücksetzen</string>
+    <string name="cd_course_up">Mauerschicht hinzufügen</string>
+    <string name="cd_course_down">Mauerschicht entfernen</string>
+    <string name="ruler_course_unit">Schicht</string>
+    <string name="legend_units">Steine</string>
+    <string name="legend_grout_wire">Kernbeton / Mauermatte</string>
+    <string name="legend_lintel_bearing">Sturzauflager</string>
+
+    <string name="empty_studio_title">Keine aktive Mauer</string>
+    <string name="empty_studio_body">Erstellen Sie eine Ziegel- oder Schalsteinmauer, um Schichten, Mörtelmengen und Stürze offline zu berechnen.</string>
+    <string name="action_create_first_wall">Erste Mauer erstellen</string>
+
+    <string name="kpi_units">Steine</string>
+    <string name="kpi_units_sub">-%1$d Zuschnitt · +%2$d Verschnitt</string>
+    <string name="kpi_mortar_bags">Mörtel 40kg</string>
+    <string name="kpi_mortar_sub">Typ %1$s · %2$s</string>
+    <string name="kpi_grout_yd">Kernbeton m³</string>
+    <string name="kpi_grout_sub">%1$d Kammern</string>
+
+    <string name="split_live_batch_title">Aktiver Mörtel &amp; Massenermittlung</string>
+    <string name="split_mortar_summary">Typ %1$s (%2$s): %3$d Säcke à 40 kg</string>
+    <string name="split_grout_wire_summary">Beton: %1$s m³ · Matte: %2$d Rollen à 3m</string>
+    <string name="action_view_full_schedule">Gesamtliste &amp; Angebot öffnen</string>
+
+    <string name="section_unit_and_bond">Steinformat &amp; Mauerverband</string>
+    <string name="unit_modular_brick">Modulziegel</string>
+    <string name="unit_standard_brick">Normalformat Ziegel</string>
+    <string name="unit_queen_brick">Queen Ziegel</string>
+    <string name="unit_king_brick">King Ziegel</string>
+    <string name="unit_cmu_4">11,5 cm Schalstein</string>
+    <string name="unit_cmu_6">17,5 cm Schalstein</string>
+    <string name="unit_cmu_8">24 cm Schalstein</string>
+    <string name="unit_cmu_12">36,5 cm Schalstein</string>
+
+    <string name="label_bond_pattern">Mauerverband</string>
+    <string name="bond_running">Läuferverband</string>
+    <string name="bond_stack">Stossfugenverband</string>
+    <string name="bond_flemish">Märkischer Verband</string>
+
+    <string name="section_wall_dimensions">Abmessungen &amp; Fugenstärke</string>
+    <string name="field_wall_length_ft">Länge (m)</string>
+    <string name="field_wall_height_ft">Höhe (m)</string>
+    <string name="label_mortar_joint_and_type">Mörtelfuge &amp; ASTM-Typ</string>
+
+    <string name="section_reinforcement_openings">Bewährung &amp; Öffnungen</string>
+    <string name="label_rebar_grout_spacing">Vertikale Bewehrung &amp; Verfüllung</string>
+    <string name="label_ladder_wire_toggle">Bettungsfugenarmierung alle 2 Schichten</string>
+    <string name="label_openings_count">Öffnungen (%1$d)</string>
+    <string name="action_add_opening">Öffnung hinzufügen</string>
+    <string name="opening_lintel_line">%1$s · %2$d\" Auflage · -%3$d Steine</string>
+    <string name="cd_remove_opening">Öffnung entfernen</string>
+
+    <string name="dialog_add_opening_title">Fenster- oder Türöffnung hinzufügen</string>
+    <string name="field_opening_label">Öffnungsbezeichnung</string>
+    <string name="field_width_ft">Breite</string>
+    <string name="field_height_ft">Höhe</string>
+    <string name="field_sill_ft">Brüstung</string>
+    <string name="field_offset_ft">Abstand links</string>
+    <string name="field_lintel_bearing">Sturzauflager pro Seite</string>
+    <string name="action_cancel">Abbrechen</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_retry">Wiederholen</string>
+
+    <string name="dialog_new_wall_title">Neues Mauerwerk</string>
+    <string name="field_project_name">Projektname</string>
+    <string name="field_wall_name">Wandbezeichnung</string>
+    <string name="action_create_wall">Mauer erstellen</string>
+
+    <string name="schedule_batch_title">Mörtelmischung &amp; Steinbedarf</string>
+    <string name="schedule_units_order">Zu bestellende Steine</string>
+    <string name="schedule_premixed_80">Werktrockenmörtel (40 kg)</string>
+    <string name="schedule_premixed_70">Werktrockenmörtel (30 kg)</string>
+    <string name="schedule_bulk_ratio_header">Baustellenmischung · Typ %1$s (%2$s)</string>
+    <string name="schedule_portland_lime">Portlandzement / Baukalk</string>
+    <string name="schedule_mason_sand">Geweuschter Maurersand</string>
+
+    <string name="schedule_reinforcement_title">Stahlbewehrung &amp; Stürze</string>
+    <string name="schedule_grout_volume">Kernbeton (%1$s)</string>
+    <string name="schedule_wire_rolls">Bettungsfugenarmierung (3 m)</string>
+
+    <string name="schedule_export_title">Baustoffbestellung Exportieren</string>
+    <string name="action_copy_order">Text kopieren</string>
+    <string name="action_export_csv">CSV teilen</string>
+    <string name="action_export_json">Wand-JSON</string>
+
+    <string name="schedule_mortar_matrix_title">ASTM-Mörtelklassenvergleich</string>
+    <string name="pro_matrix_locked_body">Schalten Sie Pro frei, um Zement-, Kalk- und Sandanteile der Typen M, S, N und O direkt zu vergleichen.</string>
+    <string name="schedule_pro_bid_title">Kundenangebot als PDF</string>
+    <string name="pro_bid_locked_body">Schalten Sie Pro frei, um professionelle Mauerwerksangebote mit Lohn- und Gerüstkosten zu erstellen.</string>
+    <string name="field_client_name">Kunden- / Firmenname</string>
+    <string name="field_labor_rate">Lohn ($ / m²)</string>
+    <string name="field_scaffold_fee">Gerüst ($ pauschal)</string>
+    <string name="bid_total_proposal">Angebotssumme: %1$s</string>
+    <string name="action_generate_pdf_bid">PDF-Angebot erstellen</string>
+    <string name="action_share_pdf">PDF teilen</string>
+
+    <string name="inspector_title">KI-Mauerwerks- und Fugenprüfer</string>
+    <string name="inspector_subtitle">Wählen Sie ein Foto einer bestehenden Mauer aus, um Verband, Steinformat und Sanierungsbedarf mit Gemini 2.5 Flash zu bestimmen.</string>
+    <string name="field_inspector_wall_label">Wandstandort</string>
+    <string name="action_pick_wall_photo">Wandfoto auswählen</string>
+    <string name="action_sample_wall">Beispielwand</string>
+    <string name="inspector_analyzing">Analysiere Mauerverband und Fugenbild…</string>
+    <string name="inspector_repointing_line">Schadensgrad: %1$s · %2$d Säcke/100m² · %3$s</string>
+    <string name="inspector_history_title">Gespeicherte Prüfungen</string>
+    <string name="inspector_history_empty">Noch keine Prüfungen gespeichert. Wählen Sie ein Foto oder starten Sie einen Testscan.</string>
+
+    <string name="projects_vault_title">Projekt-Tresor</string>
+    <string name="projects_vault_empty">Keine Wände gespeichert. Tippen Sie auf Neue Mauer, um zu beginnen.</string>
+    <string name="action_import_json">Importieren</string>
+    <string name="action_new_wall">Neue Mauer</string>
+    <string name="cd_delete_wall">Mauer löschen</string>
+
+    <string name="presets_title">Regionale Steinformate</string>
+    <string name="presets_locked_body">Speichern Sie benutzerdefinierte lokale Abmessungen mit Pro.</string>
+    <string name="field_preset_name">Formatbezeichnung</string>
+    <string name="field_preset_len_in">Länge (cm)</string>
+    <string name="field_preset_height_in">Höhe (cm)</string>
+    <string name="action_save_preset">Speichern</string>
+
+    <string name="projects_cloud_sync_title">Cloud-Backup &amp; Synchronisation</string>
+    <string name="cloud_sync_subtitle">Melden Sie sich optional mit Google an, um Wände und Prüfprotokolle in Ihrem privaten Cloud-Tresor zu sichern.</string>
+    <string name="cloud_signed_in_as">Angemeldet als %1$s</string>
+    <string name="action_google_sign_in">Mit Google anmelden</string>
+    <string name="action_sync_now">Jetzt synchronisieren</string>
+    <string name="action_sign_out">Abmelden</string>
+
+    <string name="settings_title">Studiopräferenzen</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farben</string>
+    <string name="debug_pro_preview_title">Pro-Ansicht testen (Debug)</string>
+    <string name="debug_pro_preview_desc">Schalten Sie Pro-Werkzeuge in Debug-Builds für QA frei</string>
+    <string name="action_upgrade_pro">Auf CourseBond Pro upgraden</string>
+    <string name="action_pro_active">CourseBond Pro Aktiv</string>
+    <string name="action_unlock_pro">Pro freischalten</string>
+    <string name="action_privacy_policy">Datenschutzbestimmungen</string>
+
+    <string name="paywall_title">CourseBond Pro</string>
+    <string name="paywall_subtitle">Gewerbliche Mauerwerksberechnung, KI-Prüfung, PDF-Angebote und Cloud-Sync.</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash Mauerfoto- und Fugenreinigungs-Schätzer</string>
+    <string name="paywall_benefit_pdf">Kundenfertige PDF-Angebote mit Sturz- und Lohnberechnung</string>
+    <string name="paywall_benefit_sync">Privates Cloud-Backup für Teams und eigene Steinformate</string>
+    <string name="paywall_benefit_matrix">ASTM M / S / N / O Mörtelvergleichsmatrix</string>
+    <string name="paywall_pending_notice">Ein Google Play Kauf wartet auf Bestätigung und wird automatisch freigeschaltet.</string>
+    <string name="plan_yearly_title">Pro Jährlich</string>
+    <string name="plan_yearly_desc">Volles Studio &amp; Cloud-Sync</string>
+    <string name="plan_best_value">Bester Wert</string>
+    <string name="plan_monthly_title">Pro Monatlich</string>
+    <string name="plan_monthly_desc">Flexibler Monatszugang</string>
+    <string name="plan_lifetime_title">Pro Lebenslang</string>
+    <string name="plan_lifetime_desc">Einmalig kaufen, keine Abo-Gebühren</string>
+    <string name="action_restore_purchases">Käufe wiederherstellen</string>
+</resources>

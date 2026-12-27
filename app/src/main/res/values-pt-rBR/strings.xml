@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CourseBond</string>
+    <string name="nav_studio">Estúdio</string>
+    <string name="nav_schedule">Orçamento</string>
+    <string name="nav_inspector">Inspecionar</string>
+    <string name="nav_projects">Obras</string>
+
+    <string name="badge_free">Grátis</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="shortcut_cmu_short">Parede de Blocos</string>
+    <string name="shortcut_cmu_long">Nova parede de blocos de concreto de 20cm</string>
+    <string name="shortcut_inspect_short">Inspecionar Parede</string>
+    <string name="shortcut_inspect_long">Inspetor IA de amarrações e juntas</string>
+
+    <string name="widget_description">Contagem de blocos ativos e traço de argamassa</string>
+    <string name="widget_batch_ratio_label">Traço da Argamassa</string>
+
+    <string name="elevation_canvas_title">Estúdio de Elevação de Fiadas</string>
+    <string name="elevation_canvas_subtitle">%1$d fiadas · junta %2$s · %3$s</string>
+    <string name="cd_elevation_canvas">%1$d fiadas, amarração %2$s, junta de argamassa %3$s</string>
+    <string name="cd_zoom_in">Aproximar elevação</string>
+    <string name="cd_zoom_out">Afastar elevação</string>
+    <string name="cd_zoom_reset">Redefinir zoom da elevação</string>
+    <string name="cd_course_up">Adicionar uma fiada de alvenaria</string>
+    <string name="cd_course_down">Remover uma fiada de alvenaria</string>
+    <string name="ruler_course_unit">Fiada</string>
+    <string name="legend_units">Unidades</string>
+    <string name="legend_grout_wire">Graute / Tela de aço</string>
+    <string name="legend_lintel_bearing">Apoio de verga</string>
+
+    <string name="empty_studio_title">Nenhuma Parede Ativa</string>
+    <string name="empty_studio_body">Crie uma parede de tijolos ou blocos de concreto para calcular geometria de fiadas, traços de argamassa e vergas offline.</string>
+    <string name="action_create_first_wall">Criar Primeira Parede</string>
+
+    <string name="kpi_units">Unidades</string>
+    <string name="kpi_units_sub">-%1$d cortes · +%2$d perda</string>
+    <string name="kpi_mortar_bags">Argamassa 20kg</string>
+    <string name="kpi_mortar_sub">Tipo %1$s · %2$s</string>
+    <string name="kpi_grout_yd">Graute m³</string>
+    <string name="kpi_grout_sub">%1$d alvéolos</string>
+
+    <string name="split_live_batch_title">Traço Ativo e Quantitativo</string>
+    <string name="split_mortar_summary">Tipo %1$s (%2$s): %3$d sacos de 20kg</string>
+    <string name="split_grout_wire_summary">Graute: %1$s m³ · Tela: %2$d rolos de 3m</string>
+    <string name="action_view_full_schedule">Abrir Orçamento Completo</string>
+
+    <string name="section_unit_and_bond">Unidade e Amarração</string>
+    <string name="unit_modular_brick">Tijolo Modular</string>
+    <string name="unit_standard_brick">Tijolo Comum</string>
+    <string name="unit_queen_brick">Tijolo Queen</string>
+    <string name="unit_king_brick">Tijolo King</string>
+    <string name="unit_cmu_4">Bloco 10cm</string>
+    <string name="unit_cmu_6">Bloco 15cm</string>
+    <string name="unit_cmu_8">Bloco 20cm</string>
+    <string name="unit_cmu_12">Bloco 30cm</string>
+
+    <string name="label_bond_pattern">Padrão de Amarração</string>
+    <string name="bond_running">Amarração a Meio Tijolo</string>
+    <string name="bond_stack">A prumo (Empilhado)</string>
+    <string name="bond_flemish">Amarração Flamenga</string>
+
+    <string name="section_wall_dimensions">Dimensões e Junta</string>
+    <string name="field_wall_length_ft">Comprimento (m)</string>
+    <string name="field_wall_height_ft">Altura (m)</string>
+    <string name="label_mortar_joint_and_type">Espessura da Junta e Tipo ASTM</string>
+
+    <string name="section_reinforcement_openings">Armadura e Vãos</string>
+    <string name="label_rebar_grout_spacing">Grauteamento de alvéolos com ferro</string>
+    <string name="label_ladder_wire_toggle">Tela horizontal a cada 2 fiadas</string>
+    <string name="label_openings_count">Vãos (%1$d)</string>
+    <string name="action_add_opening">Adicionar Vão</string>
+    <string name="opening_lintel_line">%1$s · apoio %2$d\" · -%3$d un</string>
+    <string name="cd_remove_opening">Remover vão</string>
+
+    <string name="dialog_add_opening_title">Adicionar Vão de Janela ou Porta</string>
+    <string name="field_opening_label">Identificação do Vão</string>
+    <string name="field_width_ft">Largura</string>
+    <string name="field_height_ft">Altura</string>
+    <string name="field_sill_ft">Peitoril</string>
+    <string name="field_offset_ft">Deslocamento Esquerdo</string>
+    <string name="field_lintel_bearing">Apoio de jambas por lado</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_retry">Tentar Novamente</string>
+
+    <string name="dialog_new_wall_title">Nova Parede de Alvenaria</string>
+    <string name="field_project_name">Nome da Obra</string>
+    <string name="field_wall_name">Identificação da Parede</string>
+    <string name="action_create_wall">Criar Parede</string>
+
+    <string name="schedule_batch_title">Traço de Argamassa e Quantidades</string>
+    <string name="schedule_units_order">Total de Blocos a Encomendar</string>
+    <string name="schedule_premixed_80">Argamassa Ensacada (20kg)</string>
+    <string name="schedule_premixed_70">Argamassa Ensacada (15kg)</string>
+    <string name="schedule_bulk_ratio_header">Traço em Obra · Tipo %1$s (%2$s)</string>
+    <string name="schedule_portland_lime">Cimento Portland / Cal Hidratada</string>
+    <string name="schedule_mason_sand">Areia Média Lavada</string>
+
+    <string name="schedule_reinforcement_title">Armadura Estrutural e Vergas</string>
+    <string name="schedule_grout_volume">Concreto de Grauteamento (%1$s)</string>
+    <string name="schedule_wire_rolls">Tela de Aço para Alvenaria (3m)</string>
+
+    <string name="schedule_export_title">Exportar Pedido para Depósito</string>
+    <string name="action_copy_order">Copiar Texto</string>
+    <string name="action_export_csv">Compartilhar CSV</string>
+    <string name="action_export_json">JSON da Parede</string>
+
+    <string name="schedule_mortar_matrix_title">Comparativo de Argamassas ASTM</string>
+    <string name="pro_matrix_locked_body">Desbloqueie o Pro para comparar insumos de cimento, cal e areia para os tipos M, S, N e O lado a lado.</string>
+    <string name="schedule_pro_bid_title">Proposta Comercial em PDF</string>
+    <string name="pro_bid_locked_body">Desbloqueie o Pro para gerar orçamentos profissionais em PDF com custos de mão de obra e andaimes.</string>
+    <string name="field_client_name">Nome do Cliente / Empreiteiro</string>
+    <string name="field_labor_rate">Mão de obra ($ / m²)</string>
+    <string name="field_scaffold_fee">Andaimes ($ fixo)</string>
+    <string name="bid_total_proposal">Total da Proposta: %1$s</string>
+    <string name="action_generate_pdf_bid">Gerar Proposta PDF</string>
+    <string name="action_share_pdf">Compartilhar PDF</string>
+
+    <string name="inspector_title">Inspetor IA de Amarração e Rejuntamento</string>
+    <string name="inspector_subtitle">Selecione a foto de uma parede de alvenaria existente para classificar o padrão de assentamento, tipo de bloco e necessidade de rejuntamento usando Gemini 2.5 Flash.</string>
+    <string name="field_inspector_wall_label">Localização da Parede</string>
+    <string name="action_pick_wall_photo">Selecionar Foto da Parede</string>
+    <string name="action_sample_wall">Parede Exemplo</string>
+    <string name="inspector_analyzing">Analisando padrão e estado das juntas…</string>
+    <string name="inspector_repointing_line">Desgaste: %1$s · %2$d sacos/100m² · %3$s</string>
+    <string name="inspector_history_title">Inspeções Salvas</string>
+    <string name="inspector_history_empty">Nenhuma inspeção salva ainda. Selecione uma foto ou escaneie uma parede de exemplo.</string>
+
+    <string name="projects_vault_title">Cofre de Obras e Paredes</string>
+    <string name="projects_vault_empty">Nenhuma parede salva. Toque em Nova Parede para iniciar os cálculos.</string>
+    <string name="action_import_json">Importar</string>
+    <string name="action_new_wall">Nova Parede</string>
+    <string name="cd_delete_wall">Excluir parede</string>
+
+    <string name="presets_title">Blocos e Tijolos Regionais Personalizados</string>
+    <string name="presets_locked_body">Salve dimensões customizadas de blocos locais com o Pro.</string>
+    <string name="field_preset_name">Nome do Bloco</string>
+    <string name="field_preset_len_in">Comprimento (cm)</string>
+    <string name="field_preset_height_in">Altura (cm)</string>
+    <string name="action_save_preset">Salvar</string>
+
+    <string name="projects_cloud_sync_title">Backup na Nuvens e Sincronização</string>
+    <string name="cloud_sync_subtitle">Faça login opcional com o Google para salvar suas paredes, blocos customizados e histórico de inspeções em seu cofre privado.</string>
+    <string name="cloud_signed_in_as">Conectado como %1$s</string>
+    <string name="action_google_sign_in">Entrar com o Google</string>
+    <string name="action_sync_now">Sincronizar</string>
+    <string name="action_sign_out">Sair</string>
+
+    <string name="settings_title">Preferências do Estúdio</string>
+    <string name="settings_dynamic_color">Usar cores dinâmicas Material You</string>
+    <string name="debug_pro_preview_title">Depurar / Testar Prévia Pro</string>
+    <string name="debug_pro_preview_desc">Desbloqueie ferramentas Pro em builds de depuração para testes de QA</string>
+    <string name="action_upgrade_pro">Atualizar para o CourseBond Pro</string>
+    <string name="action_pro_active">CourseBond Pro Ativo</string>
+    <string name="action_unlock_pro">Desbloquear Pro</string>
+    <string name="action_privacy_policy">Política de Privacidade</string>
+
+    <string name="paywall_title">CourseBond Pro</string>
+    <string name="paywall_subtitle">Orçamentos comerciais de alvenaria, inspeção IA de paredes, propostas em PDF e backup em nuvem.</string>
+    <string name="paywall_benefit_ai">Estimação de rejunte e amarração por foto de parede com Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_pdf">Propostas comerciais em PDF com quantitativos de vergas e mão de obra</string>
+    <string name="paywall_benefit_sync">Backup em nuvem para equipes e blocos regionais customizados</string>
+    <string name="paywall_benefit_matrix">Matriz comparativa de argamassas ASTM M, S, N e O</string>
+    <string name="paywall_pending_notice">Uma compra no Google Play está pendente de confirmação e será desbloqueada automaticamente.</string>
+    <string name="plan_yearly_title">Pro Anual</string>
+    <string name="plan_yearly_desc">Estúdio completo de alvenaria e nuvem</string>
+    <string name="plan_best_value">Melhor Valor</string>
+    <string name="plan_monthly_title">Pro Mensal</string>
+    <string name="plan_monthly_desc">Acesso mensal flexível</string>
+    <string name="plan_lifetime_title">Pro Vitalício</string>
+    <string name="plan_lifetime_desc">Pagamento único, sem mensalidades</string>
+    <string name="action_restore_purchases">Restaurar Compras</string>
+</resources>

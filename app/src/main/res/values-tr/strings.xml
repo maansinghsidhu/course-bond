@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CourseBond</string>
+    <string name="nav_studio">Stüdyo</string>
+    <string name="nav_schedule">Program</string>
+    <string name="nav_inspector">Denetle</string>
+    <string name="nav_projects">Projeler</string>
+
+    <string name="badge_free">Ücretsiz</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="shortcut_cmu_short">Bims/Briket Duvar</string>
+    <string name="shortcut_cmu_long">Yeni 20cm Briket Duvar</string>
+    <string name="shortcut_inspect_short">Duvarı Denetle</string>
+    <string name="shortcut_inspect_long">Yapay Zeka Duvar Bağlantı Denetçisi</string>
+
+    <string name="widget_description">Aktif duvar birim adedi ve harç karışım oranı</string>
+    <string name="widget_batch_ratio_label">Harç Oranı</string>
+
+    <string name="elevation_canvas_title">Sıra Kot Stüdyosu</string>
+    <string name="elevation_canvas_subtitle">%1$d sıra · %2$s derz · %3$s</string>
+    <string name="cd_elevation_canvas">%1$d sıra, %2$s örgü bağları, %3$s harç derzi</string>
+    <string name="cd_zoom_in">Kotu yakınlaştır</string>
+    <string name="cd_zoom_out">Kotu uzaklaştır</string>
+    <string name="cd_zoom_reset">Kot yakınlaştırmasını sıfırla</string>
+    <string name="cd_course_up">Bir duvar sırası ekle</string>
+    <string name="cd_course_down">Bir duvar sırası çıkar</string>
+    <string name="ruler_course_unit">Sıra</string>
+    <string name="legend_units">Birimler</string>
+    <string name="legend_grout_wire">Harç / Donatı Teli</string>
+    <string name="legend_lintel_bearing">Atkı Oturma Payı</string>
+
+    <string name="empty_studio_title">Aktif Duvar Örgüsü Yok</string>
+    <string name="empty_studio_body">Sıra bağı geometrisini, harç harmanını ve atkıları çevrimdışı denetlemek için bir tuğla veya briket duvarı oluşturun.</string>
+    <string name="action_create_first_wall">İlk Duvarı Oluştur</string>
+
+    <string name="kpi_units">Birim</string>
+    <string name="kpi_units_sub">-%1$d kesim · +%2$d zayiat</string>
+    <string name="kpi_mortar_bags">35kg Harç Torbası</string>
+    <string name="kpi_mortar_sub">Tip %1$s · %2$s</string>
+    <string name="kpi_grout_yd">Dolgu Harcı yd³</string>
+    <string name="kpi_grout_sub">%1$d hücre</string>
+
+    <string name="split_live_batch_title">Canlı Harç Harmanı &amp; Programı</string>
+    <string name="split_mortar_summary">Tip %1$s (%2$s): %3$d × 35kg torba (%4$d × 30kg)</string>
+    <string name="split_grout_wire_summary">Harç: %1$s yd³ · Tel: %2$d × 3m rulo</string>
+    <string name="action_view_full_schedule">Tam Programı &amp; Teklifi Aç</string>
+
+    <string name="section_unit_and_bond">Örgü Birimi &amp; Bağlantı</string>
+    <string name="unit_modular_brick">Modüler Tuğla</string>
+    <string name="unit_standard_brick">Standart Tuğla</string>
+    <string name="unit_queen_brick">Queen Tuğla</string>
+    <string name="unit_king_brick">King Tuğla</string>
+    <string name="unit_cmu_4">10cm Briket</string>
+    <string name="unit_cmu_6">15cm Briket</string>
+    <string name="unit_cmu_8">20cm Briket</string>
+    <string name="unit_cmu_12">30cm Briket</string>
+
+    <string name="label_bond_pattern">Örgü Deseni</string>
+    <string name="bond_running">Düz Bağ (Running)</string>
+    <string name="bond_stack">Üst üste (Stack)</string>
+    <string name="bond_flemish">Flaman (Flemish)</string>
+
+    <string name="section_wall_dimensions">Boyutlar &amp; Harç Derzi</string>
+    <string name="field_wall_length_ft">Uzunluk (ft)</string>
+    <string name="field_wall_height_ft">Yükseklik (ft)</string>
+    <string name="label_mortar_joint_and_type">Harç Derzi &amp; ASTM Tipi</string>
+
+    <string name="section_reinforcement_openings">Donatı &amp; Boşluklar</string>
+    <string name="label_rebar_grout_spacing">Düşey Donatı Hücre Doldurma</string>
+    <string name="label_ladder_wire_toggle">Her 2 sırada bir yatay merdiven tel</string>
+    <string name="label_openings_count">Boşluklar (%1$d)</string>
+    <string name="action_add_opening">Boşluk Ekle</string>
+    <string name="opening_lintel_line">%1$s · %2$d\" yatak · -%3$d birim</string>
+    <string name="cd_remove_opening">Boşluğu kaldır</string>
+
+    <string name="dialog_add_opening_title">Pencere veya Kapı Boşluğu Ekle</string>
+    <string name="field_opening_label">Boşluk Etiketi</string>
+    <string name="field_width_ft">Genişlik (ft)</string>
+    <string name="field_height_ft">Yükseklik (ft)</string>
+    <string name="field_sill_ft">Denizlik (ft)</string>
+    <string name="field_offset_ft">Sol Mesafe (ft)</string>
+    <string name="field_lintel_bearing">Yan Kasa Oturma Payı</string>
+    <string name="action_cancel">İptal</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_retry">Tekrar Dene</string>
+
+    <string name="dialog_new_wall_title">Yeni Duvar Örgüsü</string>
+    <string name="field_project_name">Proje Adı</string>
+    <string name="field_wall_name">Duvar Kotu Adı</string>
+    <string name="action_create_wall">Duvar Oluştur</string>
+
+    <string name="schedule_batch_title">Harç Harmanı &amp; Birim Miktarları</string>
+    <string name="schedule_units_order">Sipariş Edilecek Toplam Birim</string>
+    <string name="schedule_premixed_80">Hazır Harç (35kg)</string>
+    <string name="schedule_premixed_70">Hazır Harç (30kg)</string>
+    <string name="schedule_bulk_ratio_header">Dökme Karışım Oranı · Tip %1$s (%2$s)</string>
+    <string name="schedule_portland_lime">Portland Çimentosu (42kg) / Kireç (25kg)</string>
+    <string name="schedule_mason_sand">Yıkanmış Sıva Kumu</string>
+
+    <string name="schedule_reinforcement_title">Yapısal Donatı &amp; Atkılar</string>
+    <string name="schedule_grout_volume">Çekirdek Dolgu Harcı (%1$s)</string>
+    <string name="schedule_wire_rolls">Merdiven/Truss Teli (3m)</string>
+
+    <string name="schedule_export_title">Şantiye Sipariş Dışa Aktarımı</string>
+    <string name="action_copy_order">Metni Kopyala</string>
+    <string name="action_export_csv">CSV Paylaş</string>
+    <string name="action_export_json">Duvar JSON</string>
+
+    <string name="schedule_mortar_matrix_title">ASTM Harç Tipi Karşılaştırması</string>
+    <string name="pro_matrix_locked_body">Tip M, S, N ve O dökme çimento, kireç ve kum miktarlarını yan yana karşılaştırmak için Pro\'nun kilidini açın.</string>
+    <string name="schedule_pro_bid_title">Markalı Müşteri PDF Teklifi</string>
+    <string name="pro_bid_locked_body">Özel işçilik ve iskele oranlarıyla müşteriye hazır PDF duvarcılık teklifleri üretmek için Pro\'nun kilidini açın.</string>
+    <string name="field_client_name">Müşteri / Müteahhit Adı</string>
+    <string name="field_labor_rate">İşçilik ($/sq ft)</string>
+    <string name="field_scaffold_fee">İskele ($ sabit)</string>
+    <string name="bid_total_proposal">Teklif Toplamı: %1$s</string>
+    <string name="action_generate_pdf_bid">PDF Teklif Oluştur</string>
+    <string name="action_share_pdf">PDF Paylaş</string>
+
+    <string name="inspector_title">Yapay Zeka Duvar Bağlantı &amp; Derz Denetçisi</string>
+    <string name="inspector_subtitle">Gemini 2.5 Flash kullanarak örgü desenini, birim boyutunu ve harç yenileme torbalarını sınıflandırmak için mevcut bir tuğla veya briket duvarın fotoğrafını seçin.</string>
+    <string name="field_inspector_wall_label">Duvar Konum Etiketi</string>
+    <string name="action_pick_wall_photo">Duvar Fotoğrafı Seç</string>
+    <string name="action_sample_wall">Örnek Duvar</string>
+    <string name="inspector_analyzing">Örgü deseni ve derz durumu analiz ediliyor…</string>
+    <string name="inspector_repointing_line">Önem: %1$s · %2$d torba/100 sf · %3$s</string>
+    <string name="inspector_history_title">Kaydedilen Duvar Denetimleri</string>
+    <string name="inspector_history_empty">Henüz kaydedilmiş duvar denetimi yok. Bir fotoğraf seçin veya örnek duvar taraması çalıştırın.</string>
+
+    <string name="projects_vault_title">Çoklu Duvar Proje Kasası</string>
+    <string name="projects_vault_empty">Henüz kaydedilmiş duvar yok. Tahmin etmeye başlamak için Yeni Duvar\'a dokunun.</string>
+    <string name="action_import_json">İçe Aktar</string>
+    <string name="action_new_wall">Yeni Duvar</string>
+    <string name="cd_delete_wall">Duvarı sil</string>
+
+    <string name="presets_title">Özel Bölgesel Birim Hazır Ayarları</string>
+    <string name="presets_locked_body">Pro ile özel bölgesel tuğla ve mimari blok boyutlarını kaydedin.</string>
+    <string name="field_preset_name">Hazır Ayar Adı</string>
+    <string name="field_preset_len_in">Uzunluk (in)</string>
+    <string name="field_preset_height_in">Yükseklik (in)</string>
+    <string name="action_save_preset">Kaydet</string>
+
+    <string name="projects_cloud_sync_title">Ekip Bulut Yedekleme &amp; Senkronizasyon</string>
+    <string name="cloud_sync_subtitle">Duvarları, özel birim hazır ayarlarını ve denetim günlüklerini özel bulut kasanıza yedeklemek için isteğe bağlı olarak Google ile oturum açın.</string>
+    <string name="cloud_signed_in_as">%1$s olarak oturum açıldı</string>
+    <string name="action_google_sign_in">Google ile Oturum Aç</string>
+    <string name="action_sync_now">Şimdi Senkronize Et</string>
+    <string name="action_sign_out">Oturumu Kapat</string>
+
+    <string name="settings_title">Stüdyo Tercihleri</string>
+    <string name="settings_dynamic_color">Material You dinamik renklerini kullan</string>
+    <string name="debug_pro_preview_title">Hata Ayıkla / Pro Önizlemesini Test Et</string>
+    <string name="debug_pro_preview_desc">QA testi için hata ayıklama derlemelerinde Pro araçlarının kilidini yerel olarak açın</string>
+    <string name="action_upgrade_pro">CourseBond Pro\'ya Yükselt</string>
+    <string name="action_pro_active">CourseBond Pro Aktif</string>
+    <string name="action_unlock_pro">Pro Kilidini Aç</string>
+    <string name="action_privacy_policy">Gizlilik Politikası</string>
+
+    <string name="paywall_title">CourseBond Pro</string>
+    <string name="paywall_subtitle">Ticari duvarcılık tahmini, yapay zeka duvar denetimi, PDF teklifleri ve çoklu cihaz senkronizasyonu.</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash duvar fotoğrafı bağ &amp; derz yenileme tahmincisi</string>
+    <string name="paywall_benefit_pdf">Müşteriye hazır markalı PDF duvarcılık teklifleri &amp; atkı programı</string>
+    <string name="paywall_benefit_sync">Özel ekip bulut yedeklemesi &amp; özel birim hazır ayarları</string>
+    <string name="paywall_benefit_matrix">ASTM Tip M / S / N / O dökme harç karşılaştırma matrisi</string>
+    <string name="paywall_pending_notice">Google Play satın alımı onay bekliyor ve sonuçlandığında otomatik olarak açılacaktır.</string>
+    <string name="plan_yearly_title">Yıllık Pro</string>
+    <string name="plan_yearly_desc">Tam duvar stüdyosu &amp; bulut senkronizasyonu</string>
+    <string name="plan_best_value">En İyi Değer</string>
+    <string name="plan_monthly_title">Aylık Pro</string>
+    <string name="plan_monthly_desc">Esnek ay-boyu erişim</string>
+    <string name="plan_lifetime_title">Ömür Boyu Pro</string>
+    <string name="plan_lifetime_desc">Tek seferlik kilit açma, yinelenen ücret yok</string>
+    <string name="action_restore_purchases">Satın Alımları Geri Yükle</string>
+</resources>

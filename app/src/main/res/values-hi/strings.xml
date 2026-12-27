@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_studio">स्टूडियो</string>
+    <string name="nav_schedule">शेड्यूल</string>
+    <string name="nav_inspector">AI जाँच</string>
+    <string name="nav_projects">प्रोजेक्ट</string>
+
+    <string name="badge_free">मुफ़्त</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="shortcut_cmu_short">CMU दीवार</string>
+    <string name="shortcut_cmu_long">नई 8-इंच CMU ब्लॉक दीवार</string>
+    <string name="shortcut_inspect_short">दीवार जाँच</string>
+    <string name="shortcut_inspect_long">AI ईंट बॉन्ड और मोर्टार जाँच</string>
+
+    <string name="widget_description">सक्रिय दीवार इकाई संख्या और मोर्टार मिश्रण अनुपात</string>
+    <string name="widget_batch_ratio_label">मिश्रण अनुपात</string>
+
+    <string name="elevation_canvas_title">रद्दा एलिवेशन स्टूडियो</string>
+    <string name="elevation_canvas_subtitle">%1$d रद्दे · %2$s जोड़ · %3$s</string>
+    <string name="cd_elevation_canvas">%1$d रद्दे, %2$s बॉन्ड, %3$s मोर्टार जोड़</string>
+    <string name="cd_zoom_in">एलिवेशन ज़ूम इन करें</string>
+    <string name="cd_zoom_out">एलिवेशन ज़ूम आउट करें</string>
+    <string name="cd_zoom_reset">एलिवेशन ज़ूम रीसेट करें</string>
+    <string name="cd_course_up">एक चिनाई रद्दा जोड़ें</string>
+    <string name="cd_course_down">एक चिनाई रद्दा घटाएं</string>
+    <string name="ruler_course_unit">रद्दा</string>
+    <string name="legend_units">इकाइयाँ</string>
+    <string name="legend_grout_wire">ग्राउट / तार</string>
+    <string name="legend_lintel_bearing">लिंटेल बेयरिंग</string>
+
+    <string name="empty_studio_title">कोई सक्रिय चिनाई दीवार नहीं</string>
+    <string name="empty_studio_body">रद्दा बॉन्ड ज्यामिति, मोर्टार बैच और लिंटेल का ऑफ़लाइन अनुमान लगाने के लिए ईंट या CMU दीवार बनाएं।</string>
+    <string name="action_create_first_wall">पहली दीवार बनाएं</string>
+
+    <string name="kpi_units">कुल इकाइयाँ</string>
+    <string name="kpi_units_sub">-%1$d कट · +%2$d वेस्टेज</string>
+    <string name="kpi_mortar_bags">80lb मोर्टार</string>
+    <string name="kpi_mortar_sub">प्रकार %1$s · %2$s</string>
+    <string name="kpi_grout_yd">ग्राउट yd³</string>
+    <string name="kpi_grout_sub">%1$d सेल</string>
+
+    <string name="split_live_batch_title">लाइव मोर्टार बैच और शेड्यूल</string>
+    <string name="split_mortar_summary">प्रकार %1$s (%2$s): %3$d × 80-lb बैग (%4$d × 70-lb)</string>
+    <string name="split_grout_wire_summary">ग्राउट: %1$s yd³ · तार: %2$d × 10-ft रोल</string>
+    <string name="action_view_full_schedule">पूरा शेड्यूल और बिड खोलें</string>
+
+    <string name="section_unit_and_bond">चिनाई इकाई और बॉन्ड</string>
+    <string name="unit_modular_brick">मॉड्यूलर ईंट</string>
+    <string name="unit_standard_brick">मानक ईंट</string>
+    <string name="unit_queen_brick">क्वीन ईंट</string>
+    <string name="unit_king_brick">किंग ईंट</string>
+    <string name="unit_cmu_4">4\" CMU</string>
+    <string name="unit_cmu_6">6\" CMU</string>
+    <string name="unit_cmu_8">8\" CMU</string>
+    <string name="unit_cmu_12">12\" CMU</string>
+
+    <string name="label_bond_pattern">बॉन्ड पैटर्न</string>
+    <string name="bond_running">रनिंग बॉन्ड</string>
+    <string name="bond_stack">स्टैक बॉन्ड</string>
+    <string name="bond_flemish">फ्लेमिश बॉन्ड</string>
+
+    <string name="section_wall_dimensions">आयाम और मोर्टार जोड़</string>
+    <string name="field_wall_length_ft">लंबाई (ft)</string>
+    <string name="field_wall_height_ft">ऊँचाई (ft)</string>
+    <string name="label_mortar_joint_and_type">मोर्टार जोड़ और ASTM प्रकार</string>
+
+    <string name="section_reinforcement_openings">सुदृढ़ीकरण और खिड़की-दरवाज़े</string>
+    <string name="label_rebar_grout_spacing">ऊर्ध्वाधर सरिया सेल ग्राउटिंग</string>
+    <string name="label_ladder_wire_toggle">हर दूसरे रद्दे में क्षैतिज तार</string>
+    <string name="label_openings_count">खुलाव (%1$d)</string>
+    <string name="action_add_opening">खुलाव जोड़ें</string>
+    <string name="opening_lintel_line">%1$s · %2$d\" बेयरिंग · -%3$d इकाइयाँ</string>
+    <string name="cd_remove_opening">खुलाव हटाएं</string>
+
+    <string name="dialog_add_opening_title">खिड़की या दरवाज़े का खुलाव जोड़ें</string>
+    <string name="field_opening_label">खुलाव का नाम</string>
+    <string name="field_width_ft">चौड़ाई (ft)</string>
+    <string name="field_height_ft">ऊँचाई (ft)</string>
+    <string name="field_sill_ft">सिल ऊँचाई (ft)</string>
+    <string name="field_offset_ft">बाएँ से दूरी (ft)</string>
+    <string name="field_lintel_bearing">प्रति साइड जैम्ब बेयरिंग</string>
+    <string name="action_cancel">रद्द करें</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_retry">पुनः प्रयास करें</string>
+
+    <string name="dialog_new_wall_title">नई चिनाई दीवार</string>
+    <string name="field_project_name">प्रोजेक्ट का नाम</string>
+    <string name="field_wall_name">दीवार एलिवेशन का नाम</string>
+    <string name="action_create_wall">दीवार बनाएं</string>
+
+    <string name="schedule_batch_title">मोर्टार बैच और इकाई मात्रा</string>
+    <string name="schedule_units_order">ऑर्डर करने योग्य कुल इकाइयाँ</string>
+    <string name="schedule_premixed_80">प्रीमिक्स्ड मोर्टार (80-lb)</string>
+    <string name="schedule_premixed_70">प्रीमिक्स्ड मोर्टार (70-lb)</string>
+    <string name="schedule_bulk_ratio_header">थोक मिश्रण अनुपात · प्रकार %1$s (%2$s)</string>
+    <string name="schedule_portland_lime">पोर्टलैंड (94-lb) / चूना (50-lb)</string>
+    <string name="schedule_mason_sand">धुली हुई चिनाई रेत</string>
+
+    <string name="schedule_reinforcement_title">संरचनात्मक सुदृढ़ीकरण और लिंटेल</string>
+    <string name="schedule_grout_volume">कोर ग्राउट (%1$s)</string>
+    <string name="schedule_wire_rolls">लैडर/ट्रस तार (10-ft)</string>
+
+    <string name="schedule_export_title">ईंट-भट्ठा ऑर्डर निर्यात</string>
+    <string name="action_copy_order">टेक्स्ट कॉपी करें</string>
+    <string name="action_export_csv">CSV साझा करें</string>
+    <string name="action_export_json">दीवार JSON</string>
+
+    <string name="schedule_mortar_matrix_title">ASTM मोर्टार प्रकार तुलना</string>
+    <string name="pro_matrix_locked_body">प्रकार M, S, N और O के थोक सीमेंट, चूना और रेत मात्रा की तुलना करने के लिए Pro अनलॉक करें।</string>
+    <string name="schedule_pro_bid_title">ब्रांडेड क्लाइंट PDF बिड</string>
+    <string name="pro_bid_locked_body">कस्टम लेबर और स्कैफ़ोल्ड दरों के साथ क्लाइंट-रेडी PDF चिनाई प्रस्ताव बनाने के लिए Pro अनलॉक करें।</string>
+    <string name="field_client_name">क्लाइंट / ठेकेदार का नाम</string>
+    <string name="field_labor_rate">लेबर ($/sq ft)</string>
+    <string name="field_scaffold_fee">स्कैफ़ोल्ड ($ तय)</string>
+    <string name="bid_total_proposal">कुल प्रस्ताव: %1$s</string>
+    <string name="action_generate_pdf_bid">PDF बिड बनाएं</string>
+    <string name="action_share_pdf">PDF साझा करें</string>
+
+    <string name="inspector_title">AI दीवार बॉन्ड और रिपॉइंटिंग मूल्यांकन</string>
+    <string name="inspector_subtitle">बॉन्ड पैटर्न, इकाई आकार और रिपॉइंटिंग मोर्टार बैग की पहचान के लिए Gemini 2.5 Flash के साथ मौजूदा ईंट या CMU दीवार की फ़ोटो चुनें।</string>
+    <string name="field_inspector_wall_label">दीवार स्थान लेबल</string>
+    <string name="action_pick_wall_photo">दीवार फ़ोटो चुनें</string>
+    <string name="action_sample_wall">नमूना दीवार</string>
+    <string name="inspector_analyzing">बॉन्ड पैटर्न और जोड़ की स्थिति का विश्लेषण हो रहा है…</string>
+    <string name="inspector_repointing_line">स्थिति: %1$s · %2$d बैग/100 sf · %3$s</string>
+    <string name="inspector_history_title">सहेजी गई दीवार जाँचें</string>
+    <string name="inspector_history_empty">अभी तक कोई सहेजी गई जाँच नहीं। फ़ोटो चुनें या नमूना स्कैन चलाएं।</string>
+
+    <string name="projects_vault_title">मल्टी-वॉल प्रोजेक्ट वॉल्ट</string>
+    <string name="projects_vault_empty">अभी कोई दीवार सहेजी नहीं गई। अनुमान शुरू करने के लिए नई दीवार पर टैप करें।</string>
+    <string name="action_import_json">आयात करें</string>
+    <string name="action_new_wall">नई दीवार</string>
+    <string name="cd_delete_wall">दीवार हटाएं</string>
+
+    <string name="presets_title">कस्टम क्षेत्रीय इकाई प्रीसेट</string>
+    <string name="presets_locked_body">Pro के साथ कस्टम क्षेत्रीय ईंट और ब्लॉक आयाम सहेजें।</string>
+    <string name="field_preset_name">प्रीसेट नाम</string>
+    <string name="field_preset_len_in">लंबाई (in)</string>
+    <string name="field_preset_height_in">ऊँचाई (in)</string>
+    <string name="action_save_preset">सहेजें</string>
+
+    <string name="projects_cloud_sync_title">क्रू क्लाउड बैकअप और सिंक</string>
+    <string name="cloud_sync_subtitle">अपने निजी क्लाउड वॉल्ट में दीवारें, कस्टम प्रीसेट और जाँच लॉग सहेजने के लिए वैकल्पिक रूप से Google से साइन इन करें।</string>
+    <string name="cloud_signed_in_as">%1$s के रूप में साइन इन</string>
+    <string name="action_google_sign_in">Google से साइन इन करें</string>
+    <string name="action_sync_now">अभी सिंक करें</string>
+    <string name="action_sign_out">साइन आउट</string>
+
+    <string name="settings_title">स्टूडियो प्राथमिकताएं</string>
+    <string name="settings_dynamic_color">Material You डायनामिक रंग उपयोग करें</string>
+    <string name="debug_pro_preview_title">डिबग / टेस्ट Pro पूर्वावलोकन</string>
+    <string name="debug_pro_preview_desc">QA परीक्षण के लिए डिबग बिल्ड में Pro टूल स्थानीय रूप से अनलॉक करें</string>
+    <string name="action_upgrade_pro">CourseBond Pro में अपग्रेड करें</string>
+    <string name="action_pro_active">CourseBond Pro सक्रिय</string>
+    <string name="action_unlock_pro">Pro अनलॉक करें</string>
+    <string name="action_privacy_policy">गोपनीयता नीति</string>
+
+    <string name="paywall_title">CourseBond Pro</string>
+    <string name="paywall_subtitle">वाणिज्यिक चिनाई अनुमान, AI दीवार निरीक्षण, PDF बिड और मल्टी-डिवाइस सिंक।</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash दीवार फ़ोटो बॉन्ड और रिपॉइंटिंग अनुमानक</string>
+    <string name="paywall_benefit_pdf">ग्राहक-तैयार ब्रांडेड PDF चिनाई बिड और लिंटेल शेड्यूल</string>
+    <string name="paywall_benefit_sync">निजी क्रू क्लाउड बैकअप और कस्टम इकाई प्रीसेट</string>
+    <string name="paywall_benefit_matrix">ASTM प्रकार M / S / N / O थोक मोर्टार तुलना मैट्रिक्स</string>
+    <string name="paywall_pending_notice">Google Play खरीदारी पुष्टि की प्रतीक्षा में है और स्वीकृत होते ही स्वतः अनलॉक हो जाएगी।</string>
+    <string name="plan_yearly_title">वार्षिक Pro</string>
+    <string name="plan_yearly_desc">पूर्ण चिनाई स्टूडियो और क्लाउड सिंक</string>
+    <string name="plan_best_value">सर्वोत्तम मूल्य</string>
+    <string name="plan_monthly_title">मासिक Pro</string>
+    <string name="plan_monthly_desc">लचीली मासिक पहुँच</string>
+    <string name="plan_lifetime_title">आजीवन Pro</string>
+    <string name="plan_lifetime_desc">एक बार अनलॉक, कोई आवर्ती शुल्क नहीं</string>
+    <string name="action_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+</resources>

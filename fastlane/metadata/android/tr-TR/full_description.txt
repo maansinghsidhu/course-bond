@@ -1,0 +1,16 @@
+CourseBond, duvarcılar, kalıpçılar ve metrajcılar için inşa edilmiş çevrimdışı yapısal duvar örgü kursu hesaplayıcısıdır.
+
+İnteraktif Sıra Kot Stüdyosu:
+• Kusursuz 3/8\" (veya 1/4\" / 1/2\") harç derzi geometrisiyle Modüler, Standart, Queen, King tuğla veya 10cm, 15cm, 20cm ve 30cm briket adetlerini hesaplayın.
+• Dokun-denetle pencere ve kapı boşluklarına sahip yakınlaştırılabilir kot tuvalinde canlı Düz Bağ, Üst üste ve Flaman bağlarını görselleştirin.
+• 4\" ila 8\" kasa oturma payı ve otomatik birim düşümleriyle çelik köşebent, prefabrik veya hatıl atkılarını boyutlandırın.
+• Tip M, S, N ve O 30kg/35kg hazır harç torbalarının yanı sıra dökme Portland çimentosu, kireç ve sıva kumu oranlarını hesaplayın.
+• Donatılı briket çekirdek dolgu harcı kübik yard hacmini (16\", 24\", 32\", 48\" ara veya dolu) ve 3m yatay merdiven/truss tel rulolarını tahmin edin.
+• Dokunsal Detent Sıra Cetveli ile duvar yüksekliğini tam sıra artışlarıyla kaydırın, tabletlerde/katlanabilir cihazlarda bölünmüş ekran oranlarını görüntüleyin ve Harç Harmanı Glance Widget'ını ana ekranınıza sabitleyin.
+• Sıfır reklam ve sıfır zorunlu kayıt ile temiz şantiye siparişlerini CSV, JSON veya düz metin olarak dışarı aktarın.
+
+CourseBond Pro (İsteğe Bağlı Yükseltme):
+• Bağ desenini ve derz yenileme harç torbalarını sınıflandırmak için izin gerektirmeyen Fotoğraf Seçici aracılığıyla Gemini 2.5 Flash Duvar Fotoğrafı Denetçisi.
+• Özel işçilik ve iskele oranlarıyla müşteriye hazır markalı PDF duvarcılık teklifleri.
+• ASTM Tip M/S/N/O dökme harç karşılaştırma matrisi ve özel bölgesel birim hazır ayarları.
+• İsteğe bağlı Google ile Oturum Açma aracılığıyla özel çoklu cihaz bulut yedeklemesi ve senkronizasyonu.

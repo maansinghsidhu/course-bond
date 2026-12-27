@@ -1,0 +1,15 @@
+CourseBond est l'application indispensable pour les maçons, chefs de chantier et métreurs en gros œuvre et maçonnerie.
+
+Calculez avec précision les parpaings de béton (CMU) de 10, 15, 20 ou 30 cm ainsi que les briques modulaires ou pleines avec des joints parfaits. Visualisez des élévations interactives en direct avec appareillages en panneresse, en pile ou flamand, intégrez des baies de portes et fenêtres avec calcul des portées de linteaux, et obtenez instantanément le nombre de sacs de mortier ou les volumes de béton de remplissage.
+
+Fonctionnalités clés :
+• Atelier d'élévation interactif avec zoom et règle de rangs à retour haptique.
+• Calcul automatique des mortiers (types ASTM M, S, N, O) et du béton d'alvéoles.
+• Exportation des commandes négoce en CSV, texte ou JSON.
+• Fonctionnement 100% hors ligne, sans publicité ni inscription obligatoire.
+
+Fonctions Pro optionnelles :
+• Inspecteur IA de mur par photo propulsé par Gemini 2.5 Flash pour classifier l'appareillage et l'état des joints.
+• Devis clients professionnels en PDF avec tarifs de pose et d'échafaudage.
+• Sauvegarde cloud sécurisée et formats de blocs régionaux personnalisés.
+• Matrice comparative des mortiers ASTM.

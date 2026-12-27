@@ -1,0 +1,1 @@
+Rilis awal CourseBond: kalkulator lajur bata &amp; CMU offline, kanvas elevasi ikatan langsung, estimator adukan mortar &amp; grout inti, penjadwal tumpuan lintel, widget adukan glance, dan inspektur dinding AI Pro opsional &amp; ekspor penawaran PDF.

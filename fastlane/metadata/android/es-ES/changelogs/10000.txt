@@ -1,0 +1,1 @@
+Versión inicial de CourseBond para Android con estudio de alzados de fábrica, cálculo de mortero, dinteles, widget Glance y herramientas Pro opcionales con Gemini 2.5 Flash.
