@@ -219,7 +219,8 @@ class PdfBidGenerator(private val context: Context) {
         y += 18f
         drawCostRow(canvas, y, "Scaffolding & Mobilization", fmtUsd(bidSummary.scaffoldCostUsd), paints.body)
         y += 18f
-        drawCostRow(canvas, y, "Materials Tax (${fmt1(costConfig.taxPercent)}%)", fmtUsd(bidSummary.taxUsd), paints.body)
+        val taxLabel = "Materials Tax (${fmt1(costConfig.taxPercent)}%)"
+        drawCostRow(canvas, y, taxLabel, fmtUsd(bidSummary.taxUsd), paints.body)
         y += 14f
         canvas.drawLine(36f, y, 576f, y, paints.line)
         y += 22f
