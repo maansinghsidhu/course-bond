@@ -1,0 +1,2 @@
+• Traduzione completa in italiano con terminologia edilizia e di muratura nativa.
+• Supporto per calcolo malta e blocchi CMU.

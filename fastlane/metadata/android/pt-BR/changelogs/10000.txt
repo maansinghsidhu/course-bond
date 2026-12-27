@@ -1,0 +1,1 @@
+Versão inicial do CourseBond com estúdio de elevação de alvenaria, cálculo de argamassa e graute, widget Glance e recursos Pro com IA Gemini 2.5 Flash.

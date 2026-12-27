@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CourseBond</string>
+    <string name="nav_studio">スタジオ</string>
+    <string name="nav_schedule">積算</string>
+    <string name="nav_inspector">診断</string>
+    <string name="nav_projects">プロジェクト</string>
+
+    <string name="badge_free">無料</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="shortcut_cmu_short">CMU積</string>
+    <string name="shortcut_cmu_long">新規 8インチ化粧ブロック積</string>
+    <string name="shortcut_inspect_short">壁面診断</string>
+    <string name="shortcut_inspect_long">AI煉瓦目地インスペクター</string>
+
+    <string name="widget_description">有効ブロック数量とモルタル練り混ぜ比率</string>
+    <string name="widget_batch_ratio_label">練り混ぜ比率</string>
+
+    <string name="elevation_canvas_title">段積立면スタジオ</string>
+    <string name="elevation_canvas_subtitle">%1$d段 · 目地 %2$s · %3$s</string>
+    <string name="cd_elevation_canvas">%1$d段積み、%2$s積み方、%3$sモルタル目地</string>
+    <string name="cd_zoom_in">立面図を拡大</string>
+    <string name="cd_zoom_out">立面図を縮小</string>
+    <string name="cd_zoom_reset">立面図ズームをリセット</string>
+    <string name="cd_course_up">積段数を1段追加</string>
+    <string name="cd_course_down">積段数を1段削減</string>
+    <string name="ruler_course_unit">段</string>
+    <string name="legend_units">ブロック数</string>
+    <string name="legend_grout_wire">充填モルタル / 補強筋</string>
+    <string name="legend_lintel_bearing">まぐさ受座</string>
+
+    <string name="empty_studio_title">有効な積み壁がありません</string>
+    <string name="empty_studio_body">煉瓦またはコンクリートブロックの壁を作成し、段積ジオメトリ、モルタルバッチ、まぐさをオフラインで検証します。</string>
+    <string name="action_create_first_wall">最初の壁を作成</string>
+
+    <string name="kpi_units">数量</string>
+    <string name="kpi_units_sub">-%1$d切断 · +%2$d端数ロス</string>
+    <string name="kpi_mortar_bags">モルタル 25kg袋</string>
+    <string name="kpi_mortar_sub">種別 %1$s · %2$s</string>
+    <string name="kpi_grout_yd">流し込みモルタル m³</string>
+    <string name="kpi_grout_sub">%1$dセル</string>
+
+    <string name="split_live_batch_title">ライブモルタル配合 &amp; 積算</string>
+    <string name="split_mortar_summary">種別 %1$s (%2$s): %3$d × 25kg袋 (%4$d × 20kg)</string>
+    <string name="split_grout_wire_summary">充填: %1$s m³ · ワイヤー: %2$d × 3m巻</string>
+    <string name="action_view_full_schedule">全積算 &amp; 見積書を開く</string>
+
+    <string name="section_unit_and_bond">積ブロック &amp; 継手方式</string>
+    <string name="unit_modular_brick">モジュラー煉瓦</string>
+    <string name="unit_standard_brick">標準煉瓦</string>
+    <string name="unit_queen_brick">クイーン煉瓦</string>
+    <string name="unit_king_brick">キング煉瓦</string>
+    <string name="unit_cmu_4">100mm 型枠ブロック</string>
+    <string name="unit_cmu_6">150mm 型枠ブロック</string>
+    <string name="unit_cmu_8">200mm 型枠ブロック</string>
+    <string name="unit_cmu_12">300mm 型枠ブロック</string>
+
+    <string name="label_bond_pattern">積み方パターン</string>
+    <string name="bond_running">芋目地 (長手積)</string>
+    <string name="bond_stack">芋目地 (直積)</string>
+    <string name="bond_flemish">オランダ積</string>
+
+    <string name="section_wall_dimensions">寸法 &amp; モルタル目地</string>
+    <string name="field_wall_length_ft">長さ (m)</string>
+    <string name="field_wall_height_ft">高さ (m)</string>
+    <string name="label_mortar_joint_and_type">目地幅 &amp; ASTM種別</string>
+
+    <string name="section_reinforcement_openings">補強 &amp; 開口部</string>
+    <string name="label_rebar_grout_spacing">縦筋セルモルタル充填</string>
+    <string name="label_ladder_wire_toggle">横方向ラダーワイヤー (2段ごと)</string>
+    <string name="label_openings_count">開口部 (%1$d)</string>
+    <string name="action_add_opening">開口部を追加</string>
+    <string name="opening_lintel_line">%1$s · 支え %2$d\" · -%3$d個</string>
+    <string name="cd_remove_opening">開口部を削除</string>
+
+    <string name="dialog_add_opening_title">窓・ドア開口部を追加</string>
+    <string name="field_opening_label">開口部ラベル</string>
+    <string name="field_width_ft">幅 (ft)</string>
+    <string name="field_height_ft">高さ (ft)</string>
+    <string name="field_sill_ft">窓台高さ (ft)</string>
+    <string name="field_offset_ft">左オフセット (ft)</string>
+    <string name="field_lintel_bearing">まぐさ受座 (片側)</string>
+    <string name="action_cancel">キャンセル</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_retry">再試行</string>
+
+    <string name="dialog_new_wall_title">新規ブロック積み壁</string>
+    <string name="field_project_name">プロジェクト名</string>
+    <string name="field_wall_name">壁面立面名称</string>
+    <string name="action_create_wall">壁を作成</string>
+
+    <string name="schedule_batch_title">モルタル配合 &amp; ブロック数量</string>
+    <string name="schedule_units_order">発注総数量</string>
+    <string name="schedule_premixed_80">プレミックスモルタル (25kg)</string>
+    <string name="schedule_premixed_70">プレミックスモルタル (20kg)</string>
+    <string name="schedule_bulk_ratio_header">バラ配合比率 · 種別 %1$s (%2$s)</string>
+    <string name="schedule_portland_lime">セメント (25kg) / 消石灰 (20kg)</string>
+    <string name="schedule_mason_sand">左官用洗砂</string>
+
+    <string name="schedule_reinforcement_title">構造補強 &amp; まぐさ</string>
+    <string name="schedule_grout_volume">コア充填モルタル (%1$s)</string>
+    <string name="schedule_wire_rolls">ラダー/トラスワイヤー (3m)</string>
+
+    <string name="schedule_export_title">資材調達発注エクスポート</string>
+    <string name="action_copy_order">テキストをコピー</string>
+    <string name="action_export_csv">CSV共有</string>
+    <string name="action_export_json">壁面JSON</string>
+
+    <string name="schedule_mortar_matrix_title">ASTMモルタル種別比較</string>
+    <string name="pro_matrix_locked_body">Proにアップグレードすると、M種、S種、N種、O種のセメント・石灰・砂の配合量を比較できます。</string>
+    <string name="schedule_pro_bid_title">企業ロゴ入りPDF見積書</string>
+    <string name="pro_bid_locked_body">Proで人工単価や足場代を反映した施主向けプロ用PDF見積書を作成できます。</string>
+    <string name="field_client_name">施主 / 施工業者名</string>
+    <string name="field_labor_rate">労務費 ($/平米)</string>
+    <string name="field_scaffold_fee">足場代 (一式)</string>
+    <string name="bid_total_proposal">見積総額: %1$s</string>
+    <string name="action_generate_pdf_bid">PDF見積書を作成</string>
+    <string name="action_share_pdf">PDFを共有</string>
+
+    <string name="inspector_title">AI積方 &amp; 目地補修チェッカー</string>
+    <string name="inspector_subtitle">既存の壁の写真を撮影・選択し、Gemini 2.5 Flashで積み方のパターンや目地補修用モルタル量を判定します。</string>
+    <string name="field_inspector_wall_label">壁面位置ラベル</string>
+    <string name="action_pick_wall_photo">壁の写真を選択</string>
+    <string name="action_sample_wall">サンプル壁</string>
+    <string name="inspector_analyzing">積み方パターンと目地状態を解析中…</string>
+    <string name="inspector_repointing_line">劣化度: %1$s · %2$d袋/10平米 · %3$s</string>
+    <string name="inspector_history_title">保存された壁面診断</string>
+    <string name="inspector_history_empty">保存された診断履歴はありません。写真を選ぶかサンプル壁スキャンを実行してください。</string>
+
+    <string name="projects_vault_title">マルチウォールプロジェクト・金庫</string>
+    <string name="projects_vault_empty">壁面データがありません。「新規壁」から積算を始めてください。</string>
+    <string name="action_import_json">インポート</string>
+    <string name="action_new_wall">新規壁</string>
+    <string name="cd_delete_wall">壁を削除</string>
+
+    <string name="presets_title">地域別カスタムブロックプリセット</string>
+    <string name="presets_locked_body">Proで独自の地域特有レンガや異形ブロック寸法を保存できます。</string>
+    <string name="field_preset_name">プリセット名</string>
+    <string name="field_preset_len_in">長さ (インチ)</string>
+    <string name="field_preset_height_in">高さ (インチ)</string>
+    <string name="action_save_preset">保存</string>
+
+    <string name="projects_cloud_sync_title">現場クラウドバックアップ &amp; 同期</string>
+    <string name="cloud_sync_subtitle">Googleアカウントでログインすると、壁データやカスタムプリセットをプライベートクラウドに安全にバックアップできます。</string>
+    <string name="cloud_signed_in_as">%1$sとしてログイン中</string>
+    <string name="action_google_sign_in">Googleでログイン</string>
+    <string name="action_sync_now">今すぐ同期</string>
+    <string name="action_sign_out">ログアウト</string>
+
+    <string name="settings_title">スタジオ設定</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラーを使用</string>
+    <string name="debug_pro_preview_title">デバッグ / Proプレビューテスト</string>
+    <string name="debug_pro_preview_desc">QAテスト用にデバッグビルドでPro機能をローカル解放</string>
+    <string name="action_upgrade_pro">CourseBond Proにアップグレード</string>
+    <string name="action_pro_active">CourseBond Pro 有効</string>
+    <string name="action_unlock_pro">Proをアンロック</string>
+    <string name="action_privacy_policy">プライバシーポリシー</string>
+
+    <string name="paywall_title">CourseBond Pro</string>
+    <string name="paywall_subtitle">本格的な砌磚積算、AI壁診断、PDF見積書、マルチデバイス同期。</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flashによる壁写真の積方・目地補修推定</string>
+    <string name="paywall_benefit_pdf">施主提出用ブランド付きPDF masonry見積書 &amp; まぐさ表</string>
+    <string name="paywall_benefit_sync">プライベート現場クラウドバックアップ &amp; カスタムプリセット</string>
+    <string name="paywall_benefit_matrix">ASTM M/S/N/O種モルタル配合比較マトリクス</string>
+    <string name="paywall_pending_notice">Google Playの購入処理を確認中です。完了次第自動的にアンロックされます。</string>
+    <string name="plan_yearly_title">年間Proプラン</string>
+    <string name="plan_yearly_desc">フル masonryスタジオ &amp; クラウド同期</string>
+    <string name="plan_best_value">一番お得</string>
+    <string name="plan_monthly_title">月間Proプラン</string>
+    <string name="plan_monthly_desc">柔軟な月単位のアクセス</string>
+    <string name="plan_lifetime_title">永続Proプラン</string>
+    <string name="plan_lifetime_desc">買い切り型、追加料金なし</string>
+    <string name="action_restore_purchases">購入を復元</string>
+</resources>

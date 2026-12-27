@@ -1,0 +1,1 @@
+Mauerwerks-, Mörtel- und Sturzrechner für Ziegel und Schalsteine.

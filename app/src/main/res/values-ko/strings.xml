@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_studio">스튜디오</string>
+    <string name="nav_schedule">내역서</string>
+    <string name="nav_inspector">AI 점검</string>
+    <string name="nav_projects">프로젝트</string>
+
+    <string name="badge_free">무료</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="shortcut_cmu_short">CMU 벽체</string>
+    <string name="shortcut_cmu_long">새 8인치 CMU 블록 벽체</string>
+    <string name="shortcut_inspect_short">벽체 점검</string>
+    <string name="shortcut_inspect_long">AI 벽돌 조적 상태 점검</string>
+
+    <string name="widget_description">활성 벽체 수량 및 몰탈 배합 비율</string>
+    <string name="widget_batch_ratio_label">배합 비율</string>
+
+    <string name="elevation_canvas_title">조적 입면도 스튜디오</string>
+    <string name="elevation_canvas_subtitle">%1$d단 · 줄눈 %2$s · %3$s</string>
+    <string name="cd_elevation_canvas">%1$d단, %2$s 쌓기, 줄눈 %3$s</string>
+    <string name="cd_zoom_in">입면도 확대</string>
+    <string name="cd_zoom_out">입면도 축소</string>
+    <string name="cd_zoom_reset">확대/축소 초기화</string>
+    <string name="cd_course_up">조적 1단 추가</string>
+    <string name="cd_course_down">조적 1단 감소</string>
+    <string name="ruler_course_unit">단</string>
+    <string name="legend_units">벽돌/블록</string>
+    <string name="legend_grout_wire">그라우트 / 철선</string>
+    <string name="legend_lintel_bearing">인방 걸침</string>
+
+    <string name="empty_studio_title">활성 조적 벽체 없음</string>
+    <string name="empty_studio_body">오프라인에서 단별 쌓기 형태, 몰탈 배합량, 인방 길이를 계산하려면 벽돌 또는 CMU 벽체를 만드세요.</string>
+    <string name="action_create_first_wall">첫 벽체 만들기</string>
+
+    <string name="kpi_units">주문 수량</string>
+    <string name="kpi_units_sub">-%1$d 공제 · +%2$d 할증</string>
+    <string name="kpi_mortar_bags">80lb 몰탈</string>
+    <string name="kpi_mortar_sub">타입 %1$s · %2$s</string>
+    <string name="kpi_grout_yd">그라우트 yd³</string>
+    <string name="kpi_grout_sub">%1$d 셀</string>
+
+    <string name="split_live_batch_title">실시간 몰탈 배합 및 내역</string>
+    <string name="split_mortar_summary">타입 %1$s (%2$s): 80lb %3$d포 (70lb %4$d포)</string>
+    <string name="split_grout_wire_summary">그라우트: %1$s yd³ · 보강 철선: 10ft %2$d롤</string>
+    <string name="action_view_full_schedule">전체 내역서 및 견적 열기</string>
+
+    <string name="section_unit_and_bond">조적 단위 및 쌓기 방식</string>
+    <string name="unit_modular_brick">모듈형 벽돌</string>
+    <string name="unit_standard_brick">표준형 벽돌</string>
+    <string name="unit_queen_brick">퀸 벽돌</string>
+    <string name="unit_king_brick">킹 벽돌</string>
+    <string name="unit_cmu_4">4\" CMU</string>
+    <string name="unit_cmu_6">6\" CMU</string>
+    <string name="unit_cmu_8">8\" CMU</string>
+    <string name="unit_cmu_12">12\" CMU</string>
+
+    <string name="label_bond_pattern">쌓기 방식</string>
+    <string name="bond_running">길이쌓기</string>
+    <string name="bond_stack">통줄눈쌓기</string>
+    <string name="bond_flemish">프랑스식쌓기</string>
+
+    <string name="section_wall_dimensions">벽체 치수 및 줄눈</string>
+    <string name="field_wall_length_ft">길이 (ft)</string>
+    <string name="field_wall_height_ft">높이 (ft)</string>
+    <string name="label_mortar_joint_and_type">줄눈 두께 및 ASTM 몰탈 등급</string>
+
+    <string name="section_reinforcement_openings">보강재 및 개구부</string>
+    <string name="label_rebar_grout_spacing">수직 철근 셀 그라우팅</string>
+    <string name="label_ladder_wire_toggle">2단마다 수평 보강 철선 배치</string>
+    <string name="label_openings_count">개구부 (%1$d개)</string>
+    <string name="action_add_opening">개구부 추가</string>
+    <string name="opening_lintel_line">%1$s · %2$d\" 걸침 · -%3$d개</string>
+    <string name="cd_remove_opening">개구부 삭제</string>
+
+    <string name="dialog_add_opening_title">창호 또는 문 개구부 추가</string>
+    <string name="field_opening_label">개구부 이름</string>
+    <string name="field_width_ft">너비 (ft)</string>
+    <string name="field_height_ft">높이 (ft)</string>
+    <string name="field_sill_ft">창대 높이 (ft)</string>
+    <string name="field_offset_ft">좌측 이격 (ft)</string>
+    <string name="field_lintel_bearing">양측 인방 걸침 길이</string>
+    <string name="action_cancel">취소</string>
+    <string name="action_close">닫기</string>
+    <string name="action_retry">다시 시도</string>
+
+    <string name="dialog_new_wall_title">새 조적 벽체</string>
+    <string name="field_project_name">프로젝트 이름</string>
+    <string name="field_wall_name">벽체 입면 이름</string>
+    <string name="action_create_wall">벽체 생성</string>
+
+    <string name="schedule_batch_title">몰탈 배합 및 자재 물량</string>
+    <string name="schedule_units_order">총 발주 수량</string>
+    <string name="schedule_premixed_80">레미탈 몰탈 (80lb)</string>
+    <string name="schedule_premixed_70">레미탈 몰탈 (70lb)</string>
+    <string name="schedule_bulk_ratio_header">현장 배합비 · 타입 %1$s (%2$s)</string>
+    <string name="schedule_portland_lime">포틀랜드 (94lb) / 소석회 (50lb)</string>
+    <string name="schedule_mason_sand">세척 미장 모래</string>
+
+    <string name="schedule_reinforcement_title">구조 보강 및 인방 내역</string>
+    <string name="schedule_grout_volume">코어 그라우트 (%1$s)</string>
+    <string name="schedule_wire_rolls">사다리형/트러스 철선 (10ft)</string>
+
+    <string name="schedule_export_title">자재상 발주서 내보내기</string>
+    <string name="action_copy_order">텍스트 복사</string>
+    <string name="action_export_csv">CSV 공유</string>
+    <string name="action_export_json">벽체 JSON</string>
+
+    <string name="schedule_mortar_matrix_title">ASTM 몰탈 타입 비교표</string>
+    <string name="pro_matrix_locked_body">Pro로 업그레이드하여 타입 M, S, N, O의 시멘트·석회·모래 현장 배합량을 나란히 비교하세요.</string>
+    <string name="schedule_pro_bid_title">브랜드 PDF 견적서</string>
+    <string name="pro_bid_locked_body">Pro로 업그레이드하여 노무비와 비계 비용이 포함된 고객 제출용 PDF 조적 견적서를 생성하세요.</string>
+    <string name="field_client_name">고객 / 시공사 이름</string>
+    <string name="field_labor_rate">노무 단가 ($/sq ft)</string>
+    <string name="field_scaffold_fee">비계 비용 ($ 고정)</string>
+    <string name="bid_total_proposal">총 견적 금액: %1$s</string>
+    <string name="action_generate_pdf_bid">PDF 견적서 생성</string>
+    <string name="action_share_pdf">PDF 공유</string>
+
+    <string name="inspector_title">AI 조적 쌓기 및 줄눈 보수 진단</string>
+    <string name="inspector_subtitle">기존 벽돌이나 CMU 벽체 사진을 선택하면 Gemini 2.5 Flash가 쌓기 방식, 규격, 줄눈 보수용 몰탈 포대를 산출합니다.</string>
+    <string name="field_inspector_wall_label">벽체 위치 이름</string>
+    <string name="action_pick_wall_photo">벽체 사진 선택</string>
+    <string name="action_sample_wall">샘플 벽체</string>
+    <string name="inspector_analyzing">쌓기 패턴과 줄눈 상태를 분석 중입니다…</string>
+    <string name="inspector_repointing_line">손상도: %1$s · 100sf당 %2$d포 · %3$s</string>
+    <string name="inspector_history_title">저장된 벽체 점검 기록</string>
+    <string name="inspector_history_empty">저장된 점검 기록이 없습니다. 사진을 선택하거나 샘플 벽체 스캔을 실행하세요.</string>
+
+    <string name="projects_vault_title">다중 벽체 프로젝트 보관함</string>
+    <string name="projects_vault_empty">저장된 벽체가 없습니다. 새 벽체를 눌러 물량 산출을 시작하세요.</string>
+    <string name="action_import_json">가져오기</string>
+    <string name="action_new_wall">새 벽체</string>
+    <string name="cd_delete_wall">벽체 삭제</string>
+
+    <string name="presets_title">맞춤형 지역 자재 규격 프리셋</string>
+    <string name="presets_locked_body">Pro에서 지역별 벽돌 및 건축 블록의 맞춤 치수를 저장할 수 있습니다.</string>
+    <string name="field_preset_name">프리셋 이름</string>
+    <string name="field_preset_len_in">길이 (in)</string>
+    <string name="field_preset_height_in">높이 (in)</string>
+    <string name="action_save_preset">저장</string>
+
+    <string name="projects_cloud_sync_title">현장 팀 클라우드 백업 및 동기화</string>
+    <string name="cloud_sync_subtitle">원하는 경우 Google 계정으로 로그인하여 벽체 데이터, 자재 프리셋, 점검 로그를 비공개 클라우드에 백업하세요.</string>
+    <string name="cloud_signed_in_as">%1$s 계정으로 로그인됨</string>
+    <string name="action_google_sign_in">Google로 로그인</string>
+    <string name="action_sync_now">지금 동기화</string>
+    <string name="action_sign_out">로그아웃</string>
+
+    <string name="settings_title">스튜디오 환경설정</string>
+    <string name="settings_dynamic_color">Material You 동적 색상 사용</string>
+    <string name="debug_pro_preview_title">디버그 / 테스트 Pro 미리보기</string>
+    <string name="debug_pro_preview_desc">QA 테스트용 디버그 빌드에서 Pro 도구 로컬 잠금 해제</string>
+    <string name="action_upgrade_pro">CourseBond Pro 업그레이드</string>
+    <string name="action_pro_active">CourseBond Pro 활성화됨</string>
+    <string name="action_unlock_pro">Pro 잠금 해제</string>
+    <string name="action_privacy_policy">개인정보 처리방침</string>
+
+    <string name="paywall_title">CourseBond Pro</string>
+    <string name="paywall_subtitle">상업용 조적 물량 산출, AI 벽체 진단, PDF 견적서, 멀티 디바이스 동기화.</string>
+    <string name="paywall_benefit_ai">Gemini 2.5 Flash 기반 사진 판독 및 줄눈 보수 산출</string>
+    <string name="paywall_benefit_pdf">고객 제출용 브랜드 PDF 견적서 및 인방 일람표</string>
+    <string name="paywall_benefit_sync">비공개 팀 클라우드 백업 및 맞춤형 자재 규격</string>
+    <string name="paywall_benefit_matrix">ASTM 타입 M / S / N / O 현장 배합 비교 매트릭스</string>
+    <string name="paywall_pending_notice">Google Play 결제가 승인 대기 중이며, 확인 완료 시 자동으로 잠금 해제됩니다.</string>
+    <string name="plan_yearly_title">연간 Pro</string>
+    <string name="plan_yearly_desc">전체 조적 스튜디오 및 클라우드 동기화</string>
+    <string name="plan_best_value">최고 가성비</string>
+    <string name="plan_monthly_title">월간 Pro</string>
+    <string name="plan_monthly_desc">유연한 월 단위 이용</string>
+    <string name="plan_lifetime_title">평생 Pro</string>
+    <string name="plan_lifetime_desc">정기 결제 없는 일회성 영구 소장</string>
+    <string name="action_restore_purchases">구매 복원</string>
+</resources>

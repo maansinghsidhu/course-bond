@@ -1,0 +1,1 @@
+Version initiale de CourseBond pour Android avec atelier d'élévation de maçonnerie, calcul de mortier, widget Glance et outils Pro IA Gemini 2.5 Flash.

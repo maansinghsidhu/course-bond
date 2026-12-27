@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CourseBond</string>
+    <string name="nav_studio">Studi</string>
+    <string name="nav_schedule">Program</string>
+    <string name="nav_inspector">Inspeksi</string>
+    <string name="nav_projects">Proyek</string>
+
+    <string name="badge_free">Gratis</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="shortcut_cmu_short">Dinding CMU</string>
+    <string name="shortcut_cmu_long">Dinding Blok Beton 8-inci Baru</string>
+    <string name="shortcut_inspect_short">Inspeksi Dinding</string>
+    <string name="shortcut_inspect_long">Inspektur Ikatan Dinding AI</string>
+
+    <string name="widget_description">Jumlah unit dinding aktif &amp; rasio adukan mortar</string>
+    <string name="widget_batch_ratio_label">Rasio Adukan</string>
+
+    <string name="elevation_canvas_title">Studio Elevasi Kursus</string>
+    <string name="elevation_canvas_subtitle">%1$d kursus · siar %2$s · %3$s</string>
+    <string name="cd_elevation_canvas">%1$d kursus, ikatan %2$s, siar mortar %3$s</string>
+    <string name="cd_zoom_in">Perbesar elevasi</string>
+    <string name="cd_zoom_out">Perkecil elevasi</string>
+    <string name="cd_zoom_reset">Reset zoom elevasi</string>
+    <string name="cd_course_up">Tambah satu kursus pasangan bata</string>
+    <string name="cd_course_down">Kurangi satu kursus pasangan bata</string>
+    <string name="ruler_course_unit">Kursus</string>
+    <string name="legend_units">Unit</string>
+    <string name="legend_grout_wire">Grout / Kawat</string>
+    <string name="legend_lintel_bearing">Tumpuan Litel</string>
+
+    <string name="empty_studio_title">Tidak Ada Dinding Batu Aktif</string>
+    <string name="empty_studio_body">Buat dinding bata atau CMU untuk memeriksa geometri ikatan kursus, adukan mortar, dan litel secara offline.</string>
+    <string name="action_create_first_wall">Buat Dinding Pertama</string>
+
+    <string name="kpi_units">Unit</string>
+    <string name="kpi_units_sub">-%1$d potong · +%2$d sisa</string>
+    <string name="kpi_mortar_bags">Mortar 80lb</string>
+    <string name="kpi_mortar_sub">Tipe %1$s · %2$s</string>
+    <string name="kpi_grout_yd">Grout yd³</string>
+    <string name="kpi_grout_sub">%1$d sel</string>
+
+    <string name="split_live_batch_title">Adukan Mortar &amp; Jadwal Langsung</string>
+    <string name="split_mortar_summary">Tipe %1$s (%2$s): %3$d × sak 80-lb (%4$d × 70-lb)</string>
+    <string name="split_grout_wire_summary">Grout: %1$s yd³ · Kawat: %2$d × rol 10-ft</string>
+    <string name="action_view_full_schedule">Buka Jadwal &amp; Penawaran Lengkap</string>
+
+    <string name="section_unit_and_bond">Unit Batu &amp; Ikatan</string>
+    <string name="unit_modular_brick">Bata Modular</string>
+    <string name="unit_standard_brick">Bata Standar</string>
+    <string name="unit_queen_brick">Bata Queen</string>
+    <string name="unit_king_brick">Bata King</string>
+    <string name="unit_cmu_4">CMU 4\"</string>
+    <string name="unit_cmu_6">CMU 6\"</string>
+    <string name="unit_cmu_8">CMU 8\"</string>
+    <string name="unit_cmu_12">CMU 12\"</string>
+
+    <string name="label_bond_pattern">Pola Ikatan</string>
+    <string name="bond_running">Berjalan (Running)</string>
+    <string name="bond_stack">Tumpuk (Stack)</string>
+    <string name="bond_flemish">Flemish</string>
+
+    <string name="section_wall_dimensions">Dimensi &amp; Siar Mortar</string>
+    <string name="field_wall_length_ft">Panjang (ft)</string>
+    <string name="field_wall_height_ft">Tinggi (ft)</string>
+    <string name="label_mortar_joint_and_type">Siar Mortar &amp; Tipe ASTM</string>
+
+    <string name="section_reinforcement_openings">Tulangan &amp; Bukaan</string>
+    <string name="label_rebar_grout_spacing">Pengecoran Sel Tulangan Vertikal</string>
+    <string name="label_ladder_wire_toggle">Kawat horizontal tiap 2 kursus</string>
+    <string name="label_openings_count">Bukaan (%1$d)</string>
+    <string name="action_add_opening">Tambah Bukaan</string>
+    <string name="opening_lintel_line">%1$s · tumpuan %2$d\" · -%3$d unit</string>
+    <string name="cd_remove_opening">Hapus bukaan</string>
+
+    <string name="dialog_add_opening_title">Tambah Bukaan Jendela atau Pintu</string>
+    <string name="field_opening_label">Label Bukaan</string>
+    <string name="field_width_ft">Lebar (ft)</string>
+    <string name="field_height_ft">Tinggi (ft)</string>
+    <string name="field_sill_ft">Ambang (ft)</string>
+    <string name="field_offset_ft">Geseran Kiri (ft)</string>
+    <string name="field_lintel_bearing">Tumpuan Kusen per Sisi</string>
+    <string name="action_cancel">Batal</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_retry">Coba Lagi</string>
+
+    <string name="dialog_new_wall_title">Dinding Batu Baru</string>
+    <string name="field_project_name">Nama Proyek</string>
+    <string name="field_wall_name">Nama Elevasi Dinding</string>
+    <string name="action_create_wall">Buat Dinding</string>
+
+    <string name="schedule_batch_title">Adukan Mortar &amp; Jumlah Unit</string>
+    <string name="schedule_units_order">Total Unit Dipesan</string>
+    <string name="schedule_premixed_80">Mortar Premix (80-lb)</string>
+    <string name="schedule_premixed_70">Mortar Premix (70-lb)</string>
+    <string name="schedule_bulk_ratio_header">Rasio Campuran Curah · Tipe %1$s (%2$s)</string>
+    <string name="schedule_portland_lime">Portland (94-lb) / Kapur (50-lb)</string>
+    <string name="schedule_mason_sand">Pasir Pasang Dicuci</string>
+
+    <string name="schedule_reinforcement_title">Tulangan Struktural &amp; Litel</string>
+    <string name="schedule_grout_volume">Grout Inti (%1$s)</string>
+    <string name="schedule_wire_rolls">Kawat Tangga/Truss (10-ft)</string>
+
+    <string name="schedule_export_title">Ekspor Pesanan Toko Bata</string>
+    <string name="action_copy_order">Salin Teks</string>
+    <string name="action_export_csv">Bagikan CSV</string>
+    <string name="action_export_json">JSON Dinding</string>
+
+    <string name="schedule_mortar_matrix_title">Perbandingan Tipe Mortar ASTM</string>
+    <string name="pro_matrix_locked_body">Buka Pro untuk membandingkan kuantitas semen curah, kapur, dan pasir Tipe M, S, N, dan O berdampingan.</string>
+    <string name="schedule_pro_bid_title">Penawaran PDF Klien Bermerek</string>
+    <string name="pro_bid_locked_body">Buka Pro untuk menghasilkan proposal batu PDF siap klien dengan tarif tenaga kerja dan perancah khusus.</string>
+    <string name="field_client_name">Nama Klien / Kontraktor</string>
+    <string name="field_labor_rate">Tenaga Kerja ($/sq ft)</string>
+    <string name="field_scaffold_fee">Perancah ($ flat)</string>
+    <string name="bid_total_proposal">Total Proposal: %1$s</string>
+    <string name="action_generate_pdf_bid">Buat Penawaran PDF</string>
+    <string name="action_share_pdf">Bagikan PDF</string>
+
+    <string name="inspector_title">Penilai Ikatan Dinding &amp; Penambalan AI</string>
+    <string name="inspector_subtitle">Pilih foto dinding bata atau CMU yang ada untuk mengklasifikasikan pola ikatan, ukuran unit, dan sak penambalan mortar menggunakan Gemini 2.5 Flash.</string>
+    <string name="field_inspector_wall_label">Label Lokasi Dinding</string>
+    <string name="action_pick_wall_photo">Pilih Foto Dinding</string>
+    <string name="action_sample_wall">Dinding Sampel</string>
+    <string name="inspector_analyzing">Menganalisis pola ikatan dan kondisi siar…</string>
+    <string name="inspector_repointing_line">Keparahan: %1$s · %2$d sak/100 sf · %3$s</string>
+    <string name="inspector_history_title">Inspeksi Dinding Tersimpan</string>
+    <string name="inspector_history_empty">Belum ada inspeksi dinding tersimpan. Pilih foto atau jalankan pemindaian dinding sampel.</string>
+
+    <string name="projects_vault_title">Brankas Proyek Multi-Dinding</string>
+    <string name="projects_vault_empty">Belum ada dinding tersimpan. Ketuk Dinding Baru untuk mulai mengestimasi.</string>
+    <string name="action_import_json">Impor</string>
+    <string name="action_new_wall">Dinding Baru</string>
+    <string name="cd_delete_wall">Hapus dinding</string>
+
+    <string name="presets_title">Preset Unit Regional Kustom</string>
+    <string name="presets_locked_body">Simpan dimensi bata regional dan blok arsitektural kustom dengan Pro.</string>
+    <string name="field_preset_name">Nama Preset</string>
+    <string name="field_preset_len_in">Panjang (in)</string>
+    <string name="field_preset_height_in">Tinggi (in)</string>
+    <string name="action_save_preset">Simpan</string>
+
+    <string name="projects_cloud_sync_title">Cadangan &amp; Sinkronisasi Cloud Kru</string>
+    <string name="cloud_sync_subtitle">Masuk secara opsional dengan Google untuk mencadangkan dinding, preset unit kustom, dan log inspeksi ke brankas cloud pribadi Anda.</string>
+    <string name="cloud_signed_in_as">Masuk sebagai %1$s</string>
+    <string name="action_google_sign_in">Masuk dengan Google</string>
+    <string name="action_sync_now">Sinkronkan Sekarang</string>
+    <string name="action_sign_out">Keluar</string>
+
+    <string name="settings_title">Preferensi Studio</string>
+    <string name="settings_dynamic_color">Gunakan warna dinamis Material You</string>
+    <string name="debug_pro_preview_title">Debug / Uji Pratinjau Pro</string>
+    <string name="debug_pro_preview_desc">Buka kunci alat Pro secara lokal dalam build debug untuk pengujian QA</string>
+    <string name="action_upgrade_pro">Tingkatkan ke CourseBond Pro</string>
+    <string name="action_pro_active">CourseBond Pro Aktif</string>
+    <string name="action_unlock_pro">Buka Pro</string>
+    <string name="action_privacy_policy">Kebijakan Privasi</string>
+
+    <string name="paywall_title">CourseBond Pro</string>
+    <string name="paywall_subtitle">Estimasi batu komersial, inspeksi dinding AI, penawaran PDF, dan sinkronisasi multi-perangkat.</string>
+    <string name="paywall_benefit_ai">Estimator ikatan &amp; penambalan foto dinding Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_pdf">Proposal batu PDF siap klien bermerek &amp; jadwal litel</string>
+    <string name="paywall_benefit_sync">Cadangan cloud kru pribadi &amp; preset unit kustom</string>
+    <string name="paywall_benefit_matrix">Matriks perbandingan mortar curah Tipe ASTM M / S / N / O</string>
+    <string name="paywall_pending_notice">Pembelian Google Play tertunda konfirmasi dan akan terbuka secara otomatis setelah selesai.</string>
+    <string name="plan_yearly_title">Pro Tahunan</string>
+    <string name="plan_yearly_desc">Studio batu lengkap &amp; sinkronisasi cloud</string>
+    <string name="plan_best_value">Nilai Terbaik</string>
+    <string name="plan_monthly_title">Pro Bulanan</string>
+    <string name="plan_monthly_desc">Akses bulanan yang fleksibel</string>
+    <string name="plan_lifetime_title">Pro Seumur Hidup</string>
+    <string name="plan_lifetime_desc">Buka sekali, tanpa biaya berulang</string>
+    <string name="action_restore_purchases">Pulihkan Pembelian</string>
+</resources>

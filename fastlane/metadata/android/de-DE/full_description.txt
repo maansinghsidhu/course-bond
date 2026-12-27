@@ -1,0 +1,15 @@
+CourseBond ist die professionelle Offline-App für Maurer, Poliere und Kalkulatoren im Rohbau und Mauerwerksbau.
+
+Berechnen Sie exakt Ziegel, Klinker und Schalsteine (CMU) in allen gängigen Formaten mit präzisen Fugenstärken. Visualisieren Sie interaktive Schichtansichten im Läufer- oder Binderverband, fügen Sie Wandöffnungen mit Sturzauflagern hinzu und ermitteln Sie sofort den Bedarf an Trockenmörtel, Kernbeton und Bettungsfugenarmierung.
+
+Hauptfunktionen:
+• Interaktives Schichtstudio mit Zoom und haptischem Schichtlineal.
+• Automatische Mörtelmengenberechnung (ASTM-Typen M, S, N, O) und Kammerbeton.
+• Export von Materialbestellungen als CSV, Text oder JSON.
+• 100% offline nutzbar, keine Werbung, keine Registrierungspflicht.
+
+Optionale Pro-Funktionen:
+• KI-Mauerwerksprüfung per Foto mit Gemini 2.5 Flash zur Verbands- und Fugenanalyse.
+• Professionelle Kundenangebote als PDF mit Lohn- und Gerüstkosten.
+• Verschlüsseltes Cloud-Backup und benutzerdefinierte Steinformate.
+• ASTM-Mörtelvergleichsmatrix.

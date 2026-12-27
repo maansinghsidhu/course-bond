@@ -1,0 +1,235 @@
+package com.northfield.coursebond.ui.components
+
+import android.app.Activity
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.CheckCircle
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.unit.dp
+import com.northfield.coursebond.R
+import com.northfield.coursebond.data.billing.BillingPlan
+import com.northfield.coursebond.data.billing.BillingUiState
+import com.northfield.coursebond.ui.theme.MetricMonoStyle
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
+@Composable
+fun CourseBondPaywallSheet(
+    billingState: BillingUiState,
+    onDismiss: () -> Unit,
+    onPurchase: (Activity, BillingPlan) -> Unit,
+    onRestore: () -> Unit,
+    onToggleDebugPreview: (Boolean) -> Unit,
+) {
+    val activity = LocalContext.current as? Activity
+
+    ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(
+            modifier =
+                Modifier
+                    .fillMaxWidth()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 20.dp, vertical = 8.dp)
+                    .semantics { testTagsAsResourceId = true },
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            Text(
+                text = stringResource(R.string.paywall_title),
+                style = MaterialTheme.typography.headlineMedium,
+            )
+            Text(
+                text = stringResource(R.string.paywall_subtitle),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+
+            PaywallBenefitRow(stringResource(R.string.paywall_benefit_ai))
+            PaywallBenefitRow(stringResource(R.string.paywall_benefit_pdf))
+            PaywallBenefitRow(stringResource(R.string.paywall_benefit_sync))
+            PaywallBenefitRow(stringResource(R.string.paywall_benefit_matrix))
+
+            if (billingState.hasPendingPurchase) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                ) {
+                    Text(
+                        text = stringResource(R.string.paywall_pending_notice),
+                        style = MaterialTheme.typography.bodyMedium,
+                        modifier = Modifier.padding(12.dp),
+                    )
+                }
+            }
+
+            PlanOptionCard(
+                title = stringResource(R.string.plan_yearly_title),
+                subtitle = stringResource(R.string.plan_yearly_desc),
+                price = billingState.productPrices[BillingPlan.YEARLY.productId] ?: BillingPlan.YEARLY.fallbackPrice,
+                highlighted = true,
+                badgeText = stringResource(R.string.plan_best_value),
+                tag = "btn_buy_yearly",
+                onClick = { activity?.let { onPurchase(it, BillingPlan.YEARLY) } },
+            )
+            PlanOptionCard(
+                title = stringResource(R.string.plan_monthly_title),
+                subtitle = stringResource(R.string.plan_monthly_desc),
+                price = billingState.productPrices[BillingPlan.MONTHLY.productId] ?: BillingPlan.MONTHLY.fallbackPrice,
+                highlighted = false,
+                badgeText = null,
+                tag = "btn_buy_monthly",
+                onClick = { activity?.let { onPurchase(it, BillingPlan.MONTHLY) } },
+            )
+            PlanOptionCard(
+                title = stringResource(R.string.plan_lifetime_title),
+                subtitle = stringResource(R.string.plan_lifetime_desc),
+                price = billingState.productPrices[BillingPlan.LIFETIME.productId] ?: BillingPlan.LIFETIME.fallbackPrice,
+                highlighted = false,
+                badgeText = null,
+                tag = "btn_buy_lifetime",
+                onClick = { activity?.let { onPurchase(it, BillingPlan.LIFETIME) } },
+            )
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                OutlinedButton(
+                    onClick = onRestore,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_restore_purchases"),
+                ) {
+                    Text(stringResource(R.string.action_restore_purchases))
+                }
+                TextButton(
+                    onClick = onDismiss,
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_close_paywall"),
+                ) {
+                    Text(stringResource(R.string.action_close))
+                }
+            }
+
+            if (billingState.isDebugBuild) {
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = MaterialTheme.colorScheme.surfaceVariant,
+                    modifier = Modifier.fillMaxWidth(),
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = stringResource(R.string.debug_pro_preview_title),
+                                style = MaterialTheme.typography.labelLarge,
+                            )
+                            Text(
+                                text = stringResource(R.string.debug_pro_preview_desc),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
+                        Switch(
+                            checked = billingState.debugPreviewEnabled,
+                            onCheckedChange = onToggleDebugPreview,
+                            modifier = Modifier.testTag("switch_paywall_debug_pro"),
+                        )
+                    }
+                }
+            }
+            Spacer(modifier = Modifier.height(12.dp))
+        }
+    }
+}
+
+@Composable
+private fun PaywallBenefitRow(text: String) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Icon(
+            imageVector = Icons.Default.CheckCircle,
+            contentDescription = null,
+            tint = MaterialTheme.colorScheme.tertiary,
+        )
+        Text(text = text, style = MaterialTheme.typography.bodyLarge)
+    }
+}
+
+@Composable
+private fun PlanOptionCard(
+    title: String,
+    subtitle: String,
+    price: String,
+    highlighted: Boolean,
+    badgeText: String?,
+    tag: String,
+    onClick: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(14.dp),
+        color = if (highlighted) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+        border = if (highlighted) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(end = 8.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                    Text(text = title, style = MaterialTheme.typography.titleMedium)
+                    if (badgeText != null) {
+                        AssistChip(onClick = onClick, label = { Text(badgeText) })
+                    }
+                }
+                Text(
+                    text = subtitle,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Button(
+                onClick = onClick,
+                modifier = Modifier.heightIn(min = 48.dp).testTag(tag),
+            ) {
+                Text(text = price, style = MetricMonoStyle)
+            }
+        }
+    }
+}

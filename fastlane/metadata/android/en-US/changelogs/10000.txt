@@ -1,0 +1,1 @@
+Initial release of CourseBond: offline brick & CMU course calculator, live bond elevation canvas, mortar batch & core-grout estimator, lintel bearing scheduler, Glance batch widget, and optional Pro AI wall inspector & PDF bid export.

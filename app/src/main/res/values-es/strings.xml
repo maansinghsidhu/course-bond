@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">CourseBond</string>
+    <string name="nav_studio">Estudio</string>
+    <string name="nav_schedule">Despiece</string>
+    <string name="nav_inspector">Inspección</string>
+    <string name="nav_projects">Obras</string>
+
+    <string name="badge_free">Gratis</string>
+    <string name="badge_pro">Pro</string>
+
+    <string name="shortcut_cmu_short">Muro Bloques</string>
+    <string name="shortcut_cmu_long">Nuevo muro de bloques de 20 cm</string>
+    <string name="shortcut_inspect_short">Inspeccionar</string>
+    <string name="shortcut_inspect_long">Inspector IA de juntas y aparejos</string>
+
+    <string name="widget_description">Número de piezas activas y proporción de mezcla de mortero</string>
+    <string name="widget_batch_ratio_label">Proporción de mezcla</string>
+
+    <string name="elevation_canvas_title">Estudio de Alzado de Hiladas</string>
+    <string name="elevation_canvas_subtitle">%1$d hiladas · junta %2$s · %3$s</string>
+    <string name="cd_elevation_canvas">%1$d hiladas, aparejo %2$s, junta de mortero %3$s</string>
+    <string name="cd_zoom_in">Acercar alzado</string>
+    <string name="cd_zoom_out">Alejar alzado</string>
+    <string name="cd_zoom_reset">Restablecer zoom del alzado</string>
+    <string name="cd_course_up">Añadir una hilada de fábrica</string>
+    <string name="cd_course_down">Quitar una hilada de fábrica</string>
+    <string name="ruler_course_unit">Hilada</string>
+    <string name="legend_units">Piezas</string>
+    <string name="legend_grout_wire">Mortero líquido / Escalerilla</string>
+    <string name="legend_lintel_bearing">Apoyo de dintel</string>
+
+    <string name="empty_studio_title">Sin Muro de Fábrica Activo</string>
+    <string name="empty_studio_body">Crea un muro de ladrillo o bloque de hormigón (CMU) para inspeccionar la geometría de hiladas, lotes de mortero y dinteles sin conexión.</string>
+    <string name="action_create_first_wall">Crear Primer Muro</string>
+
+    <string name="kpi_units">Piezas</string>
+    <string name="kpi_units_sub">-%1$d cortes · +%2$d mermas</string>
+    <string name="kpi_mortar_bags">Mortero 35 kg</string>
+    <string name="kpi_mortar_sub">Tipo %1$s · %2$s</string>
+    <string name="kpi_grout_yd">Hormigón relleno yd³</string>
+    <string name="kpi_grout_sub">%1$d celdas</string>
+
+    <string name="split_live_batch_title">Lote de Mortero Activo y Despiece</string>
+    <string name="split_mortar_summary">Tipo %1$s (%2$s): %3$d sacos de 35 kg (%4$d de 30 kg)</string>
+    <string name="split_grout_wire_summary">Relleno celdas: %1$s yd³ · Escalerilla: %2$d rollos de 3 m</string>
+    <string name="action_view_full_schedule">Abrir Despiece y Presupuesto</string>
+
+    <string name="section_unit_and_bond">Pieza de Fábrica y Aparejo</string>
+    <string name="unit_modular_brick">Ladrillo Modular</string>
+    <string name="unit_standard_brick">Ladrillo Estándar</string>
+    <string name="unit_queen_brick">Ladrillo Queen</string>
+    <string name="unit_king_brick">Ladrillo King</string>
+    <string name="unit_cmu_4">Bloque 10 cm</string>
+    <string name="unit_cmu_6">Bloque 15 cm</string>
+    <string name="unit_cmu_8">Bloque 20 cm</string>
+    <string name="unit_cmu_12">Bloque 30 cm</string>
+
+    <string name="label_bond_pattern">Tipo de Aparejo</string>
+    <string name="bond_running">Soga (Traba)</string>
+    <string name="bond_stack">A hueso (Vertical)</string>
+    <string name="bond_flemish">Flamenco (Gótico)</string>
+
+    <string name="section_wall_dimensions">Dimensiones y Junta de Mortero</string>
+    <string name="field_wall_length_ft">Longitud (m / pies)</string>
+    <string name="field_wall_height_ft">Altura (m / pies)</string>
+    <string name="label_mortar_joint_and_type">Junta y Tipo ASTM</string>
+
+    <string name="section_reinforcement_openings">Armadura y Huecos</string>
+    <string name="label_rebar_grout_spacing">Relleno de celdas con redondo</string>
+    <string name="label_ladder_wire_toggle">Armadura horizontal cada 2 hiladas</string>
+    <string name="label_openings_count">Huecos (%1$d)</string>
+    <string name="action_add_opening">Añadir Hueco</string>
+    <string name="opening_lintel_line">%1$s · apoyo %2$d\" · -%3$d piezas</string>
+    <string name="cd_remove_opening">Eliminar hueco</string>
+
+    <string name="dialog_add_opening_title">Añadir Hueco de Ventana o Puerta</string>
+    <string name="field_opening_label">Etiqueta del Hueco</string>
+    <string name="field_width_ft">Ancho</string>
+    <string name="field_height_ft">Alto</string>
+    <string name="field_sill_ft">Alfeizar (Pefecho)</string>
+    <string name="field_offset_ft">Desplazamiento Izquierdo</string>
+    <string name="field_lintel_bearing">Apoyo de jamba por lado</string>
+    <string name="action_cancel">Cancelar</string>
+    <string name="action_close">Cerrar</string>
+    <string name="action_retry">Reintentar</string>
+
+    <string name="dialog_new_wall_title">Nuevo Muro de Fábrica</string>
+    <string name="field_project_name">Nombre de la Obra</string>
+    <string name="field_wall_name">Nombre del Alzado</string>
+    <string name="action_create_wall">Crear Muro</string>
+
+    <string name="schedule_batch_title">Lote de Mortero y Cantidad de Piezas</string>
+    <string name="schedule_units_order">Total de Piezas a Pedir</string>
+    <string name="schedule_premixed_80">Mortero Preparado (35 kg)</string>
+    <string name="schedule_premixed_70">Mortero Preparado (30 kg)</string>
+    <string name="schedule_bulk_ratio_header">Dosificación en Obra · Tipo %1$s (%2$s)</string>
+    <string name="schedule_portland_lime">Cemento Portland (42 kg) / Cal (25 kg)</string>
+    <string name="schedule_mason_sand">Arena de Albañilería Lavada</string>
+
+    <string name="schedule_reinforcement_title">Armadura Estructural y Dinteles</string>
+    <string name="schedule_grout_volume">Hormigón de Relleno (%1$s)</string>
+    <string name="schedule_wire_rolls">Escalerilla de Armadura (3 m)</string>
+
+    <string name="schedule_export_title">Exportar Pedido a Almacén</string>
+    <string name="action_copy_order">Copiar Texto</string>
+    <string name="action_export_csv">Compartir CSV</string>
+    <string name="action_export_json">JSON del Muro</string>
+
+    <string name="schedule_mortar_matrix_title">Comparativa de Morteros ASTM</string>
+    <string name="pro_matrix_locked_body">Desbloquea Pro para comparar cantidades de cemento, cal y arena para morteros tipo M, S, N y O lado a lado.</string>
+    <string name="schedule_pro_bid_title">Presupuesto en PDF para Cliente</string>
+    <string name="pro_bid_locked_body">Desbloquea Pro para generar presupuestos de albañilería profesionales en PDF con tarifas de mano de obra y andamiaje.</string>
+    <string name="field_client_name">Nombre del Cliente / Contratista</string>
+    <string name="field_labor_rate">Mano de obra ($ / m²)</string>
+    <string name="field_scaffold_fee">Andamio ($ fijo)</string>
+    <string name="bid_total_proposal">Total del Presupuesto: %1$s</string>
+    <string name="action_generate_pdf_bid">Generar Presupuesto PDF</string>
+    <string name="action_share_pdf">Compartir PDF</string>
+
+    <string name="inspector_title">Evaluador IA de Aparejos y Rejuntado</string>
+    <string name="inspector_subtitle">Selecciona una foto de un muro existente de ladrillo o bloque para clasificar el aparejo, tamaño de pieza y estado de las llagas usando Gemini 2.5 Flash.</string>
+    <string name="field_inspector_wall_label">Ubicación del Muro</string>
+    <string name="action_pick_wall_photo">Seleccionar Foto de Muro</string>
+    <string name="action_sample_wall">Muro de Prueba</string>
+    <string name="inspector_analyzing">Analizando aparejo y estado de juntas…</string>
+    <string name="inspector_repointing_line">Daños: %1$s · %2$d sacos/100 m² · %3$s</string>
+    <string name="inspector_history_title">Inspecciones Guardadas</string>
+    <string name="inspector_history_empty">No hay inspecciones guardadas. Selecciona una foto o ejecuta un escaneo de prueba.</string>
+
+    <string name="projects_vault_title">Bóveda de Obras y Muros</string>
+    <string name="projects_vault_empty">No hay muros guardados. Pulsa Nuevo Muro para empezar a presupuestar.</string>
+    <string name="action_import_json">Importar</string>
+    <string name="action_new_wall">Nuevo Muro</string>
+    <string name="cd_delete_wall">Eliminar muro</string>
+
+    <string name="presets_title">Bloques y Ladrillos Regionales Personalizados</string>
+    <string name="presets_locked_body">Guarda dimensiones especiales de bloques y ladrillos locales con Pro.</string>
+    <string name="field_preset_name">Nombre del Bloque</string>
+    <string name="field_preset_len_in">Largo (cm)</string>
+    <string name="field_preset_height_in">Alto (cm)</string>
+    <string name="action_save_preset">Guardar</string>
+
+    <string name="projects_cloud_sync_title">Copia en la Nube y Sincronización</string>
+    <string name="cloud_sync_subtitle">Inicia sesión opcionalmente con Google para respaldar muros, formatos personalizados y registros de inspección en tu nube privada.</string>
+    <string name="cloud_signed_in_as">Sesión iniciada como %1$s</string>
+    <string name="action_google_sign_in">Iniciar sesión con Google</string>
+    <string name="action_sync_now">Sincronizar</string>
+    <string name="action_sign_out">Cerrar Sesión</string>
+
+    <string name="settings_title">Preferencias del Estudio</string>
+    <string name="settings_dynamic_color">Usar colores dinámicos Material You</string>
+    <string name="debug_pro_preview_title">Depurar / Probar Vista Pro</string>
+    <string name="debug_pro_preview_desc">Desbloquea herramientas Pro localmente en compilaciones de depuración para QA</string>
+    <string name="action_upgrade_pro">Actualizar a CourseBond Pro</string>
+    <string name="action_pro_active">CourseBond Pro Activo</string>
+    <string name="action_unlock_pro">Desbloquear Pro</string>
+    <string name="action_privacy_policy">Política de Privacidad</string>
+
+    <string name="paywall_title">CourseBond Pro</string>
+    <string name="paywall_subtitle">Presupuestos de albañilería comercial, inspección IA de muros, ofertas en PDF y sincronización multidispositivo.</string>
+    <string name="paywall_benefit_ai">Estimador de aparejos y rejuntado en fotos de muros con Gemini 2.5 Flash</string>
+    <string name="paywall_benefit_pdf">Propuestas comerciales en PDF con despiece de dinteles y mano de obra</string>
+    <string name="paywall_benefit_sync">Copia de seguridad en la nube para cuadrillas y formatos personalizados</string>
+    <string name="paywall_benefit_matrix">Matriz comparativa de dosificaciones ASTM para morteros M, S, N y O</string>
+    <string name="paywall_pending_notice">Una compra en Google Play está pendiente de confirmación y se desbloqueará automáticamente al completarse.</string>
+    <string name="plan_yearly_title">Pro Anual</string>
+    <string name="plan_yearly_desc">Estudio completo de fábrica y nube</string>
+    <string name="plan_best_value">Mejor Valor</string>
+    <string name="plan_monthly_title">Pro Mensual</string>
+    <string name="plan_monthly_desc">Acceso mensual flexible</string>
+    <string name="plan_lifetime_title">Pro Vitalicio</string>
+    <string name="plan_lifetime_desc">Pago único, sin cuotas periódicas</string>
+    <string name="action_restore_purchases">Restaurar Compras</string>
+</resources>

@@ -1,0 +1,16 @@
+CourseBond è il calcolatore strutturale offline per corsi di muratura progettato per muratori, posatori di blocchi e stimatori.
+
+Studio Elevazione Corsi Interattivo:
+• Calcola il conteggio di mattoni modulari, standard, Queen, King o blocchi CMU con geometria esatta dei giunti di malta.
+• Visualizza in tempo reale legature a correre, a testa e fiamminghe su una tela di elevazione zoomabile con aperture ispezionabili al tocco.
+• Dimensiona architravi in acciaio, prefabbricati o a U e deduzioni automatiche degli elementi.
+• Calcola sacchi di malta premiscelata Tipo M, S, N, O oltre ai rapporti di cemento sfuso, calce e sabbia per muratura.
+• Stima i metri cubi di malta liquida di riempimento per celle CMU armate e rotoli di armatura orizzontale a scala.
+• Regola l'altezza del muro per incrementi esatti di corsi con il Righello Corsi a Scatto Aptico.
+• Esporta ordini per la fornace come CSV, JSON o testo semplice senza pubblicità e senza registrazioni obbligatorie.
+
+CourseBond Pro (Aggiornamento Opzionale):
+• Ispettore fotografico per muri con Gemini 2.5 Flash tramite selettore foto senza permessi per classificare schemi di legatura e sacchi di malta per rifacimento giunti.
+• Proposte di muratura professionali in PDF pronte per il cliente con costi di manodopera e ponteggi personalizzati.
+• Matrice di confronto malta sfusa ASTM Tipo M/S/N/O e preset personalizzati di blocchi regionali.
+• Backup e sincronizzazione cloud privati per la squadra tramite accesso Google opzionale.

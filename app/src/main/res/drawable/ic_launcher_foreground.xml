@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Top running course -->
+    <path
+        android:fillColor="#A63A2B"
+        android:pathData="M24,26h28v14h-28z" />
+    <path
+        android:fillColor="#A63A2B"
+        android:pathData="M56,26h28v14h-28z" />
+    <!-- Middle staggered course -->
+    <path
+        android:fillColor="#C24B39"
+        android:pathData="M24,45h12v14h-12z" />
+    <path
+        android:fillColor="#4E5D65"
+        android:pathData="M40,45h28v14h-28z" />
+    <path
+        android:fillColor="#C24B39"
+        android:pathData="M72,45h12v14h-12z" />
+    <!-- Bottom course with grouted rebar accent -->
+    <path
+        android:fillColor="#A63A2B"
+        android:pathData="M24,64h28v14h-28z" />
+    <path
+        android:fillColor="#356347"
+        android:pathData="M56,64h28v14h-28z" />
+</vector>

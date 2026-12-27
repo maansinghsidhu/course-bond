@@ -1,0 +1,16 @@
+CourseBond is the offline structural masonry course calculator built for bricklayers, block masons, and estimators.
+
+Interactive Course Elevation Studio:
+• Calculate Modular, Standard, Queen, and King brick or 4", 6", 8", and 12" CMU block counts with exact 3/8" (or 1/4" / 1/2") mortar joint geometry.
+• Visualize live Running, Stack, and Flemish bonds on a zoomable elevation canvas with tap-to-inspect window and door openings.
+• Size steel angle, precast, or bond-beam lintels with 4" to 8" jamb bearings and automatic unit deductions.
+• Compute Type M, S, N, and O 70-lb/80-lb premixed mortar bags plus bulk Portland, lime, and mason sand ratios.
+• Estimate reinforced CMU core-fill grout cubic yards (16", 24", 32", 48" O.C. or solid) and 10-ft horizontal ladder/truss wire rolls.
+• Scrub wall height by exact course increments with the Haptic Detent Course Ruler, view split-pane ratios on tablets/foldables, and pin the Mortar Batch Glance Widget to your home screen.
+• Export clean brickyard orders as CSV, JSON, or plain text with zero ads and zero mandatory sign-up.
+
+CourseBond Pro (Optional Upgrade):
+• Gemini 2.5 Flash Wall Photo Inspector via zero-permission Photo Picker to classify bond pattern and repointing mortar bags.
+• Branded client-ready PDF masonry proposals with custom labor and scaffold rates.
+• ASTM Type M/S/N/O bulk mortar comparison matrix and custom regional unit presets.
+• Private multi-device cloud backup and sync via optional Google Sign-In.

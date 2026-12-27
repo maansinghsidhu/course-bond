@@ -1,0 +1,15 @@
+CourseBond é o aplicativo offline essencial para pedreiros, mestres de obras e engenheiros calculistas de alvenaria estrutural e de vedação.
+
+Calcule com precisão blocos de concreto (CMU) de 10, 15, 20 ou 30 cm, além de tijolos cerâmicos e modulares, considerando juntas exatas de assentamento. Visualize elevações interativas em tempo real com amarrações a meio tijolo, a prumo ou flamenga, insira vãos de portas e janelas com dimensionamento de vergas e obtenha sacos exatos de argamassa ensacada ou traços de cimento, cal e areia.
+
+Recursos principais:
+• Estúdio de elevação interativo com zoom e régua de fiadas com detentores hápticos.
+• Quantitativo preciso de argamassa (tipos ASTM M, S, N, O) e graute para alvéolos.
+• Exportação de pedidos para depósito em CSV, texto ou JSON.
+• Funcionamento 100% offline, sem anúncios e sem cadastro obrigatório.
+
+Recursos Pro opcionais:
+• Inspetor IA de paredes via foto com Gemini 2.5 Flash para classificar amarrações e desgaste de rejunte.
+• Propostas comerciais em PDF personalizadas para clientes com custos de mão de obra e andaimes.
+• Backup seguro em nuvem e cadastro de blocos regionais personalizados.
+• Matriz comparativa de argamassas ASTM.
