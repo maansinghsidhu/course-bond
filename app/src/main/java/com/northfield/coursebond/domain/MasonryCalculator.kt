@@ -32,6 +32,30 @@ object MasonryCalculator {
         val rolls: Int,
     )
 
+    private data class EstimateAssemblyInput(
+        val spec: WallSpecification,
+        val safeLengthFt: Double,
+        val safeHeightFt: Double,
+        val courseHeightIn: Double,
+        val unitPitchIn: Double,
+        val coursesCount: Int,
+        val unitsPerCourse: Int,
+        val grossUnits: Int,
+        val deductedUnits: Int,
+        val netUnitsBeforeWaste: Int,
+        val wastePercent: Double,
+        val wasteUnits: Int,
+        val mortarCuFt: Double,
+        val premixed70: Int,
+        val premixed80: Int,
+        val bulkMix: BulkMixResult,
+        val groutCells: Int,
+        val groutCuFt: Double,
+        val wire: WireSummary,
+        val openings: List<WallOpening>,
+        val lintels: List<OpeningLintelSchedule>,
+    )
+
     fun calculate(spec: WallSpecification): MasonryEstimate {
         val safeLengthFt = spec.wallLengthFt.coerceIn(1.0, 500.0)
         val safeHeightFt = spec.wallHeightFt.coerceIn(1.0, 120.0)
@@ -52,34 +76,32 @@ object MasonryCalculator {
         val wasteUnits = ceil(netUnitsBeforeWaste * (wastePercent / 100.0)).toInt()
 
         val mortarCuFt = computeMortarCuFt(netUnitsBeforeWaste, dims, jointIn, spec.bondPattern)
-        val premixed70 = ceil(mortarCuFt / MORTAR_BAG_70_CU_FT).toInt()
-        val premixed80 = ceil(mortarCuFt / MORTAR_BAG_80_CU_FT).toInt()
-        val bulkMix = computeBulkMix(mortarCuFt, spec.mortarType)
         val (groutCells, groutCuFt) = computeCoreGrout(spec, dims, coursesCount, openings, courseHeightIn)
-        val wire = computeWireSummary(spec.includeWireReinforcement, coursesCount, safeLengthFt, openings)
 
         return assembleEstimate(
-            spec = spec,
-            safeLengthFt = safeLengthFt,
-            safeHeightFt = safeHeightFt,
-            courseHeightIn = courseHeightIn,
-            unitPitchIn = unitPitchIn,
-            coursesCount = coursesCount,
-            unitsPerCourse = unitsPerCourse,
-            grossUnits = grossUnits,
-            deductedUnits = deductedUnits,
-            netUnitsBeforeWaste = netUnitsBeforeWaste,
-            wastePercent = wastePercent,
-            wasteUnits = wasteUnits,
-            mortarCuFt = mortarCuFt,
-            premixed70 = premixed70,
-            premixed80 = premixed80,
-            bulkMix = bulkMix,
-            groutCells = groutCells,
-            groutCuFt = groutCuFt,
-            wire = wire,
-            openings = openings,
-            lintels = lintels,
+            EstimateAssemblyInput(
+                spec = spec,
+                safeLengthFt = safeLengthFt,
+                safeHeightFt = safeHeightFt,
+                courseHeightIn = courseHeightIn,
+                unitPitchIn = unitPitchIn,
+                coursesCount = coursesCount,
+                unitsPerCourse = unitsPerCourse,
+                grossUnits = grossUnits,
+                deductedUnits = deductedUnits,
+                netUnitsBeforeWaste = netUnitsBeforeWaste,
+                wastePercent = wastePercent,
+                wasteUnits = wasteUnits,
+                mortarCuFt = mortarCuFt,
+                premixed70 = ceil(mortarCuFt / MORTAR_BAG_70_CU_FT).toInt(),
+                premixed80 = ceil(mortarCuFt / MORTAR_BAG_80_CU_FT).toInt(),
+                bulkMix = computeBulkMix(mortarCuFt, spec.mortarType),
+                groutCells = groutCells,
+                groutCuFt = groutCuFt,
+                wire = computeWireSummary(spec.includeWireReinforcement, coursesCount, safeLengthFt, openings),
+                openings = openings,
+                lintels = lintels,
+            ),
         )
     }
 
@@ -121,72 +143,57 @@ object MasonryCalculator {
         return UnitDimensions(len, height, depth, isCmu, core)
     }
 
-    private fun assembleEstimate(
-        spec: WallSpecification,
-        safeLengthFt: Double,
-        safeHeightFt: Double,
-        courseHeightIn: Double,
-        unitPitchIn: Double,
-        coursesCount: Int,
-        unitsPerCourse: Int,
-        grossUnits: Int,
-        deductedUnits: Int,
-        netUnitsBeforeWaste: Int,
-        wastePercent: Double,
-        wasteUnits: Int,
-        mortarCuFt: Double,
-        premixed70: Int,
-        premixed80: Int,
-        bulkMix: BulkMixResult,
-        groutCells: Int,
-        groutCuFt: Double,
-        wire: WireSummary,
-        openings: List<WallOpening>,
-        lintels: List<OpeningLintelSchedule>,
-    ): MasonryEstimate {
-        val grossAreaSqFt = safeLengthFt * safeHeightFt
-        val openingsAreaSqFt = openings.sumOf { it.widthFt * it.heightFt }
+    private fun assembleEstimate(input: EstimateAssemblyInput): MasonryEstimate {
+        val grossAreaSqFt = input.safeLengthFt * input.safeHeightFt
+        val openingsAreaSqFt = input.openings.sumOf { it.widthFt * it.heightFt }
         val halfUnits =
-            when (spec.bondPattern) {
-                BondPattern.RUNNING -> coursesCount / 2 * 2
+            when (input.spec.bondPattern) {
+                BondPattern.RUNNING -> input.coursesCount / 2 * 2
                 BondPattern.STACK -> 0
-                BondPattern.FLEMISH -> max(coursesCount, netUnitsBeforeWaste / 3)
+                BondPattern.FLEMISH -> max(input.coursesCount, input.netUnitsBeforeWaste / 3)
             }
         val mortarComparison =
             MortarType.entries.map { type ->
-                val mix = computeBulkMix(mortarCuFt, type)
-                MortarMatrixRow(type, premixed80, premixed70, mix.portlandBags, mix.limeBags, mix.sandCuYd)
+                val mix = computeBulkMix(input.mortarCuFt, type)
+                MortarMatrixRow(
+                    type,
+                    input.premixed80,
+                    input.premixed70,
+                    mix.portlandBags,
+                    mix.limeBags,
+                    mix.sandCuYd,
+                )
             }
         return MasonryEstimate(
             grossWallAreaSqFt = grossAreaSqFt,
             openingsAreaSqFt = openingsAreaSqFt,
             netWallAreaSqFt = max(0.0, grossAreaSqFt - openingsAreaSqFt),
-            coursesCount = coursesCount,
-            unitsPerCourse = unitsPerCourse,
-            courseHeightIn = courseHeightIn,
-            unitPitchIn = unitPitchIn,
-            grossUnits = grossUnits,
-            deductedUnits = deductedUnits,
-            netUnitsBeforeWaste = netUnitsBeforeWaste,
-            wastePercentApplied = wastePercent,
-            wasteUnits = wasteUnits,
-            totalUnitsToOrder = netUnitsBeforeWaste + wasteUnits,
+            coursesCount = input.coursesCount,
+            unitsPerCourse = input.unitsPerCourse,
+            courseHeightIn = input.courseHeightIn,
+            unitPitchIn = input.unitPitchIn,
+            grossUnits = input.grossUnits,
+            deductedUnits = input.deductedUnits,
+            netUnitsBeforeWaste = input.netUnitsBeforeWaste,
+            wastePercentApplied = input.wastePercent,
+            wasteUnits = input.wasteUnits,
+            totalUnitsToOrder = input.netUnitsBeforeWaste + input.wasteUnits,
             halfUnitsEstimate = halfUnits,
-            mortarCuFt = mortarCuFt,
-            premixed70LbBags = premixed70,
-            premixed80LbBags = premixed80,
-            bulkPortlandBags94Lb = bulkMix.portlandBags,
-            bulkHydratedLimeBags50Lb = bulkMix.limeBags,
-            bulkMasonSandCuYd = bulkMix.sandCuYd,
-            bulkSandTons = bulkMix.sandCuYd * SAND_TONS_PER_CU_YD,
-            groutedCellsCount = groutCells,
-            groutCuFt = groutCuFt,
-            groutCuYd = groutCuFt / CU_FT_PER_CU_YD,
-            groutBags80Lb = if (groutCuFt > 0.0) ceil(groutCuFt / GROUT_BAG_80_CU_FT).toInt() else 0,
-            wireReinforcementCourses = wire.courses,
-            wireLinearFt = wire.linearFt,
-            wire10FtRolls = wire.rolls,
-            lintelSchedules = lintels,
+            mortarCuFt = input.mortarCuFt,
+            premixed70LbBags = input.premixed70,
+            premixed80LbBags = input.premixed80,
+            bulkPortlandBags94Lb = input.bulkMix.portlandBags,
+            bulkHydratedLimeBags50Lb = input.bulkMix.limeBags,
+            bulkMasonSandCuYd = input.bulkMix.sandCuYd,
+            bulkSandTons = input.bulkMix.sandCuYd * SAND_TONS_PER_CU_YD,
+            groutedCellsCount = input.groutCells,
+            groutCuFt = input.groutCuFt,
+            groutCuYd = input.groutCuFt / CU_FT_PER_CU_YD,
+            groutBags80Lb = if (input.groutCuFt > 0.0) ceil(input.groutCuFt / GROUT_BAG_80_CU_FT).toInt() else 0,
+            wireReinforcementCourses = input.wire.courses,
+            wireLinearFt = input.wire.linearFt,
+            wire10FtRolls = input.wire.rolls,
+            lintelSchedules = input.lintels,
             mortarComparison = mortarComparison,
         )
     }

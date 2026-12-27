@@ -49,6 +49,43 @@ data class BillingUiState(
     val statusMessage: String? = null,
 )
 
+private object BillingClientQueries {
+    fun queryCatalog(
+        client: BillingClient,
+        productType: String,
+        productIds: List<String>,
+        onDetailsLoaded: (List<ProductDetails>) -> Unit,
+    ) {
+        if (productIds.isEmpty()) return
+        val products =
+            productIds.map { id ->
+                QueryProductDetailsParams.Product.newBuilder()
+                    .setProductId(id)
+                    .setProductType(productType)
+                    .build()
+            }
+        val params = QueryProductDetailsParams.newBuilder().setProductList(products).build()
+        client.queryProductDetailsAsync(params) { result, detailsResult ->
+            if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+                onDetailsLoaded(detailsResult.productDetailsList)
+            }
+        }
+    }
+
+    fun queryPurchases(
+        client: BillingClient,
+        productType: String,
+        onPurchasesLoaded: (List<Purchase>) -> Unit,
+    ) {
+        val params = QueryPurchasesParams.newBuilder().setProductType(productType).build()
+        client.queryPurchasesAsync(params) { result, purchases ->
+            if (result.responseCode == BillingClient.BillingResponseCode.OK) {
+                onPurchasesLoaded(purchases)
+            }
+        }
+    }
+}
+
 class EntitlementRepository(
     context: Context,
     private val preferencesStore: AppPreferencesStore,
@@ -95,13 +132,17 @@ class EntitlementRepository(
                     val ok = billingResult.responseCode == BillingClient.BillingResponseCode.OK
                     _state.update { it.copy(isConnected = ok) }
                     if (ok) {
-                        queryCatalogByType(
+                        BillingClientQueries.queryCatalog(
+                            billingClient,
                             BillingClient.ProductType.SUBS,
                             BillingPlan.entries.filter { it.isSubscription }.map { it.productId },
+                            ::mergeCatalogDetails,
                         )
-                        queryCatalogByType(
+                        BillingClientQueries.queryCatalog(
+                            billingClient,
                             BillingClient.ProductType.INAPP,
                             BillingPlan.entries.filterNot { it.isSubscription }.map { it.productId },
+                            ::mergeCatalogDetails,
                         )
                         refreshEntitlements()
                     }
@@ -116,8 +157,12 @@ class EntitlementRepository(
 
     fun refreshEntitlements() {
         if (!billingClient.isReady) return
-        queryPurchasesForType(BillingClient.ProductType.SUBS)
-        queryPurchasesForType(BillingClient.ProductType.INAPP)
+        BillingClientQueries.queryPurchases(billingClient, BillingClient.ProductType.SUBS) {
+            handlePurchases(it, isSubs = true, isMixedUpdate = false)
+        }
+        BillingClientQueries.queryPurchases(billingClient, BillingClient.ProductType.INAPP) {
+            handlePurchases(it, isSubs = false, isMixedUpdate = false)
+        }
     }
 
     fun restorePurchases() {
@@ -193,45 +238,17 @@ class EntitlementRepository(
         }
     }
 
-    private fun queryCatalogByType(
-        productType: String,
-        productIds: List<String>,
-    ) {
-        if (productIds.isEmpty()) return
-        val products =
-            productIds.map { id ->
-                QueryProductDetailsParams.Product.newBuilder()
-                    .setProductId(id)
-                    .setProductType(productType)
-                    .build()
-            }
-        val params = QueryProductDetailsParams.newBuilder().setProductList(products).build()
-        billingClient.queryProductDetailsAsync(params) { result, detailsResult ->
-            if (result.responseCode != BillingClient.BillingResponseCode.OK) return@queryProductDetailsAsync
-            val updatedPrices = _state.value.productPrices.toMutableMap()
-            detailsResult.productDetailsList.forEach { details ->
-                productDetailsMap[details.productId] = details
-                val priceText =
-                    details.subscriptionOfferDetails?.firstOrNull()?.pricingPhases
-                        ?.pricingPhaseList?.firstOrNull()?.formattedPrice
-                        ?: details.oneTimePurchaseOfferDetails?.formattedPrice
-                if (!priceText.isNullOrBlank()) updatedPrices[details.productId] = priceText
-            }
-            _state.update { it.copy(productPrices = updatedPrices) }
+    private fun mergeCatalogDetails(list: List<ProductDetails>) {
+        val updatedPrices = _state.value.productPrices.toMutableMap()
+        list.forEach { details ->
+            productDetailsMap[details.productId] = details
+            val priceText =
+                details.subscriptionOfferDetails?.firstOrNull()?.pricingPhases
+                    ?.pricingPhaseList?.firstOrNull()?.formattedPrice
+                    ?: details.oneTimePurchaseOfferDetails?.formattedPrice
+            if (!priceText.isNullOrBlank()) updatedPrices[details.productId] = priceText
         }
-    }
-
-    private fun queryPurchasesForType(productType: String) {
-        val params = QueryPurchasesParams.newBuilder().setProductType(productType).build()
-        billingClient.queryPurchasesAsync(params) { result, purchases ->
-            if (result.responseCode == BillingClient.BillingResponseCode.OK) {
-                handlePurchases(
-                    purchases = purchases,
-                    isSubs = productType == BillingClient.ProductType.SUBS,
-                    isMixedUpdate = false,
-                )
-            }
-        }
+        _state.update { it.copy(productPrices = updatedPrices) }
     }
 
     private fun handlePurchases(

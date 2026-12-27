@@ -305,7 +305,7 @@ class CourseBondViewModel(application: Application) : AndroidViewModel(applicati
                 is WallAction.ApplyPreset -> {
                     val snap = uiState.value
                     coordinator.saveUpdatedWall(snap.activeWall, snap.walls.isEmpty()) { wall ->
-                        coordinator.applyPresetToWall(wall, action.preset)
+                        WallTransformHelper.applyPresetToWall(wall, action.preset)
                     }
                     localUiState.update { it.copy(destination = StudioDestination.STUDIO) }
                 }
@@ -336,7 +336,7 @@ class CourseBondViewModel(application: Application) : AndroidViewModel(applicati
                             wallHeightFt = action.heightFt.coerceIn(2.0, 60.0),
                         )
                     is WallAction.StepCourses ->
-                        coordinator.applyCourseStep(
+                        WallTransformHelper.applyCourseStep(
                             wall,
                             snap.estimate.coursesCount,
                             snap.estimate.courseHeightIn,
@@ -347,7 +347,7 @@ class CourseBondViewModel(application: Application) : AndroidViewModel(applicati
                     is WallAction.SetReinforcement ->
                         wall.copy(rebarSpacing = action.rebarSpacing, includeWireReinforcement = action.includeWire)
                     is WallAction.AddOpening -> {
-                        val opening = coordinator.buildOpening(action)
+                        val opening = WallTransformHelper.buildOpening(action)
                         localUiState.update { it.copy(selectedOpeningId = opening.id) }
                         wall.copy(openings = wall.openings + opening)
                     }

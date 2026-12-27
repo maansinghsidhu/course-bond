@@ -64,9 +64,7 @@ fun AddOpeningDialog(
                 modifier = Modifier.semantics { testTagsAsResourceId = true },
             )
         },
-        text = {
-            AddOpeningFormBody(form = form, onChange = { form = it })
-        },
+        text = { AddOpeningFormBody(form = form, onChange = { form = it }) },
         confirmButton = {
             Button(
                 onClick = {
@@ -137,43 +135,7 @@ private fun AddOpeningFormBody(
             singleLine = true,
             modifier = Modifier.fillMaxWidth().testTag("input_opening_label"),
         )
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(
-                value = form.widthText,
-                onValueChange = { onChange(form.copy(widthText = it)) },
-                label = { Text(stringResource(R.string.field_width_ft)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                singleLine = true,
-                modifier = Modifier.weight(1f).testTag("input_opening_width"),
-            )
-            OutlinedTextField(
-                value = form.heightText,
-                onValueChange = { onChange(form.copy(heightText = it)) },
-                label = { Text(stringResource(R.string.field_height_ft)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                singleLine = true,
-                modifier = Modifier.weight(1f).testTag("input_opening_height"),
-            )
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            OutlinedTextField(
-                value = form.sillText,
-                onValueChange = { onChange(form.copy(sillText = it)) },
-                enabled = form.kind != OpeningKind.DOOR,
-                label = { Text(stringResource(R.string.field_sill_ft)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                singleLine = true,
-                modifier = Modifier.weight(1f).testTag("input_opening_sill"),
-            )
-            OutlinedTextField(
-                value = form.offsetText,
-                onValueChange = { onChange(form.copy(offsetText = it)) },
-                label = { Text(stringResource(R.string.field_offset_ft)) },
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                singleLine = true,
-                modifier = Modifier.weight(1f).testTag("input_opening_offset"),
-            )
-        }
+        OpeningDimensionFields(form = form, onChange = onChange)
         Text(text = stringResource(R.string.field_lintel_bearing))
         FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             listOf(4, 6, 8).forEach { inches ->
@@ -195,6 +157,50 @@ private fun AddOpeningFormBody(
                 )
             }
         }
+    }
+}
+
+@Composable
+private fun OpeningDimensionFields(
+    form: OpeningFormState,
+    onChange: (OpeningFormState) -> Unit,
+) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = form.widthText,
+            onValueChange = { onChange(form.copy(widthText = it)) },
+            label = { Text(stringResource(R.string.field_width_ft)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_opening_width"),
+        )
+        OutlinedTextField(
+            value = form.heightText,
+            onValueChange = { onChange(form.copy(heightText = it)) },
+            label = { Text(stringResource(R.string.field_height_ft)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_opening_height"),
+        )
+    }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = form.sillText,
+            onValueChange = { onChange(form.copy(sillText = it)) },
+            enabled = form.kind != OpeningKind.DOOR,
+            label = { Text(stringResource(R.string.field_sill_ft)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_opening_sill"),
+        )
+        OutlinedTextField(
+            value = form.offsetText,
+            onValueChange = { onChange(form.copy(offsetText = it)) },
+            label = { Text(stringResource(R.string.field_offset_ft)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_opening_offset"),
+        )
     }
 }
 

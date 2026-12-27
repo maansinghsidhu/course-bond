@@ -29,139 +29,7 @@ import java.io.File
 import java.util.UUID
 import kotlin.math.round
 
-internal class MasonryWorkspaceCoordinator(private val app: Application) {
-    private val db = CourseBondDatabase.getInstance(app)
-    val dao = db.masonryDao()
-    val prefsStore = AppPreferencesStore(app)
-    val entitlementRepo = EntitlementRepository(app, prefsStore)
-    val inspectionRepo = WallInspectionRepository(app)
-    val cloudSyncRepo = CloudSyncRepository(app)
-    private val pdfGenerator = PdfBidGenerator(app)
-
-    suspend fun seedInitialWallIfEmpty() {
-        if (dao.observeWalls().first().isEmpty()) {
-            val starter =
-                WallSpecification(
-                    id = "default-wall",
-                    projectName = "North Warehouse",
-                    wallName = "South Facade",
-                    unitType = MasonryUnitType.CMU_8,
-                    bondPattern = BondPattern.RUNNING,
-                    wallLengthFt = 24.0,
-                    wallHeightFt = 10.0,
-                    jointSize = MortarJointSize.THREE_EIGHTHS,
-                    mortarType = MortarType.TYPE_S,
-                    rebarSpacing = RebarGroutSpacing.OC_32,
-                    includeWireReinforcement = true,
-                    updatedAtEpochMs = System.currentTimeMillis(),
-                )
-            dao.upsertWall(WallMappers.toEntity(starter))
-            prefsStore.setActiveWallId(starter.id)
-            updateWidget(starter)
-        }
-    }
-
-    suspend fun selectWall(wallId: String) {
-        prefsStore.setActiveWallId(wallId)
-        dao.getWallById(wallId)?.let { updateWidget(WallMappers.toDomain(it)) }
-    }
-
-    suspend fun createWall(action: WallAction.CreateWall): WallSpecification {
-        val newId = "wall-${UUID.randomUUID().toString().take(8)}"
-        val created =
-            WallSpecification(
-                id = newId,
-                projectName = action.projectName.trim().ifBlank { "New Masonry Project" },
-                wallName = action.wallName.trim().ifBlank { "Wall Elevation" },
-                unitType = action.unitType,
-                rebarSpacing = if (action.unitType.isCmu) RebarGroutSpacing.OC_32 else RebarGroutSpacing.NONE,
-                updatedAtEpochMs = System.currentTimeMillis(),
-            )
-        dao.upsertWall(WallMappers.toEntity(created))
-        prefsStore.setActiveWallId(newId)
-        updateWidget(created)
-        return created
-    }
-
-    suspend fun deleteWall(wallId: String) {
-        dao.deleteWall(wallId)
-        val remaining = dao.observeWalls().first()
-        prefsStore.setActiveWallId(remaining.firstOrNull()?.id ?: "")
-        remaining.firstOrNull()?.let { updateWidget(WallMappers.toDomain(it)) }
-    }
-
-    suspend fun saveUpdatedWall(
-        current: WallSpecification,
-        isEmptyVault: Boolean,
-        transform: (WallSpecification) -> WallSpecification,
-    ) {
-        val updated = transform(current).copy(updatedAtEpochMs = System.currentTimeMillis())
-        dao.upsertWall(WallMappers.toEntity(updated))
-        if (isEmptyVault) prefsStore.setActiveWallId(updated.id)
-        updateWidget(updated)
-    }
-
-    suspend fun savePreset(action: WallAction.SavePreset): CustomPresetEntity {
-        val preset =
-            CustomPresetEntity(
-                id = "preset-${UUID.randomUUID().toString().take(8)}",
-                name = action.name.trim().ifBlank { "Regional Unit" },
-                lengthIn = action.lengthIn.coerceIn(3.0, 24.0),
-                heightIn = action.heightIn.coerceIn(1.5, 16.0),
-                depthIn = action.depthIn.coerceIn(2.0, 16.0),
-                defaultMortarTypeName = action.mortarType.name,
-                updatedAtEpochMs = System.currentTimeMillis(),
-            )
-        dao.upsertPreset(preset)
-        return preset
-    }
-
-    suspend fun importJson(rawBytes: ByteArray): Result<WallSpecification> {
-        return ExportFormatter.decodeWallSpecJson(rawBytes).mapCatching { spec ->
-            val imported =
-                spec.copy(
-                    id = "wall-${UUID.randomUUID().toString().take(8)}",
-                    updatedAtEpochMs = System.currentTimeMillis(),
-                )
-            dao.upsertWall(WallMappers.toEntity(imported))
-            prefsStore.setActiveWallId(imported.id)
-            updateWidget(imported)
-            imported
-        }
-    }
-
-    suspend fun generatePdf(state: CourseBondUiState): Result<File> =
-        runCatching {
-            pdfGenerator.generateMasonryBidPdf(
-                spec = state.activeWall,
-                estimate = state.estimate,
-                costConfig = state.bidCostConfig,
-                bidSummary = state.bidSummary,
-            )
-        }
-
-    suspend fun assessAndSavePhoto(
-        uri: Uri?,
-        wallLabel: String,
-    ): Result<WallAssessmentResult> {
-        return inspectionRepo.assessWallPhoto(uri, wallLabel).onSuccess { assessment ->
-            dao.upsertInspection(
-                AiInspectionEntity(
-                    id = "insp-${UUID.randomUUID().toString().take(8)}",
-                    wallLabel = assessment.wallLabel,
-                    bondPatternDetected = assessment.bondPatternDetected,
-                    unitDimensionDetected = assessment.unitDimensionDetected,
-                    mortarCondition = assessment.mortarCondition,
-                    recommendedMortarType = assessment.recommendedMortarType,
-                    repointingBagsPer100SqFt = assessment.repointingBagsPer100SqFt,
-                    structuralNotes = assessment.structuralNotes,
-                    isDemoFallback = assessment.isDemoFallback,
-                    createdAtEpochMs = System.currentTimeMillis(),
-                ),
-            )
-        }
-    }
-
+internal object WallTransformHelper {
     fun buildOpening(action: WallAction.AddOpening): WallOpening =
         WallOpening(
             id = "open-${UUID.randomUUID().toString().take(6)}",
@@ -200,8 +68,142 @@ internal class MasonryWorkspaceCoordinator(private val app: Application) {
             mortarType = mortar,
         )
     }
+}
 
-    private suspend fun updateWidget(spec: WallSpecification) {
+internal class MasonryWorkspaceCoordinator(private val app: Application) {
+    private val db = CourseBondDatabase.getInstance(app)
+    val dao = db.masonryDao()
+    val prefsStore = AppPreferencesStore(app)
+    val entitlementRepo = EntitlementRepository(app, prefsStore)
+    val inspectionRepo = WallInspectionRepository(app)
+    val cloudSyncRepo = CloudSyncRepository(app)
+    private val pdfGenerator = PdfBidGenerator(app)
+
+    suspend fun seedInitialWallIfEmpty() {
+        if (dao.observeWalls().first().isEmpty()) {
+            val starter =
+                WallSpecification(
+                    id = "default-wall",
+                    projectName = "North Warehouse",
+                    wallName = "South Facade",
+                    unitType = MasonryUnitType.CMU_8,
+                    bondPattern = BondPattern.RUNNING,
+                    wallLengthFt = 24.0,
+                    wallHeightFt = 10.0,
+                    jointSize = MortarJointSize.THREE_EIGHTHS,
+                    mortarType = MortarType.TYPE_S,
+                    rebarSpacing = RebarGroutSpacing.OC_32,
+                    includeWireReinforcement = true,
+                    updatedAtEpochMs = System.currentTimeMillis(),
+                )
+            dao.upsertWall(WallMappers.toEntity(starter))
+            prefsStore.setActiveWallId(starter.id)
+            refreshWidget(starter)
+        }
+    }
+
+    suspend fun selectWall(wallId: String) {
+        prefsStore.setActiveWallId(wallId)
+        dao.getWallById(wallId)?.let { refreshWidget(WallMappers.toDomain(it)) }
+    }
+
+    suspend fun createWall(action: WallAction.CreateWall): WallSpecification {
+        val newId = "wall-${UUID.randomUUID().toString().take(8)}"
+        val created =
+            WallSpecification(
+                id = newId,
+                projectName = action.projectName.trim().ifBlank { "New Masonry Project" },
+                wallName = action.wallName.trim().ifBlank { "Wall Elevation" },
+                unitType = action.unitType,
+                rebarSpacing = if (action.unitType.isCmu) RebarGroutSpacing.OC_32 else RebarGroutSpacing.NONE,
+                updatedAtEpochMs = System.currentTimeMillis(),
+            )
+        dao.upsertWall(WallMappers.toEntity(created))
+        prefsStore.setActiveWallId(newId)
+        refreshWidget(created)
+        return created
+    }
+
+    suspend fun deleteWall(wallId: String) {
+        dao.deleteWall(wallId)
+        val remaining = dao.observeWalls().first()
+        prefsStore.setActiveWallId(remaining.firstOrNull()?.id ?: "")
+        remaining.firstOrNull()?.let { refreshWidget(WallMappers.toDomain(it)) }
+    }
+
+    suspend fun saveUpdatedWall(
+        current: WallSpecification,
+        isEmptyVault: Boolean,
+        transform: (WallSpecification) -> WallSpecification,
+    ) {
+        val updated = transform(current).copy(updatedAtEpochMs = System.currentTimeMillis())
+        dao.upsertWall(WallMappers.toEntity(updated))
+        if (isEmptyVault) prefsStore.setActiveWallId(updated.id)
+        refreshWidget(updated)
+    }
+
+    suspend fun savePreset(action: WallAction.SavePreset): CustomPresetEntity {
+        val preset =
+            CustomPresetEntity(
+                id = "preset-${UUID.randomUUID().toString().take(8)}",
+                name = action.name.trim().ifBlank { "Regional Unit" },
+                lengthIn = action.lengthIn.coerceIn(3.0, 24.0),
+                heightIn = action.heightIn.coerceIn(1.5, 16.0),
+                depthIn = action.depthIn.coerceIn(2.0, 16.0),
+                defaultMortarTypeName = action.mortarType.name,
+                updatedAtEpochMs = System.currentTimeMillis(),
+            )
+        dao.upsertPreset(preset)
+        return preset
+    }
+
+    suspend fun importJson(rawBytes: ByteArray): Result<WallSpecification> {
+        return ExportFormatter.decodeWallSpecJson(rawBytes).mapCatching { spec ->
+            val imported =
+                spec.copy(
+                    id = "wall-${UUID.randomUUID().toString().take(8)}",
+                    updatedAtEpochMs = System.currentTimeMillis(),
+                )
+            dao.upsertWall(WallMappers.toEntity(imported))
+            prefsStore.setActiveWallId(imported.id)
+            refreshWidget(imported)
+            imported
+        }
+    }
+
+    suspend fun generatePdf(state: CourseBondUiState): Result<File> =
+        runCatching {
+            pdfGenerator.generateMasonryBidPdf(
+                spec = state.activeWall,
+                estimate = state.estimate,
+                costConfig = state.bidCostConfig,
+                bidSummary = state.bidSummary,
+            )
+        }
+
+    suspend fun assessAndSavePhoto(
+        uri: Uri?,
+        wallLabel: String,
+    ): Result<WallAssessmentResult> {
+        return inspectionRepo.assessWallPhoto(uri, wallLabel).onSuccess { assessment ->
+            dao.upsertInspection(
+                AiInspectionEntity(
+                    id = "insp-${UUID.randomUUID().toString().take(8)}",
+                    wallLabel = assessment.wallLabel,
+                    bondPatternDetected = assessment.bondPatternDetected,
+                    unitDimensionDetected = assessment.unitDimensionDetected,
+                    mortarCondition = assessment.mortarCondition,
+                    recommendedMortarType = assessment.recommendedMortarType,
+                    repointingBagsPer100SqFt = assessment.repointingBagsPer100SqFt,
+                    structuralNotes = assessment.structuralNotes,
+                    isDemoFallback = assessment.isDemoFallback,
+                    createdAtEpochMs = System.currentTimeMillis(),
+                ),
+            )
+        }
+    }
+
+    private suspend fun refreshWidget(spec: WallSpecification) {
         val est = MasonryCalculator.calculate(spec)
         val unitShort = if (spec.unitType.isCmu) "blk" else "brk"
         prefsStore.updateWidgetState(

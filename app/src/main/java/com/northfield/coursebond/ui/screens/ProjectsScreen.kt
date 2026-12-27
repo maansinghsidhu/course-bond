@@ -313,7 +313,10 @@ private fun CloudSyncCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = stringResource(R.string.projects_cloud_sync_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.projects_cloud_sync_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
             Text(
                 text =
                     if (sync.isSignedIn) {

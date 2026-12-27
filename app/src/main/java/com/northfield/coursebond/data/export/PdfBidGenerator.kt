@@ -17,6 +17,13 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+private data class BidDocumentInput(
+    val spec: WallSpecification,
+    val estimate: MasonryEstimate,
+    val costConfig: BidCostConfig,
+    val bidSummary: MasonryBidSummary,
+)
+
 class PdfBidGenerator(private val context: Context) {
     private class PdfPaints {
         val header =
@@ -74,15 +81,16 @@ class PdfBidGenerator(private val context: Context) {
             val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
             val safeName = spec.wallName.replace(Regex("[^A-Za-z0-9_-]"), "_").ifBlank { "wall" }
             val outFile = File(exportDir, "CourseBond_Bid_$safeName.pdf")
+            val payload = BidDocumentInput(spec, estimate, costConfig, bidSummary)
 
             val document = PdfDocument()
             val pageInfo = PdfDocument.PageInfo.Builder(612, 792, 1).create()
             val page = document.startPage(pageInfo)
             val paints = PdfPaints()
-            drawHeader(page.canvas, spec, costConfig, paints)
-            var y = drawGeometrySection(page.canvas, spec, estimate, paints, 112f)
-            y = drawCostSection(page.canvas, spec, estimate, costConfig, bidSummary, paints, y)
-            drawOpeningsAndFooter(page.canvas, estimate, costConfig, paints, y)
+            drawHeader(page.canvas, payload, paints)
+            var y = drawGeometrySection(page.canvas, payload, paints, 112f)
+            y = drawCostSection(page.canvas, payload, paints, y)
+            drawOpeningsAndFooter(page.canvas, payload, paints, y)
             document.finishPage(page)
 
             FileOutputStream(outFile).use { stream -> document.writeTo(stream) }
@@ -92,15 +100,15 @@ class PdfBidGenerator(private val context: Context) {
 
     private fun drawHeader(
         canvas: Canvas,
-        spec: WallSpecification,
-        costConfig: BidCostConfig,
+        payload: BidDocumentInput,
         paints: PdfPaints,
     ) {
         canvas.drawRect(0f, 0f, 612f, 84f, paints.header)
-        canvas.drawText(costConfig.companyName.ifBlank { "CourseBond Masonry Estimate" }, 36f, 38f, paints.title)
+        val company = payload.costConfig.companyName.ifBlank { "CourseBond Masonry Estimate" }
+        canvas.drawText(company, 36f, 38f, paints.title)
         val dateText = SimpleDateFormat("yyyy-MM-dd", Locale.US).format(Date())
         canvas.drawText(
-            "Proposal for ${costConfig.clientName}  |  Project: ${spec.projectName}  |  $dateText",
+            "Proposal for ${payload.costConfig.clientName}  |  Project: ${payload.spec.projectName}  |  $dateText",
             36f,
             60f,
             paints.subtitle,
@@ -109,12 +117,13 @@ class PdfBidGenerator(private val context: Context) {
 
     private fun drawGeometrySection(
         canvas: Canvas,
-        spec: WallSpecification,
-        estimate: MasonryEstimate,
+        payload: BidDocumentInput,
         paints: PdfPaints,
         startY: Float,
     ): Float {
         var y = startY
+        val spec = payload.spec
+        val estimate = payload.estimate
         canvas.drawText("1. WALL GEOMETRY & UNIT SPECIFICATION", 36f, y, paints.section)
         y += 18f
         canvas.drawText(
@@ -148,14 +157,16 @@ class PdfBidGenerator(private val context: Context) {
 
     private fun drawCostSection(
         canvas: Canvas,
-        spec: WallSpecification,
-        estimate: MasonryEstimate,
-        costConfig: BidCostConfig,
-        bidSummary: MasonryBidSummary,
+        payload: BidDocumentInput,
         paints: PdfPaints,
         startY: Float,
     ): Float {
         var y = startY
+        val spec = payload.spec
+        val estimate = payload.estimate
+        val costConfig = payload.costConfig
+        val bidSummary = payload.bidSummary
+
         canvas.drawText("2. STRUCTURAL MATERIAL & COST SCHEDULE", 36f, y, paints.section)
         y += 20f
         drawCostRow(
@@ -202,13 +213,9 @@ class PdfBidGenerator(private val context: Context) {
         y += 18f
         drawCostRow(canvas, y, "Materials Subtotal", fmtUsd(bidSummary.materialsSubtotalUsd), paints.bold)
         y += 18f
-        drawCostRow(
-            canvas,
-            y,
-            "Masonry Labor (${fmt1(estimate.netWallAreaSqFt)} sq ft @ ${fmtUsd(costConfig.laborPerSqFtUsd)}/sq ft)",
-            fmtUsd(bidSummary.laborCostUsd),
-            paints.body,
-        )
+        val laborLabel =
+            "Masonry Labor (${fmt1(estimate.netWallAreaSqFt)} sq ft @ ${fmtUsd(costConfig.laborPerSqFtUsd)}/sf)"
+        drawCostRow(canvas, y, laborLabel, fmtUsd(bidSummary.laborCostUsd), paints.body)
         y += 18f
         drawCostRow(canvas, y, "Scaffolding & Mobilization", fmtUsd(bidSummary.scaffoldCostUsd), paints.body)
         y += 18f
@@ -222,30 +229,26 @@ class PdfBidGenerator(private val context: Context) {
 
     private fun drawOpeningsAndFooter(
         canvas: Canvas,
-        estimate: MasonryEstimate,
-        costConfig: BidCostConfig,
+        payload: BidDocumentInput,
         paints: PdfPaints,
         startY: Float,
     ) {
         var y = startY
-        if (estimate.lintelSchedules.isNotEmpty()) {
+        if (payload.estimate.lintelSchedules.isNotEmpty()) {
             canvas.drawText("3. OPENING & LINTEL BEARING SCHEDULE", 36f, y, paints.section)
             y += 18f
-            estimate.lintelSchedules.take(8).forEach { lintel ->
-                canvas.drawText(
-                    "• ${lintel.label}: ${lintel.lintelSpec}  |  ${lintel.bearingEachSideIn}\" brg  |  " +
-                        "-${lintel.deductedUnits} units",
-                    36f,
-                    y,
-                    paints.body,
-                )
+            payload.estimate.lintelSchedules.take(8).forEach { lintel ->
+                val line =
+                    "• ${lintel.label}: ${lintel.lintelSpec} | " +
+                        "${lintel.bearingEachSideIn}\" brg | -${lintel.deductedUnits} units"
+                canvas.drawText(line, 36f, y, paints.body)
                 y += 16f
             }
             y += 10f
         }
         canvas.drawText("4. SCOPE & MORTAR NOTES", 36f, y, paints.section)
         y += 18f
-        canvas.drawText(costConfig.notes.take(110), 36f, y, paints.body)
+        canvas.drawText(payload.costConfig.notes.take(110), 36f, y, paints.body)
         canvas.drawText("Generated by CourseBond • Offline Structural Masonry Studio", 36f, 760f, paints.body)
     }
 
