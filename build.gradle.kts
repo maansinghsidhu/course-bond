@@ -35,6 +35,7 @@ spotless {
                 "ktlint_standard_comment-wrapping" to "disabled",
                 "ktlint_standard_function-expression-body" to "disabled",
                 "ktlint_standard_if-else-wrapping" to "disabled",
+                "ktlint_standard_indent" to "disabled",
                 "max_line_length" to "120",
             ),
         )

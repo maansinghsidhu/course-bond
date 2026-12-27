@@ -6,7 +6,7 @@ import androidx.compose.ui.test.onAllNodesWithTag
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollTo
-import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.test.performTextReplacement
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -46,7 +46,7 @@ class CourseBondUiTest {
             composeRule.onAllNodesWithTag("btn_add_opening").fetchSemanticsNodes().isNotEmpty()
         }
         composeRule.onNodeWithTag("btn_add_opening").performScrollTo().performClick()
-        composeRule.onNodeWithTag("input_opening_label").performTextInput("Bay Door")
+        composeRule.onNodeWithTag("input_opening_label").performTextReplacement("Bay Door")
         composeRule.onNodeWithTag("btn_save_opening").performClick()
 
         composeRule.onNodeWithTag("btn_header_tier_pill").performClick()

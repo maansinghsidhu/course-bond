@@ -2,14 +2,21 @@ package com.northfield.coursebond.ui.components
 
 import android.app.Activity
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -17,31 +24,34 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.northfield.coursebond.R
 import com.northfield.coursebond.data.billing.BillingPlan
 import com.northfield.coursebond.data.billing.BillingUiState
 import com.northfield.coursebond.ui.theme.MetricMonoStyle
 
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalComposeUiApi::class)
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun CourseBondPaywallSheet(
     billingState: BillingUiState,
@@ -52,29 +62,70 @@ fun CourseBondPaywallSheet(
 ) {
     val activity = LocalContext.current as? Activity
 
-    ModalBottomSheet(onDismissRequest = onDismiss) {
-        Column(
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        Box(
             modifier =
                 Modifier
-                    .fillMaxWidth()
-                    .verticalScroll(rememberScrollState())
-                    .padding(horizontal = 20.dp, vertical = 8.dp)
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.45f))
+                    .clickable(
+                        interactionSource = remember { MutableInteractionSource() },
+                        indication = null,
+                        onClick = onDismiss,
+                    )
                     .semantics { testTagsAsResourceId = true },
-            verticalArrangement = Arrangement.spacedBy(12.dp),
+            contentAlignment = Alignment.BottomCenter,
         ) {
-            PaywallBenefitsHeader(hasPending = billingState.hasPendingPurchase)
-            PaywallPlanCards(
-                billingState = billingState,
-                onSelectPlan = { plan -> activity?.let { onPurchase(it, plan) } },
-            )
-            PaywallFooterActions(onRestore = onRestore, onDismiss = onDismiss)
-            if (billingState.isDebugBuild) {
-                DebugProPreviewBanner(
-                    checked = billingState.debugPreviewEnabled,
-                    onCheckedChange = onToggleDebugPreview,
-                )
+            Surface(
+                shape = RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp),
+                color = MaterialTheme.colorScheme.surface,
+                tonalElevation = 4.dp,
+                modifier =
+                    Modifier
+                        .fillMaxWidth()
+                        .clickable(
+                            interactionSource = remember { MutableInteractionSource() },
+                            indication = null,
+                            onClick = {},
+                        ),
+            ) {
+                Column(
+                    modifier =
+                        Modifier
+                            .fillMaxWidth()
+                            .navigationBarsPadding()
+                            .verticalScroll(rememberScrollState())
+                            .padding(horizontal = 20.dp, vertical = 12.dp)
+                            .semantics { testTagsAsResourceId = true },
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(
+                        modifier =
+                            Modifier
+                                .width(40.dp)
+                                .height(4.dp)
+                                .clip(RoundedCornerShape(2.dp))
+                                .background(MaterialTheme.colorScheme.outline)
+                                .align(Alignment.CenterHorizontally),
+                    )
+                    PaywallBenefitsHeader(hasPending = billingState.hasPendingPurchase)
+                    PaywallPlanCards(
+                        billingState = billingState,
+                        onSelectPlan = { plan -> activity?.let { onPurchase(it, plan) } },
+                    )
+                    PaywallFooterActions(onRestore = onRestore, onDismiss = onDismiss)
+                    if (billingState.isDebugBuild) {
+                        DebugProPreviewBanner(
+                            checked = billingState.debugPreviewEnabled,
+                            onCheckedChange = onToggleDebugPreview,
+                        )
+                    }
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
             }
-            Spacer(modifier = Modifier.height(12.dp))
         }
     }
 }
