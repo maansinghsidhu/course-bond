@@ -9,6 +9,8 @@ import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -18,6 +20,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -504,7 +507,7 @@ private fun HapticCourseRuler(
     Column(
         modifier =
             Modifier
-                .width(56.dp)
+                .widthIn(min = 64.dp)
                 .fillMaxHeight()
                 .clip(RoundedCornerShape(12.dp))
                 .background(MaterialTheme.colorScheme.surfaceVariant)
@@ -552,11 +555,15 @@ private fun HapticCourseRuler(
                 text = "${coursesCount}C",
                 style = MetricSmallMonoStyle,
                 color = MaterialTheme.colorScheme.primary,
+                maxLines = 1,
+                softWrap = false,
             )
             Text(
                 text = stringResource(R.string.ruler_course_unit),
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                softWrap = false,
             )
         }
         FilledTonalIconButton(
@@ -571,12 +578,13 @@ private fun HapticCourseRuler(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun CanvasLegendRow(palette: CanvasPalette) {
-    Row(
+    FlowRow(
         modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically,
+        verticalArrangement = Arrangement.spacedBy(4.dp),
     ) {
         CanvasLegendDot(color = palette.unitMain, label = stringResource(R.string.legend_units))
         CanvasLegendDot(color = palette.groutCell, label = stringResource(R.string.legend_grout_wire))

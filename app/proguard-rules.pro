@@ -2,9 +2,7 @@
 
 # Kotlin Serialization
 -keep class kotlinx.serialization.json.** { *; }
--keepclassmembers class * {
-    @kotlinx.serialization.Serializable <methods>;
-}
+-keep @kotlinx.serialization.Serializable class **
 -keep,includedescriptorclasses class com.northfield.coursebond.**$$serializer { *; }
 -keepclassmembers class com.northfield.coursebond.** {
     *** Companion;

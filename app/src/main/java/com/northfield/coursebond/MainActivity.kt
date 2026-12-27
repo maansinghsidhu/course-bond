@@ -20,7 +20,9 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        handleShortcutIntent()
+        if (savedInstanceState == null) {
+            handleShortcutIntent()
+        }
         setContent {
             val state by viewModel.uiState.collectAsStateWithLifecycle()
             CourseBondApp(

@@ -34,6 +34,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -49,6 +50,8 @@ import com.northfield.coursebond.ui.AppAction
 import com.northfield.coursebond.ui.CourseBondUiState
 import com.northfield.coursebond.ui.WallAction
 import com.northfield.coursebond.ui.theme.MetricSmallMonoStyle
+import java.io.ByteArrayOutputStream
+import java.io.InputStream
 
 @Composable
 fun ProjectsScreen(
@@ -58,19 +61,21 @@ fun ProjectsScreen(
 ) {
     val context = LocalContext.current
     val activity = LocalActivity.current
-    var showNewWall by remember { mutableStateOf(false) }
+    var showNewWall by rememberSaveable { mutableStateOf(false) }
 
     val jsonImporter =
         rememberLauncherForActivityResult(
             contract = ActivityResultContracts.OpenDocument(),
         ) { uri ->
             if (uri != null) {
-                runCatching {
-                    context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-                }.getOrNull()?.let { bytes ->
-                    if (bytes.size <= ExportFormatter.MAX_IMPORT_BYTES) {
-                        onWallAction(WallAction.ImportJson(bytes))
-                    }
+                val bounded =
+                    runCatching {
+                        context.contentResolver.openInputStream(uri)?.use { stream ->
+                            readBoundedImportBytes(stream, ExportFormatter.MAX_IMPORT_BYTES)
+                        }
+                    }.getOrNull()
+                if (bounded != null) {
+                    onWallAction(WallAction.ImportJson(bounded))
                 }
             }
         }
@@ -106,7 +111,7 @@ fun ProjectsScreen(
             onAppAction = onAppAction,
             onOpenPrivacy = {
                 val url = "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#course-bond"
-                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url))) }
             },
         )
         Spacer(modifier = Modifier.height(16.dp))
@@ -135,7 +140,11 @@ private fun ProjectVaultCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(text = stringResource(R.string.projects_vault_title), style = MaterialTheme.typography.titleMedium)
+                Text(
+                    text = stringResource(R.string.projects_vault_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    modifier = Modifier.weight(1f),
+                )
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton(
                         onClick = onImportJson,
@@ -434,4 +443,21 @@ private fun SettingsCard(
             }
         }
     }
+}
+
+private fun readBoundedImportBytes(
+    stream: InputStream,
+    maxBytes: Int,
+): ByteArray? {
+    val buffer = ByteArray(8192)
+    val out = ByteArrayOutputStream()
+    var total = 0
+    while (true) {
+        val read = stream.read(buffer)
+        if (read <= 0) break
+        total += read
+        if (total > maxBytes) return null
+        out.write(buffer, 0, read)
+    }
+    return out.toByteArray().takeIf { it.isNotEmpty() }
 }

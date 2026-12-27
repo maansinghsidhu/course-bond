@@ -1,0 +1,53 @@
+appId: com.northfield.coursebond
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "course_elevation_canvas"
+- tapOn:
+    id: "btn_header_tier_pill"
+- assertVisible:
+    id: "btn_buy_yearly"
+- assertVisible:
+    id: "btn_close_paywall"
+- tapOn:
+    id: "btn_close_paywall"
+- tapOn:
+    id: "nav_PROJECTS"
+- assertVisible:
+    id: "btn_new_wall"
+- scrollUntilVisible:
+    element:
+      id: "switch_debug_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "switch_debug_pro_preview"
+- tapOn:
+    id: "nav_INSPECTOR"
+- scrollUntilVisible:
+    element:
+      id: "btn_assess_sample_wall"
+    direction: DOWN
+- tapOn:
+    id: "btn_assess_sample_wall"
+- assertVisible:
+    id: "card_latest_assessment"
+- tapOn:
+    id: "nav_SCHEDULE"
+- scrollUntilVisible:
+    element:
+      id: "input_bid_client"
+    direction: DOWN
+- tapOn:
+    id: "input_bid_client"
+- inputText: "Apex Masonry"
+- hideKeyboard
+- scrollUntilVisible:
+    element:
+      id: "btn_generate_bid_pdf"
+    direction: DOWN
+- tapOn:
+    id: "btn_generate_bid_pdf"
+- assertVisible:
+    id: "btn_share_bid_pdf"
+- takeScreenshot: "03-pro-pdf-masonry-bid"
