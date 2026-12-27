@@ -50,9 +50,14 @@ class CourseBondUiTest {
         composeRule.onNodeWithTag("btn_save_opening").performClick()
 
         composeRule.onNodeWithTag("btn_header_tier_pill").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("btn_buy_yearly").fetchSemanticsNodes().isNotEmpty()
+        }
         composeRule.onNodeWithTag("btn_buy_yearly").assertIsDisplayed()
-        composeRule.onNodeWithTag("switch_paywall_debug_pro").performScrollTo().performClick()
-        composeRule.onNodeWithTag("btn_close_paywall").performScrollTo().performClick()
+        composeRule.onNodeWithTag("btn_close_paywall").performClick()
+
+        composeRule.onNodeWithTag("nav_PROJECTS").performClick()
+        composeRule.onNodeWithTag("switch_debug_pro_preview").performScrollTo().performClick()
 
         composeRule.onNodeWithTag("nav_INSPECTOR").performClick()
         composeRule.onNodeWithTag("btn_assess_sample_wall").performScrollTo().performClick()

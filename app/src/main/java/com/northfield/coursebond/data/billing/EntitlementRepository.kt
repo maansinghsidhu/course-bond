@@ -108,7 +108,6 @@ class EntitlementRepository(
                     .enablePrepaidPlans()
                     .build(),
             )
-            .enableAutoServiceReconnection()
             .build()
 
     init {
