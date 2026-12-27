@@ -41,6 +41,7 @@ import com.northfield.coursebond.domain.MasonryEstimate
 import com.northfield.coursebond.domain.MasonryUnitType
 import com.northfield.coursebond.domain.MortarJointSize
 import com.northfield.coursebond.domain.MortarType
+import com.northfield.coursebond.domain.OpeningLintelSchedule
 import com.northfield.coursebond.domain.RebarGroutSpacing
 import com.northfield.coursebond.domain.WallSpecification
 import com.northfield.coursebond.ui.WallAction
@@ -58,30 +59,16 @@ fun UnitAndBondDock(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            Text(
-                text = stringResource(R.string.section_unit_and_bond),
-                style = MaterialTheme.typography.titleMedium,
-            )
+            Text(text = stringResource(R.string.section_unit_and_bond), style = MaterialTheme.typography.titleMedium)
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
                 MasonryUnitType.entries.forEach { unit ->
-                    val shortName =
-                        when (unit) {
-                            MasonryUnitType.MODULAR_BRICK -> stringResource(R.string.unit_modular_brick)
-                            MasonryUnitType.STANDARD_BRICK -> stringResource(R.string.unit_standard_brick)
-                            MasonryUnitType.QUEEN_BRICK -> stringResource(R.string.unit_queen_brick)
-                            MasonryUnitType.KING_BRICK -> stringResource(R.string.unit_king_brick)
-                            MasonryUnitType.CMU_4 -> stringResource(R.string.unit_cmu_4)
-                            MasonryUnitType.CMU_6 -> stringResource(R.string.unit_cmu_6)
-                            MasonryUnitType.CMU_8 -> stringResource(R.string.unit_cmu_8)
-                            MasonryUnitType.CMU_12 -> stringResource(R.string.unit_cmu_12)
-                        }
                     FilterChip(
                         selected = !spec.useCustomUnit && spec.unitType == unit,
                         onClick = { onWallAction(WallAction.SetUnitType(unit)) },
-                        label = { Text(shortName) },
+                        label = { Text(stringResource(unitLabelRes(unit))) },
                         modifier = Modifier.heightIn(min = 48.dp).testTag("chip_unit_${unit.name}"),
                     )
                 }
@@ -93,16 +80,10 @@ fun UnitAndBondDock(
             )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 BondPattern.entries.forEach { pattern ->
-                    val labelRes =
-                        when (pattern) {
-                            BondPattern.RUNNING -> R.string.bond_running
-                            BondPattern.STACK -> R.string.bond_stack
-                            BondPattern.FLEMISH -> R.string.bond_flemish
-                        }
                     FilterChip(
                         selected = spec.bondPattern == pattern,
                         onClick = { onWallAction(WallAction.SetBondPattern(pattern)) },
-                        label = { Text(stringResource(labelRes)) },
+                        label = { Text(stringResource(bondLabelRes(pattern))) },
                         modifier = Modifier.heightIn(min = 48.dp).testTag("chip_bond_${pattern.name}"),
                     )
                 }
@@ -110,6 +91,25 @@ fun UnitAndBondDock(
         }
     }
 }
+
+private fun unitLabelRes(unit: MasonryUnitType): Int =
+    when (unit) {
+        MasonryUnitType.MODULAR_BRICK -> R.string.unit_modular_brick
+        MasonryUnitType.STANDARD_BRICK -> R.string.unit_standard_brick
+        MasonryUnitType.QUEEN_BRICK -> R.string.unit_queen_brick
+        MasonryUnitType.KING_BRICK -> R.string.unit_king_brick
+        MasonryUnitType.CMU_4 -> R.string.unit_cmu_4
+        MasonryUnitType.CMU_6 -> R.string.unit_cmu_6
+        MasonryUnitType.CMU_8 -> R.string.unit_cmu_8
+        MasonryUnitType.CMU_12 -> R.string.unit_cmu_12
+    }
+
+private fun bondLabelRes(pattern: BondPattern): Int =
+    when (pattern) {
+        BondPattern.RUNNING -> R.string.bond_running
+        BondPattern.STACK -> R.string.bond_stack
+        BondPattern.FLEMISH -> R.string.bond_flemish
+    }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -225,88 +225,112 @@ fun ReinforcementAndOpeningsDock(
                     }
                 }
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.label_ladder_wire_toggle),
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.weight(1f),
-                )
-                Switch(
-                    checked = spec.includeWireReinforcement,
-                    onCheckedChange = { checked ->
-                        onWallAction(WallAction.SetReinforcement(spec.rebarSpacing, checked))
-                    },
-                    modifier = Modifier.testTag("switch_wire_reinforcement"),
-                )
-            }
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Text(
-                    text = stringResource(R.string.label_openings_count, spec.openings.size),
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Button(
-                    onClick = onOpenAddOpening,
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_add_opening"),
-                ) {
-                    Icon(Icons.Default.Add, contentDescription = null)
-                    Spacer(modifier = Modifier.padding(horizontal = 2.dp))
-                    Text(stringResource(R.string.action_add_opening))
-                }
-            }
-
+            WireToggleRow(
+                checked = spec.includeWireReinforcement,
+                onToggle = { onWallAction(WallAction.SetReinforcement(spec.rebarSpacing, it)) },
+            )
+            OpeningsHeaderRow(count = spec.openings.size, onOpenAddOpening = onOpenAddOpening)
             estimate.lintelSchedules.forEach { lintel ->
-                val isSelected = lintel.openingId == selectedOpeningId
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color =
-                        if (isSelected) {
-                            MaterialTheme.colorScheme.primaryContainer
-                        } else {
-                            MaterialTheme.colorScheme.surfaceVariant
-                        },
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(text = lintel.label, style = MaterialTheme.typography.labelLarge)
-                            Text(
-                                text =
-                                    stringResource(
-                                        R.string.opening_lintel_line,
-                                        lintel.lintelSpec,
-                                        lintel.bearingEachSideIn,
-                                        lintel.deductedUnits,
-                                    ),
-                                style = MetricSmallMonoStyle,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        IconButton(
-                            onClick = { onWallAction(WallAction.RemoveOpening(lintel.openingId)) },
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_remove_opening_${lintel.openingId}"),
-                        ) {
-                            Icon(
-                                imageVector = Icons.Default.Delete,
-                                contentDescription = stringResource(R.string.cd_remove_opening),
-                            )
-                        }
-                    }
-                }
+                OpeningScheduleRow(
+                    lintel = lintel,
+                    isSelected = lintel.openingId == selectedOpeningId,
+                    onRemove = { onWallAction(WallAction.RemoveOpening(lintel.openingId)) },
+                )
             }
             Spacer(modifier = Modifier.height(4.dp))
+        }
+    }
+}
+
+@Composable
+private fun WireToggleRow(
+    checked: Boolean,
+    onToggle: (Boolean) -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.label_ladder_wire_toggle),
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.weight(1f),
+        )
+        Switch(
+            checked = checked,
+            onCheckedChange = onToggle,
+            modifier = Modifier.testTag("switch_wire_reinforcement"),
+        )
+    }
+}
+
+@Composable
+private fun OpeningsHeaderRow(
+    count: Int,
+    onOpenAddOpening: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            text = stringResource(R.string.label_openings_count, count),
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Button(
+            onClick = onOpenAddOpening,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_add_opening"),
+        ) {
+            Icon(Icons.Default.Add, contentDescription = null)
+            Spacer(modifier = Modifier.padding(horizontal = 2.dp))
+            Text(stringResource(R.string.action_add_opening))
+        }
+    }
+}
+
+@Composable
+private fun OpeningScheduleRow(
+    lintel: OpeningLintelSchedule,
+    isSelected: Boolean,
+    onRemove: () -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color =
+            if (isSelected) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceVariant
+            },
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = lintel.label, style = MaterialTheme.typography.labelLarge)
+                Text(
+                    text =
+                        stringResource(
+                            R.string.opening_lintel_line,
+                            lintel.lintelSpec,
+                            lintel.bearingEachSideIn,
+                            lintel.deductedUnits,
+                        ),
+                    style = MetricSmallMonoStyle,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            IconButton(
+                onClick = onRemove,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_remove_opening_${lintel.openingId}"),
+            ) {
+                Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.cd_remove_opening))
+            }
         }
     }
 }

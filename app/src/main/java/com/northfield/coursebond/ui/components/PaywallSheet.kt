@@ -62,112 +62,143 @@ fun CourseBondPaywallSheet(
                     .semantics { testTagsAsResourceId = true },
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Text(
-                text = stringResource(R.string.paywall_title),
-                style = MaterialTheme.typography.headlineMedium,
+            PaywallBenefitsHeader(hasPending = billingState.hasPendingPurchase)
+            PaywallPlanCards(
+                billingState = billingState,
+                onSelectPlan = { plan -> activity?.let { onPurchase(it, plan) } },
             )
-            Text(
-                text = stringResource(R.string.paywall_subtitle),
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-
-            PaywallBenefitRow(stringResource(R.string.paywall_benefit_ai))
-            PaywallBenefitRow(stringResource(R.string.paywall_benefit_pdf))
-            PaywallBenefitRow(stringResource(R.string.paywall_benefit_sync))
-            PaywallBenefitRow(stringResource(R.string.paywall_benefit_matrix))
-
-            if (billingState.hasPendingPurchase) {
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                ) {
-                    Text(
-                        text = stringResource(R.string.paywall_pending_notice),
-                        style = MaterialTheme.typography.bodyMedium,
-                        modifier = Modifier.padding(12.dp),
-                    )
-                }
-            }
-
-            PlanOptionCard(
-                title = stringResource(R.string.plan_yearly_title),
-                subtitle = stringResource(R.string.plan_yearly_desc),
-                price = billingState.productPrices[BillingPlan.YEARLY.productId] ?: BillingPlan.YEARLY.fallbackPrice,
-                highlighted = true,
-                badgeText = stringResource(R.string.plan_best_value),
-                tag = "btn_buy_yearly",
-                onClick = { activity?.let { onPurchase(it, BillingPlan.YEARLY) } },
-            )
-            PlanOptionCard(
-                title = stringResource(R.string.plan_monthly_title),
-                subtitle = stringResource(R.string.plan_monthly_desc),
-                price = billingState.productPrices[BillingPlan.MONTHLY.productId] ?: BillingPlan.MONTHLY.fallbackPrice,
-                highlighted = false,
-                badgeText = null,
-                tag = "btn_buy_monthly",
-                onClick = { activity?.let { onPurchase(it, BillingPlan.MONTHLY) } },
-            )
-            PlanOptionCard(
-                title = stringResource(R.string.plan_lifetime_title),
-                subtitle = stringResource(R.string.plan_lifetime_desc),
-                price = billingState.productPrices[BillingPlan.LIFETIME.productId] ?: BillingPlan.LIFETIME.fallbackPrice,
-                highlighted = false,
-                badgeText = null,
-                tag = "btn_buy_lifetime",
-                onClick = { activity?.let { onPurchase(it, BillingPlan.LIFETIME) } },
-            )
-
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                OutlinedButton(
-                    onClick = onRestore,
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_restore_purchases"),
-                ) {
-                    Text(stringResource(R.string.action_restore_purchases))
-                }
-                TextButton(
-                    onClick = onDismiss,
-                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_close_paywall"),
-                ) {
-                    Text(stringResource(R.string.action_close))
-                }
-            }
-
+            PaywallFooterActions(onRestore = onRestore, onDismiss = onDismiss)
             if (billingState.isDebugBuild) {
-                Surface(
-                    shape = RoundedCornerShape(12.dp),
-                    color = MaterialTheme.colorScheme.surfaceVariant,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Column(modifier = Modifier.weight(1f)) {
-                            Text(
-                                text = stringResource(R.string.debug_pro_preview_title),
-                                style = MaterialTheme.typography.labelLarge,
-                            )
-                            Text(
-                                text = stringResource(R.string.debug_pro_preview_desc),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                        Switch(
-                            checked = billingState.debugPreviewEnabled,
-                            onCheckedChange = onToggleDebugPreview,
-                            modifier = Modifier.testTag("switch_paywall_debug_pro"),
-                        )
-                    }
-                }
+                DebugProPreviewBanner(
+                    checked = billingState.debugPreviewEnabled,
+                    onCheckedChange = onToggleDebugPreview,
+                )
             }
             Spacer(modifier = Modifier.height(12.dp))
+        }
+    }
+}
+
+@Composable
+private fun PaywallBenefitsHeader(hasPending: Boolean) {
+    Text(text = stringResource(R.string.paywall_title), style = MaterialTheme.typography.headlineMedium)
+    Text(
+        text = stringResource(R.string.paywall_subtitle),
+        style = MaterialTheme.typography.bodyLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    PaywallBenefitRow(stringResource(R.string.paywall_benefit_ai))
+    PaywallBenefitRow(stringResource(R.string.paywall_benefit_pdf))
+    PaywallBenefitRow(stringResource(R.string.paywall_benefit_sync))
+    PaywallBenefitRow(stringResource(R.string.paywall_benefit_matrix))
+    if (hasPending) {
+        Surface(shape = RoundedCornerShape(12.dp), color = MaterialTheme.colorScheme.secondaryContainer) {
+            Text(
+                text = stringResource(R.string.paywall_pending_notice),
+                style = MaterialTheme.typography.bodyMedium,
+                modifier = Modifier.padding(12.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun PaywallPlanCards(
+    billingState: BillingUiState,
+    onSelectPlan: (BillingPlan) -> Unit,
+) {
+    val yearlyPrice =
+        billingState.productPrices[BillingPlan.YEARLY.productId] ?: BillingPlan.YEARLY.fallbackPrice
+    val monthlyPrice =
+        billingState.productPrices[BillingPlan.MONTHLY.productId] ?: BillingPlan.MONTHLY.fallbackPrice
+    val lifetimePrice =
+        billingState.productPrices[BillingPlan.LIFETIME.productId] ?: BillingPlan.LIFETIME.fallbackPrice
+
+    PlanOptionCard(
+        title = stringResource(R.string.plan_yearly_title),
+        subtitle = stringResource(R.string.plan_yearly_desc),
+        price = yearlyPrice,
+        highlighted = true,
+        badgeText = stringResource(R.string.plan_best_value),
+        tag = "btn_buy_yearly",
+        onClick = { onSelectPlan(BillingPlan.YEARLY) },
+    )
+    PlanOptionCard(
+        title = stringResource(R.string.plan_monthly_title),
+        subtitle = stringResource(R.string.plan_monthly_desc),
+        price = monthlyPrice,
+        highlighted = false,
+        badgeText = null,
+        tag = "btn_buy_monthly",
+        onClick = { onSelectPlan(BillingPlan.MONTHLY) },
+    )
+    PlanOptionCard(
+        title = stringResource(R.string.plan_lifetime_title),
+        subtitle = stringResource(R.string.plan_lifetime_desc),
+        price = lifetimePrice,
+        highlighted = false,
+        badgeText = null,
+        tag = "btn_buy_lifetime",
+        onClick = { onSelectPlan(BillingPlan.LIFETIME) },
+    )
+}
+
+@Composable
+private fun PaywallFooterActions(
+    onRestore: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        OutlinedButton(
+            onClick = onRestore,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_restore_purchases"),
+        ) {
+            Text(stringResource(R.string.action_restore_purchases))
+        }
+        TextButton(
+            onClick = onDismiss,
+            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_close_paywall"),
+        ) {
+            Text(stringResource(R.string.action_close))
+        }
+    }
+}
+
+@Composable
+private fun DebugProPreviewBanner(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Surface(
+        shape = RoundedCornerShape(12.dp),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.debug_pro_preview_title),
+                    style = MaterialTheme.typography.labelLarge,
+                )
+                Text(
+                    text = stringResource(R.string.debug_pro_preview_desc),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            Switch(
+                checked = checked,
+                onCheckedChange = onCheckedChange,
+                modifier = Modifier.testTag("switch_paywall_debug_pro"),
+            )
         }
     }
 }
@@ -197,9 +228,15 @@ private fun PlanOptionCard(
     tag: String,
     onClick: () -> Unit,
 ) {
+    val containerColor =
+        if (highlighted) {
+            MaterialTheme.colorScheme.primaryContainer
+        } else {
+            MaterialTheme.colorScheme.surfaceVariant
+        }
     Surface(
         shape = RoundedCornerShape(14.dp),
-        color = if (highlighted) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.surfaceVariant,
+        color = containerColor,
         border = if (highlighted) BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null,
         modifier = Modifier.fillMaxWidth(),
     ) {

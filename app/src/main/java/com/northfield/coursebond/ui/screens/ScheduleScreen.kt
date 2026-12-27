@@ -130,7 +130,12 @@ private fun BatchQuantitiesCard(
             )
             HorizontalDivider(modifier = Modifier.padding(vertical = 4.dp))
             Text(
-                text = stringResource(R.string.schedule_bulk_ratio_header, spec.mortarType.code, spec.mortarType.ratioDisplay),
+                text =
+                    stringResource(
+                        R.string.schedule_bulk_ratio_header,
+                        spec.mortarType.code,
+                        spec.mortarType.ratioDisplay,
+                    ),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.primary,
             )
@@ -161,7 +166,10 @@ private fun ReinforcementScheduleCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-            Text(text = stringResource(R.string.schedule_reinforcement_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.schedule_reinforcement_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
             ScheduleLine(
                 label = stringResource(R.string.schedule_grout_volume, spec.rebarSpacing.label),
                 value =
@@ -236,7 +244,10 @@ private fun MortarMatrixCard(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text(text = stringResource(R.string.schedule_mortar_matrix_title), style = MaterialTheme.typography.titleMedium)
+            Text(
+                text = stringResource(R.string.schedule_mortar_matrix_title),
+                style = MaterialTheme.typography.titleMedium,
+            )
             if (!state.isPro) {
                 Text(
                     text = stringResource(R.string.pro_matrix_locked_body),
@@ -251,9 +262,11 @@ private fun MortarMatrixCard(
                 }
             } else {
                 state.estimate.mortarComparison.forEach { row ->
+                    val sandTxt = String.format(Locale.US, "%.2f", row.sandCuYd)
+                    val ratioTxt = row.mortarType.ratioDisplay
                     ScheduleLine(
-                        label = "Type ${row.mortarType.code} (${row.mortarType.psi} PSI · ${row.mortarType.ratioDisplay})",
-                        value = "${row.portlandBags94Lb}P / ${row.limeBags50Lb}L / ${String.format(Locale.US, "%.2f", row.sandCuYd)}yd³",
+                        label = "Type ${row.mortarType.code} (${row.mortarType.psi} PSI · $ratioTxt)",
+                        value = "${row.portlandBags94Lb}P / ${row.limeBags50Lb}L / ${sandTxt}yd³",
                         tag = "matrix_row_${row.mortarType.name}",
                     )
                 }
@@ -268,11 +281,6 @@ private fun ProBidBuilderCard(
     onAppAction: (AppAction) -> Unit,
     onSharePdf: (File) -> Unit,
 ) {
-    val cfg = state.bidCostConfig
-    var clientName by remember(cfg.clientName) { mutableStateOf(cfg.clientName) }
-    var laborText by remember(cfg.laborPerSqFtUsd) { mutableStateOf(cfg.laborPerSqFtUsd.toString()) }
-    var scaffoldText by remember(cfg.scaffoldFlatUsd) { mutableStateOf(cfg.scaffoldFlatUsd.toString()) }
-
     Surface(
         shape = RoundedCornerShape(16.dp),
         color = MaterialTheme.colorScheme.surfaceContainer,
@@ -293,70 +301,84 @@ private fun ProBidBuilderCard(
                     Text(stringResource(R.string.action_unlock_pro))
                 }
             } else {
-                OutlinedTextField(
-                    value = clientName,
-                    onValueChange = { next ->
-                        clientName = next
-                        onAppAction(AppAction.UpdateBidConfig(cfg.copy(clientName = next)))
-                    },
-                    label = { Text(stringResource(R.string.field_client_name)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("input_bid_client"),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = laborText,
-                        onValueChange = { next ->
-                            laborText = next
-                            next.toDoubleOrNull()?.let { v ->
-                                onAppAction(AppAction.UpdateBidConfig(cfg.copy(laborPerSqFtUsd = v)))
-                            }
-                        },
-                        label = { Text(stringResource(R.string.field_labor_rate)) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        singleLine = true,
-                        modifier = Modifier.weight(1f).testTag("input_bid_labor"),
-                    )
-                    OutlinedTextField(
-                        value = scaffoldText,
-                        onValueChange = { next ->
-                            scaffoldText = next
-                            next.toDoubleOrNull()?.let { v ->
-                                onAppAction(AppAction.UpdateBidConfig(cfg.copy(scaffoldFlatUsd = v)))
-                            }
-                        },
-                        label = { Text(stringResource(R.string.field_scaffold_fee)) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        singleLine = true,
-                        modifier = Modifier.weight(1f).testTag("input_bid_scaffold"),
-                    )
+                ProBidFormContent(state = state, onAppAction = onAppAction, onSharePdf = onSharePdf)
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProBidFormContent(
+    state: CourseBondUiState,
+    onAppAction: (AppAction) -> Unit,
+    onSharePdf: (File) -> Unit,
+) {
+    val cfg = state.bidCostConfig
+    var clientName by remember(cfg.clientName) { mutableStateOf(cfg.clientName) }
+    var laborText by remember(cfg.laborPerSqFtUsd) { mutableStateOf(cfg.laborPerSqFtUsd.toString()) }
+    var scaffoldText by remember(cfg.scaffoldFlatUsd) { mutableStateOf(cfg.scaffoldFlatUsd.toString()) }
+
+    OutlinedTextField(
+        value = clientName,
+        onValueChange = { next ->
+            clientName = next
+            onAppAction(AppAction.UpdateBidConfig(cfg.copy(clientName = next)))
+        },
+        label = { Text(stringResource(R.string.field_client_name)) },
+        singleLine = true,
+        modifier = Modifier.fillMaxWidth().testTag("input_bid_client"),
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        OutlinedTextField(
+            value = laborText,
+            onValueChange = { next ->
+                laborText = next
+                next.toDoubleOrNull()?.let { v ->
+                    onAppAction(AppAction.UpdateBidConfig(cfg.copy(laborPerSqFtUsd = v)))
                 }
-                Text(
-                    text =
-                        stringResource(
-                            R.string.bid_total_proposal,
-                            String.format(Locale.US, "$%,.2f", state.bidSummary.grandTotalUsd),
-                        ),
-                    style = MetricMonoStyle,
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.testTag("val_bid_total"),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button(
-                        onClick = { onAppAction(AppAction.GenerateBidPdf) },
-                        modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_generate_bid_pdf"),
-                    ) {
-                        Text(stringResource(R.string.action_generate_pdf_bid))
-                    }
-                    state.generatedPdfFile?.let { file ->
-                        OutlinedButton(
-                            onClick = { onSharePdf(file) },
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("btn_share_bid_pdf"),
-                        ) {
-                            Text(stringResource(R.string.action_share_pdf))
-                        }
-                    }
+            },
+            label = { Text(stringResource(R.string.field_labor_rate)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_bid_labor"),
+        )
+        OutlinedTextField(
+            value = scaffoldText,
+            onValueChange = { next ->
+                scaffoldText = next
+                next.toDoubleOrNull()?.let { v ->
+                    onAppAction(AppAction.UpdateBidConfig(cfg.copy(scaffoldFlatUsd = v)))
                 }
+            },
+            label = { Text(stringResource(R.string.field_scaffold_fee)) },
+            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+            singleLine = true,
+            modifier = Modifier.weight(1f).testTag("input_bid_scaffold"),
+        )
+    }
+    Text(
+        text =
+            stringResource(
+                R.string.bid_total_proposal,
+                String.format(Locale.US, "$%,.2f", state.bidSummary.grandTotalUsd),
+            ),
+        style = MetricMonoStyle,
+        color = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.testTag("val_bid_total"),
+    )
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        Button(
+            onClick = { onAppAction(AppAction.GenerateBidPdf) },
+            modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_generate_bid_pdf"),
+        ) {
+            Text(stringResource(R.string.action_generate_pdf_bid))
+        }
+        state.generatedPdfFile?.let { file ->
+            OutlinedButton(
+                onClick = { onSharePdf(file) },
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_share_bid_pdf"),
+            ) {
+                Text(stringResource(R.string.action_share_pdf))
             }
         }
     }

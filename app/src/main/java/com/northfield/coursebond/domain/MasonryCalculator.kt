@@ -20,147 +20,66 @@ object MasonryCalculator {
     private const val GROUT_WASTE_FACTOR = 1.08
     private const val WIRE_ROLL_LENGTH_FT = 10.0
 
+    private data class BulkMixResult(
+        val portlandBags: Int,
+        val limeBags: Int,
+        val sandCuYd: Double,
+    )
+
+    private data class WireSummary(
+        val courses: Int,
+        val linearFt: Double,
+        val rolls: Int,
+    )
+
     fun calculate(spec: WallSpecification): MasonryEstimate {
         val safeLengthFt = spec.wallLengthFt.coerceIn(1.0, 500.0)
         val safeHeightFt = spec.wallHeightFt.coerceIn(1.0, 120.0)
         val jointIn = spec.jointSize.inches
+        val dims = resolveUnitDimensions(spec)
+        val courseHeightIn = dims.actualHeightIn + jointIn
+        val unitPitchIn = dims.actualLengthIn + jointIn
 
-        val unitLenIn = if (spec.useCustomUnit) spec.customLengthIn.coerceIn(3.0, 24.0) else spec.unitType.actualLengthIn
-        val unitHeightIn =
-            if (spec.useCustomUnit) spec.customHeightIn.coerceIn(1.5, 16.0) else spec.unitType.actualHeightIn
-        val unitDepthIn =
-            if (spec.useCustomUnit) spec.customDepthIn.coerceIn(2.0, 16.0) else spec.unitType.actualDepthIn
-        val isCmu = if (spec.useCustomUnit) unitHeightIn >= 5.0 else spec.unitType.isCmu
-        val coreVolCuIn =
-            if (spec.useCustomUnit) {
-                if (isCmu) unitLenIn * unitHeightIn * unitDepthIn * 0.35 else 0.0
-            } else {
-                spec.unitType.coreVolumeCuInPerUnit
-            }
-
-        val courseHeightIn = unitHeightIn + jointIn
-        val unitPitchIn = unitLenIn + jointIn
-
-        val wallLenIn = safeLengthFt * INCHES_PER_FOOT
-        val wallHeightIn = safeHeightFt * INCHES_PER_FOOT
-
-        val coursesCount = max(1, ceil(wallHeightIn / courseHeightIn).toInt())
-        val unitsPerCourse = max(1, ceil(wallLenIn / unitPitchIn).toInt())
+        val coursesCount = max(1, ceil((safeHeightFt * INCHES_PER_FOOT) / courseHeightIn).toInt())
+        val unitsPerCourse = max(1, ceil((safeLengthFt * INCHES_PER_FOOT) / unitPitchIn).toInt())
         val grossUnits = coursesCount * unitsPerCourse
-        val grossAreaSqFt = safeLengthFt * safeHeightFt
 
-        val sanitizedOpenings = sanitizeOpenings(spec.openings, safeLengthFt, safeHeightFt)
-        val lintelSchedules =
-            sanitizedOpenings.map { opening ->
-                computeOpeningSchedule(
-                    opening = opening,
-                    courseHeightIn = courseHeightIn,
-                    unitPitchIn = unitPitchIn,
-                    bondPattern = spec.bondPattern,
-                )
-            }
-
-        val openingsAreaSqFt = sanitizedOpenings.sumOf { it.widthFt * it.heightFt }
-        val netAreaSqFt = max(0.0, grossAreaSqFt - openingsAreaSqFt)
-        val deductedUnits = min(grossUnits, lintelSchedules.sumOf { it.deductedUnits })
+        val openings = sanitizeOpenings(spec.openings, safeLengthFt, safeHeightFt)
+        val lintels = openings.map { computeOpeningSchedule(it, courseHeightIn, unitPitchIn, spec.bondPattern) }
+        val deductedUnits = min(grossUnits, lintels.sumOf { it.deductedUnits })
         val netUnitsBeforeWaste = max(0, grossUnits - deductedUnits)
-
-        val wastePercent =
-            (spec.wasteOverridePercent ?: spec.bondPattern.defaultWastePercent).coerceIn(0.0, 30.0)
+        val wastePercent = (spec.wasteOverridePercent ?: spec.bondPattern.defaultWastePercent).coerceIn(0.0, 30.0)
         val wasteUnits = ceil(netUnitsBeforeWaste * (wastePercent / 100.0)).toInt()
-        val totalUnitsToOrder = netUnitsBeforeWaste + wasteUnits
 
-        val halfUnitsEstimate =
-            when (spec.bondPattern) {
-                BondPattern.RUNNING -> coursesCount / 2 * 2
-                BondPattern.STACK -> 0
-                BondPattern.FLEMISH -> max(coursesCount, netUnitsBeforeWaste / 3)
-            }
-
-        val mortarCuFt =
-            computeMortarCuFt(
-                netUnits = netUnitsBeforeWaste,
-                unitLenIn = unitLenIn,
-                unitHeightIn = unitHeightIn,
-                unitDepthIn = unitDepthIn,
-                jointIn = jointIn,
-                isCmu = isCmu,
-                bondPattern = spec.bondPattern,
-            )
-
+        val mortarCuFt = computeMortarCuFt(netUnitsBeforeWaste, dims, jointIn, spec.bondPattern)
         val premixed70 = ceil(mortarCuFt / MORTAR_BAG_70_CU_FT).toInt()
         val premixed80 = ceil(mortarCuFt / MORTAR_BAG_80_CU_FT).toInt()
-
         val bulkMix = computeBulkMix(mortarCuFt, spec.mortarType)
+        val (groutCells, groutCuFt) = computeCoreGrout(spec, dims, coursesCount, openings, courseHeightIn)
+        val wire = computeWireSummary(spec.includeWireReinforcement, coursesCount, safeLengthFt, openings)
 
-        val (groutedCellsCount, groutCuFt) =
-            computeCoreGrout(
-                isCmu = isCmu,
-                wallLenIn = wallLenIn,
-                coursesCount = coursesCount,
-                rebarSpacing = spec.rebarSpacing,
-                coreVolCuInPerBlock = coreVolCuIn,
-                openings = sanitizedOpenings,
-                courseHeightIn = courseHeightIn,
-            )
-        val groutCuYd = groutCuFt / CU_FT_PER_CU_YD
-        val groutBags80Lb = if (groutCuFt > 0.0) ceil(groutCuFt / GROUT_BAG_80_CU_FT).toInt() else 0
-
-        val wireCourses = if (spec.includeWireReinforcement) coursesCount / 2 else 0
-        val averageOpeningWidthFt =
-            if (sanitizedOpenings.isEmpty()) 0.0 else sanitizedOpenings.sumOf { it.widthFt } / 2.0
-        val wireLinearFt =
-            if (wireCourses > 0) {
-                max(0.0, (wireCourses * safeLengthFt) - (wireCourses * averageOpeningWidthFt * 0.5))
-            } else {
-                0.0
-            }
-        val wire10FtRolls = if (wireLinearFt > 0.0) ceil(wireLinearFt / WIRE_ROLL_LENGTH_FT).toInt() else 0
-
-        val mortarComparison =
-            MortarType.entries.map { type ->
-                val mix = computeBulkMix(mortarCuFt, type)
-                MortarMatrixRow(
-                    mortarType = type,
-                    bags80Lb = premixed80,
-                    bags70Lb = premixed70,
-                    portlandBags94Lb = mix.portlandBags,
-                    limeBags50Lb = mix.limeBags,
-                    sandCuYd = mix.sandCuYd,
-                )
-            }
-
-        return MasonryEstimate(
-            grossWallAreaSqFt = grossAreaSqFt,
-            openingsAreaSqFt = openingsAreaSqFt,
-            netWallAreaSqFt = netAreaSqFt,
-            coursesCount = coursesCount,
-            unitsPerCourse = unitsPerCourse,
+        return assembleEstimate(
+            spec = spec,
+            safeLengthFt = safeLengthFt,
+            safeHeightFt = safeHeightFt,
             courseHeightIn = courseHeightIn,
             unitPitchIn = unitPitchIn,
+            coursesCount = coursesCount,
+            unitsPerCourse = unitsPerCourse,
             grossUnits = grossUnits,
             deductedUnits = deductedUnits,
             netUnitsBeforeWaste = netUnitsBeforeWaste,
-            wastePercentApplied = wastePercent,
+            wastePercent = wastePercent,
             wasteUnits = wasteUnits,
-            totalUnitsToOrder = totalUnitsToOrder,
-            halfUnitsEstimate = halfUnitsEstimate,
             mortarCuFt = mortarCuFt,
-            premixed70LbBags = premixed70,
-            premixed80LbBags = premixed80,
-            bulkPortlandBags94Lb = bulkMix.portlandBags,
-            bulkHydratedLimeBags50Lb = bulkMix.limeBags,
-            bulkMasonSandCuYd = bulkMix.sandCuYd,
-            bulkSandTons = bulkMix.sandCuYd * SAND_TONS_PER_CU_YD,
-            groutedCellsCount = groutedCellsCount,
+            premixed70 = premixed70,
+            premixed80 = premixed80,
+            bulkMix = bulkMix,
+            groutCells = groutCells,
             groutCuFt = groutCuFt,
-            groutCuYd = groutCuYd,
-            groutBags80Lb = groutBags80Lb,
-            wireReinforcementCourses = wireCourses,
-            wireLinearFt = wireLinearFt,
-            wire10FtRolls = wire10FtRolls,
-            lintelSchedules = lintelSchedules,
-            mortarComparison = mortarComparison,
+            wire = wire,
+            openings = openings,
+            lintels = lintels,
         )
     }
 
@@ -178,7 +97,6 @@ object MasonryCalculator {
         val laborCost = estimate.netWallAreaSqFt * config.laborPerSqFtUsd.coerceAtLeast(0.0)
         val scaffoldCost = config.scaffoldFlatUsd.coerceAtLeast(0.0)
         val taxUsd = materialsSubtotal * (config.taxPercent.coerceIn(0.0, 25.0) / 100.0)
-        val grandTotal = materialsSubtotal + laborCost + scaffoldCost + taxUsd
         return MasonryBidSummary(
             unitsCostUsd = unitsCost,
             mortarCostUsd = mortarCost,
@@ -189,7 +107,87 @@ object MasonryCalculator {
             laborCostUsd = laborCost,
             scaffoldCostUsd = scaffoldCost,
             taxUsd = taxUsd,
-            grandTotalUsd = grandTotal,
+            grandTotalUsd = materialsSubtotal + laborCost + scaffoldCost + taxUsd,
+        )
+    }
+
+    private fun resolveUnitDimensions(spec: WallSpecification): UnitDimensions {
+        if (!spec.useCustomUnit) return spec.unitType.dims
+        val len = spec.customLengthIn.coerceIn(3.0, 24.0)
+        val height = spec.customHeightIn.coerceIn(1.5, 16.0)
+        val depth = spec.customDepthIn.coerceIn(2.0, 16.0)
+        val isCmu = height >= 5.0
+        val core = if (isCmu) len * height * depth * 0.35 else 0.0
+        return UnitDimensions(len, height, depth, isCmu, core)
+    }
+
+    private fun assembleEstimate(
+        spec: WallSpecification,
+        safeLengthFt: Double,
+        safeHeightFt: Double,
+        courseHeightIn: Double,
+        unitPitchIn: Double,
+        coursesCount: Int,
+        unitsPerCourse: Int,
+        grossUnits: Int,
+        deductedUnits: Int,
+        netUnitsBeforeWaste: Int,
+        wastePercent: Double,
+        wasteUnits: Int,
+        mortarCuFt: Double,
+        premixed70: Int,
+        premixed80: Int,
+        bulkMix: BulkMixResult,
+        groutCells: Int,
+        groutCuFt: Double,
+        wire: WireSummary,
+        openings: List<WallOpening>,
+        lintels: List<OpeningLintelSchedule>,
+    ): MasonryEstimate {
+        val grossAreaSqFt = safeLengthFt * safeHeightFt
+        val openingsAreaSqFt = openings.sumOf { it.widthFt * it.heightFt }
+        val halfUnits =
+            when (spec.bondPattern) {
+                BondPattern.RUNNING -> coursesCount / 2 * 2
+                BondPattern.STACK -> 0
+                BondPattern.FLEMISH -> max(coursesCount, netUnitsBeforeWaste / 3)
+            }
+        val mortarComparison =
+            MortarType.entries.map { type ->
+                val mix = computeBulkMix(mortarCuFt, type)
+                MortarMatrixRow(type, premixed80, premixed70, mix.portlandBags, mix.limeBags, mix.sandCuYd)
+            }
+        return MasonryEstimate(
+            grossWallAreaSqFt = grossAreaSqFt,
+            openingsAreaSqFt = openingsAreaSqFt,
+            netWallAreaSqFt = max(0.0, grossAreaSqFt - openingsAreaSqFt),
+            coursesCount = coursesCount,
+            unitsPerCourse = unitsPerCourse,
+            courseHeightIn = courseHeightIn,
+            unitPitchIn = unitPitchIn,
+            grossUnits = grossUnits,
+            deductedUnits = deductedUnits,
+            netUnitsBeforeWaste = netUnitsBeforeWaste,
+            wastePercentApplied = wastePercent,
+            wasteUnits = wasteUnits,
+            totalUnitsToOrder = netUnitsBeforeWaste + wasteUnits,
+            halfUnitsEstimate = halfUnits,
+            mortarCuFt = mortarCuFt,
+            premixed70LbBags = premixed70,
+            premixed80LbBags = premixed80,
+            bulkPortlandBags94Lb = bulkMix.portlandBags,
+            bulkHydratedLimeBags50Lb = bulkMix.limeBags,
+            bulkMasonSandCuYd = bulkMix.sandCuYd,
+            bulkSandTons = bulkMix.sandCuYd * SAND_TONS_PER_CU_YD,
+            groutedCellsCount = groutCells,
+            groutCuFt = groutCuFt,
+            groutCuYd = groutCuFt / CU_FT_PER_CU_YD,
+            groutBags80Lb = if (groutCuFt > 0.0) ceil(groutCuFt / GROUT_BAG_80_CU_FT).toInt() else 0,
+            wireReinforcementCourses = wire.courses,
+            wireLinearFt = wire.linearFt,
+            wire10FtRolls = wire.rolls,
+            lintelSchedules = lintels,
+            mortarComparison = mortarComparison,
         )
     }
 
@@ -231,9 +229,7 @@ object MasonryCalculator {
         val clearSpanIn = opening.widthFt * INCHES_PER_FOOT
         val openingHeightIn = opening.heightFt * INCHES_PER_FOOT
         val bearingIn = opening.lintelBearingIn.coerceIn(4, 8)
-        val rawTotalLintelIn = clearSpanIn + (2.0 * bearingIn)
-        val stockRoundedLintelIn = ceil(rawTotalLintelIn / 2.0) * 2.0
-
+        val stockRoundedLintelIn = ceil((clearSpanIn + 2.0 * bearingIn) / 2.0) * 2.0
         val cutCourses = max(1, floor(openingHeightIn / courseHeightIn).toInt())
         val unitsAcross = max(1, floor(clearSpanIn / unitPitchIn).toInt())
         val bondMultiplier = if (bondPattern == BondPattern.FLEMISH) 1.25 else 1.0
@@ -268,87 +264,79 @@ object MasonryCalculator {
 
     private fun computeMortarCuFt(
         netUnits: Int,
-        unitLenIn: Double,
-        unitHeightIn: Double,
-        unitDepthIn: Double,
+        dims: UnitDimensions,
         jointIn: Double,
-        isCmu: Boolean,
         bondPattern: BondPattern,
     ): Double {
         if (netUnits <= 0) return 0.0
-        // Face-shell bedding on hollow CMU (~45% of full bed thickness) vs full mortar bed on solid brick.
-        val bedCoverage = if (isCmu) 0.45 else 1.0
-        val bedJointVolCuIn = unitLenIn * unitDepthIn * jointIn * bedCoverage
-        val headJointVolCuIn = unitHeightIn * unitDepthIn * jointIn * (if (isCmu) 0.45 else 1.0)
-        val flemishHeaderFactor = if (bondPattern == BondPattern.FLEMISH) 1.12 else 1.0
-        val totalCuIn = netUnits * (bedJointVolCuIn + headJointVolCuIn) * flemishHeaderFactor * MORTAR_WASTE_FACTOR
-        return totalCuIn / CU_IN_PER_CU_FT
+        val bedCoverage = if (dims.isCmu) 0.45 else 1.0
+        val bedJointVolCuIn = dims.actualLengthIn * dims.actualDepthIn * jointIn * bedCoverage
+        val headJointVolCuIn = dims.actualHeightIn * dims.actualDepthIn * jointIn * bedCoverage
+        val flemishFactor = if (bondPattern == BondPattern.FLEMISH) 1.12 else 1.0
+        return (netUnits * (bedJointVolCuIn + headJointVolCuIn) * flemishFactor * MORTAR_WASTE_FACTOR) / CU_IN_PER_CU_FT
     }
-
-    private data class BulkMixResult(
-        val portlandBags: Int,
-        val limeBags: Int,
-        val sandCuYd: Double,
-    )
 
     private fun computeBulkMix(
         mortarCuFt: Double,
         mortarType: MortarType,
     ): BulkMixResult {
         if (mortarCuFt <= 0.0) return BulkMixResult(0, 0, 0.0)
-        // ASTM C270 aggregate volume yield closely tracks sand volume due to cement/lime filling sand voids.
         val sandCuFt = mortarCuFt * 1.05
         val sandCuYd = sandCuFt / CU_FT_PER_CU_YD
-        val portlandCuFt = sandCuFt * (mortarType.portlandParts / mortarType.sandParts)
-        val limeCuFt = sandCuFt * (mortarType.limeParts / mortarType.sandParts)
-        val portlandBags = max(1, ceil(portlandCuFt / PORTLAND_BAG_CU_FT).toInt())
-        val limeBags = max(1, ceil(limeCuFt / LIME_BAG_CU_FT).toInt())
-        return BulkMixResult(
-            portlandBags = portlandBags,
-            limeBags = limeBags,
-            sandCuYd = sandCuYd,
-        )
+        val portlandBags =
+            max(1, ceil((sandCuFt * (mortarType.portlandParts / mortarType.sandParts)) / PORTLAND_BAG_CU_FT).toInt())
+        val limeBags =
+            max(1, ceil((sandCuFt * (mortarType.limeParts / mortarType.sandParts)) / LIME_BAG_CU_FT).toInt())
+        return BulkMixResult(portlandBags, limeBags, sandCuYd)
     }
 
     private fun computeCoreGrout(
-        isCmu: Boolean,
-        wallLenIn: Double,
+        spec: WallSpecification,
+        dims: UnitDimensions,
         coursesCount: Int,
-        rebarSpacing: RebarGroutSpacing,
-        coreVolCuInPerBlock: Double,
         openings: List<WallOpening>,
         courseHeightIn: Double,
     ): Pair<Int, Double> {
-        if (!isCmu || rebarSpacing == RebarGroutSpacing.NONE || coreVolCuInPerBlock <= 0.0) {
+        val spacing = spec.rebarSpacing.spacingInches
+        if (!dims.isCmu || spacing == null || dims.coreVolumeCuInPerUnit <= 0.0) {
             return 0 to 0.0
         }
-        val spacing = rebarSpacing.spacingInches ?: return 0 to 0.0
-        val singleCellVolCuIn = coreVolCuInPerBlock / 2.0
-        val baseColumns = max(2, floor(wallLenIn / spacing).toInt() + 1)
-        val jambBonusColumns = openings.size * 2
+        val wallLenIn = spec.wallLengthFt.coerceIn(1.0, 500.0) * INCHES_PER_FOOT
+        val singleCellVolCuIn = dims.coreVolumeCuInPerUnit / 2.0
         val totalCellColumns =
-            if (rebarSpacing == RebarGroutSpacing.SOLID) {
+            if (spec.rebarSpacing == RebarGroutSpacing.SOLID) {
                 max(2, ceil(wallLenIn / 8.0).toInt())
             } else {
-                baseColumns + jambBonusColumns
+                max(2, floor(wallLenIn / spacing).toInt() + 1) + (openings.size * 2)
             }
-
         val openingDeductCells =
             openings.sumOf { opening ->
                 val openWidthIn = opening.widthFt * INCHES_PER_FOOT
-                val openHeightIn = opening.heightFt * INCHES_PER_FOOT
-                val openCourses = max(1, floor(openHeightIn / courseHeightIn).toInt())
+                val openCourses = max(1, floor((opening.heightFt * INCHES_PER_FOOT) / courseHeightIn).toInt())
                 val colsInside =
-                    if (rebarSpacing == RebarGroutSpacing.SOLID) {
+                    if (spec.rebarSpacing == RebarGroutSpacing.SOLID) {
                         max(1, floor(openWidthIn / 8.0).toInt())
                     } else {
                         floor(openWidthIn / spacing).toInt()
                     }
                 openCourses * colsInside
             }
+        val filledCells = max(0, (totalCellColumns * coursesCount) - openingDeductCells)
+        val groutCuFt = (filledCells * singleCellVolCuIn * GROUT_WASTE_FACTOR) / CU_IN_PER_CU_FT
+        return filledCells to groutCuFt
+    }
 
-        val totalFilledCells = max(0, (totalCellColumns * coursesCount) - openingDeductCells)
-        val groutCuFt = (totalFilledCells * singleCellVolCuIn * GROUT_WASTE_FACTOR) / CU_IN_PER_CU_FT
-        return totalFilledCells to groutCuFt
+    private fun computeWireSummary(
+        includeWire: Boolean,
+        coursesCount: Int,
+        safeLengthFt: Double,
+        openings: List<WallOpening>,
+    ): WireSummary {
+        val wireCourses = if (includeWire) coursesCount / 2 else 0
+        val avgOpeningFt = if (openings.isEmpty()) 0.0 else openings.sumOf { it.widthFt } / 2.0
+        val linearFt =
+            if (wireCourses > 0) max(0.0, (wireCourses * safeLengthFt) - (wireCourses * avgOpeningFt * 0.5)) else 0.0
+        val rolls = if (linearFt > 0.0) ceil(linearFt / WIRE_ROLL_LENGTH_FT).toInt() else 0
+        return WireSummary(wireCourses, linearFt, rolls)
     }
 }

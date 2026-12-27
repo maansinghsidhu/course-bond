@@ -84,6 +84,15 @@ private data class WallGeometryLayout(
     val wallLenIn: Float,
 )
 
+private data class CourseDrawMetrics(
+    val rowTop: Float,
+    val unitH: Float,
+    val jointPx: Float,
+    val unitPitchPx: Float,
+    val staggerPx: Float,
+    val bondPattern: BondPattern,
+)
+
 @Composable
 fun CourseElevationCanvasPanel(
     spec: WallSpecification,
@@ -116,7 +125,7 @@ fun CourseElevationCanvasPanel(
             )
             Spacer(modifier = Modifier.height(8.dp))
             Row(
-                modifier = Modifier.fillMaxWidth().height(236.dp),
+                modifier = Modifier.fillMaxWidth().height(212.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 InteractiveWallViewport(
@@ -366,12 +375,7 @@ private fun DrawScope.drawCoursesAndWire(
         val staggerPx =
             if (courseIndex % 2 == 1 && spec.bondPattern != BondPattern.STACK) unitPitchPx * 0.5f else 0f
         drawSingleCourse(
-            rowTop = rowTop,
-            unitH = unitH,
-            jointPx = jointPx,
-            unitPitchPx = unitPitchPx,
-            staggerPx = staggerPx,
-            bondPattern = spec.bondPattern,
+            metrics = CourseDrawMetrics(rowTop, unitH, jointPx, unitPitchPx, staggerPx, spec.bondPattern),
             layout = layout,
             palette = palette,
         )
@@ -389,31 +393,31 @@ private fun DrawScope.drawCoursesAndWire(
 }
 
 private fun DrawScope.drawSingleCourse(
-    rowTop: Float,
-    unitH: Float,
-    jointPx: Float,
-    unitPitchPx: Float,
-    staggerPx: Float,
-    bondPattern: BondPattern,
+    metrics: CourseDrawMetrics,
     layout: WallGeometryLayout,
     palette: CanvasPalette,
 ) {
-    var xCursor = layout.originX - staggerPx
+    var xCursor = layout.originX - metrics.staggerPx
     var colIndex = 0
     while (xCursor < layout.originX + layout.wallPxW) {
-        val isFlemishHeader = bondPattern == BondPattern.FLEMISH && colIndex % 2 == 1
-        val rawW = if (isFlemishHeader) unitPitchPx * 0.5f - jointPx else unitPitchPx - jointPx
+        val isFlemishHeader = metrics.bondPattern == BondPattern.FLEMISH && colIndex % 2 == 1
+        val rawW =
+            if (isFlemishHeader) {
+                metrics.unitPitchPx * 0.5f - metrics.jointPx
+            } else {
+                metrics.unitPitchPx - metrics.jointPx
+            }
         val clippedLeft = max(xCursor, layout.originX)
         val clippedRight = min(xCursor + rawW, layout.originX + layout.wallPxW)
         val clippedW = clippedRight - clippedLeft
         if (clippedW > 1f) {
             drawRect(
                 color = if (isFlemishHeader) palette.unitAlt else palette.unitMain,
-                topLeft = Offset(clippedLeft, rowTop),
-                size = Size(clippedW, unitH),
+                topLeft = Offset(clippedLeft, metrics.rowTop),
+                size = Size(clippedW, metrics.unitH),
             )
         }
-        xCursor += rawW + jointPx
+        xCursor += rawW + metrics.jointPx
         colIndex++
     }
 }
@@ -429,7 +433,7 @@ private fun DrawScope.drawGroutCells(
     val cellW = max(4f, 6f * layout.scale)
     var cellIn = 4f
     while (cellIn < layout.wallLenIn) {
-        val cx = layout.originX + cellIn * layout.scale - cellW / 2f
+        val cx = originXForCell(layout, cellIn, cellW)
         drawRect(
             color = palette.groutCell.copy(alpha = 0.55f),
             topLeft = Offset(cx, layout.originY),
@@ -438,6 +442,12 @@ private fun DrawScope.drawGroutCells(
         cellIn += spacingIn
     }
 }
+
+private fun originXForCell(
+    layout: WallGeometryLayout,
+    cellIn: Float,
+    cellW: Float,
+): Float = layout.originX + cellIn * layout.scale - cellW / 2f
 
 private fun DrawScope.drawOpeningsAndLintels(
     spec: WallSpecification,
@@ -458,12 +468,11 @@ private fun DrawScope.drawOpeningsAndLintels(
         val oh = min(rawOh, layout.originY + layout.wallPxH - oy)
 
         drawRect(color = palette.openingFill, topLeft = Offset(ox, oy), size = Size(ow, oh))
-        val isSelected = opening.id == selectedOpeningId
         drawRect(
-            color = if (isSelected) palette.selectedOutline else palette.lintel,
+            color = if (opening.id == selectedOpeningId) palette.selectedOutline else palette.lintel,
             topLeft = Offset(ox, oy),
             size = Size(ow, oh),
-            style = Stroke(width = if (isSelected) 4f else 2f),
+            style = Stroke(width = if (opening.id == selectedOpeningId) 4f else 2f),
         )
         drawLine(palette.lintel.copy(alpha = 0.35f), Offset(ox, oy), Offset(ox + ow, oy + oh), strokeWidth = 1.5f)
         drawLine(palette.lintel.copy(alpha = 0.35f), Offset(ox + ow, oy), Offset(ox, oy + oh), strokeWidth = 1.5f)
@@ -473,20 +482,12 @@ private fun DrawScope.drawOpeningsAndLintels(
         val lintelRight = min(layout.originX + layout.wallPxW, ox + ow + bearingPx)
         val lintelH = max(4.5f, 4f * layout.scale)
         val lintelTop = max(layout.originY, oy - lintelH)
+        drawRect(palette.lintel, Offset(lintelLeft, lintelTop), Size(lintelRight - lintelLeft, lintelH))
+        drawRect(palette.groutCell, Offset(lintelLeft, lintelTop), Size((ox - lintelLeft).coerceAtLeast(0f), lintelH))
         drawRect(
-            color = palette.lintel,
-            topLeft = Offset(lintelLeft, lintelTop),
-            size = Size(lintelRight - lintelLeft, lintelH),
-        )
-        drawRect(
-            color = palette.groutCell,
-            topLeft = Offset(lintelLeft, lintelTop),
-            size = Size((ox - lintelLeft).coerceAtLeast(0f), lintelH),
-        )
-        drawRect(
-            color = palette.groutCell,
-            topLeft = Offset(ox + ow, lintelTop),
-            size = Size((lintelRight - (ox + ow)).coerceAtLeast(0f), lintelH),
+            palette.groutCell,
+            Offset(ox + ow, lintelTop),
+            Size((lintelRight - (ox + ow)).coerceAtLeast(0f), lintelH),
         )
     }
 }

@@ -54,7 +54,6 @@ class EntitlementRepository(
     private val preferencesStore: AppPreferencesStore,
 ) : PurchasesUpdatedListener {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
-
     private val _state = MutableStateFlow(BillingUiState())
     val state: StateFlow<BillingUiState> = _state.asStateFlow()
 
@@ -93,12 +92,18 @@ class EntitlementRepository(
         billingClient.startConnection(
             object : BillingClientStateListener {
                 override fun onBillingSetupFinished(billingResult: BillingResult) {
-                    if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                        _state.update { it.copy(isConnected = true) }
-                        queryCatalog()
+                    val ok = billingResult.responseCode == BillingClient.BillingResponseCode.OK
+                    _state.update { it.copy(isConnected = ok) }
+                    if (ok) {
+                        queryCatalogByType(
+                            BillingClient.ProductType.SUBS,
+                            BillingPlan.entries.filter { it.isSubscription }.map { it.productId },
+                        )
+                        queryCatalogByType(
+                            BillingClient.ProductType.INAPP,
+                            BillingPlan.entries.filterNot { it.isSubscription }.map { it.productId },
+                        )
                         refreshEntitlements()
-                    } else {
-                        _state.update { it.copy(isConnected = false) }
                     }
                 }
 
@@ -129,38 +134,34 @@ class EntitlementRepository(
         activity: Activity,
         plan: BillingPlan,
     ) {
-        if (!billingClient.isReady) {
-            _state.update { it.copy(statusMessage = "Play Store not ready. Try again when online.") }
-            startConnection()
-            return
-        }
         val details = productDetailsMap[plan.productId]
-        if (details == null) {
-            queryCatalog()
-            _state.update {
-                it.copy(statusMessage = "Product ${plan.productId} not yet loaded from Google Play.")
+        val offerToken = details?.subscriptionOfferDetails?.firstOrNull()?.offerToken
+        val errorMsg =
+            when {
+                !billingClient.isReady -> {
+                    startConnection()
+                    "Play Store not ready. Try again when online."
+                }
+                details == null -> {
+                    startConnection()
+                    "Product ${plan.productId} not yet loaded from Google Play."
+                }
+                plan.isSubscription && offerToken == null -> "No subscription offer available"
+                else -> null
             }
+        if (errorMsg != null) {
+            _state.update { it.copy(statusMessage = errorMsg) }
             return
         }
 
-        val productParamsBuilder =
+        val productParams =
             BillingFlowParams.ProductDetailsParams.newBuilder()
-                .setProductDetails(details)
-        if (plan.isSubscription) {
-            val offerToken =
-                details.subscriptionOfferDetails
-                    ?.firstOrNull()
-                    ?.offerToken
-                    ?: run {
-                        _state.update { it.copy(statusMessage = "No subscription offer available") }
-                        return
-                    }
-            productParamsBuilder.setOfferToken(offerToken)
-        }
-
+                .setProductDetails(checkNotNull(details))
+                .apply { if (plan.isSubscription) setOfferToken(checkNotNull(offerToken)) }
+                .build()
         val flowParams =
             BillingFlowParams.newBuilder()
-                .setProductDetailsParamsList(listOf(productParamsBuilder.build()))
+                .setProductDetailsParamsList(listOf(productParams))
                 .build()
         billingClient.launchBillingFlow(activity, flowParams)
     }
@@ -180,31 +181,16 @@ class EntitlementRepository(
     ) {
         when (billingResult.responseCode) {
             BillingClient.BillingResponseCode.OK -> {
-                purchases?.let { list ->
-                    handlePurchases(list, isSubs = true, isMixedUpdate = true)
-                }
+                purchases?.let { handlePurchases(it, isSubs = true, isMixedUpdate = true) }
                 refreshEntitlements()
             }
             BillingClient.BillingResponseCode.USER_CANCELED -> {
                 _state.update { it.copy(statusMessage = "Purchase canceled") }
             }
             else -> {
-                _state.update {
-                    it.copy(statusMessage = "Billing status: ${billingResult.debugMessage}")
-                }
+                _state.update { it.copy(statusMessage = "Billing status: ${billingResult.debugMessage}") }
             }
         }
-    }
-
-    private fun queryCatalog() {
-        queryCatalogByType(
-            productType = BillingClient.ProductType.SUBS,
-            productIds = BillingPlan.entries.filter { it.isSubscription }.map { it.productId },
-        )
-        queryCatalogByType(
-            productType = BillingClient.ProductType.INAPP,
-            productIds = BillingPlan.entries.filterNot { it.isSubscription }.map { it.productId },
-        )
     }
 
     private fun queryCatalogByType(
@@ -219,36 +205,24 @@ class EntitlementRepository(
                     .setProductType(productType)
                     .build()
             }
-        val params =
-            QueryProductDetailsParams.newBuilder()
-                .setProductList(products)
-                .build()
+        val params = QueryProductDetailsParams.newBuilder().setProductList(products).build()
         billingClient.queryProductDetailsAsync(params) { result, detailsResult ->
             if (result.responseCode != BillingClient.BillingResponseCode.OK) return@queryProductDetailsAsync
             val updatedPrices = _state.value.productPrices.toMutableMap()
             detailsResult.productDetailsList.forEach { details ->
                 productDetailsMap[details.productId] = details
                 val priceText =
-                    details.subscriptionOfferDetails
-                        ?.firstOrNull()
-                        ?.pricingPhases
-                        ?.pricingPhaseList
-                        ?.firstOrNull()
-                        ?.formattedPrice
+                    details.subscriptionOfferDetails?.firstOrNull()?.pricingPhases
+                        ?.pricingPhaseList?.firstOrNull()?.formattedPrice
                         ?: details.oneTimePurchaseOfferDetails?.formattedPrice
-                if (!priceText.isNullOrBlank()) {
-                    updatedPrices[details.productId] = priceText
-                }
+                if (!priceText.isNullOrBlank()) updatedPrices[details.productId] = priceText
             }
             _state.update { it.copy(productPrices = updatedPrices) }
         }
     }
 
     private fun queryPurchasesForType(productType: String) {
-        val params =
-            QueryPurchasesParams.newBuilder()
-                .setProductType(productType)
-                .build()
+        val params = QueryPurchasesParams.newBuilder().setProductType(productType).build()
         billingClient.queryPurchasesAsync(params) { result, purchases ->
             if (result.responseCode == BillingClient.BillingResponseCode.OK) {
                 handlePurchases(
@@ -269,38 +243,27 @@ class EntitlementRepository(
         var hasPending = false
         val validIds = BillingPlan.entries.map { it.productId }.toSet()
 
-        purchases.forEach { purchase ->
-            val matchesProduct = purchase.products.any { it in validIds }
-            if (!matchesProduct) return@forEach
-
+        purchases.filter { p -> p.products.any { it in validIds } }.forEach { purchase ->
             when (purchase.purchaseState) {
                 Purchase.PurchaseState.PURCHASED -> {
                     hasPurchased = true
                     if (!purchase.isAcknowledged) {
-                        val ackParams =
+                        val ack =
                             AcknowledgePurchaseParams.newBuilder()
                                 .setPurchaseToken(purchase.purchaseToken)
                                 .build()
-                        billingClient.acknowledgePurchase(ackParams) { }
+                        billingClient.acknowledgePurchase(ack) { }
                     }
                 }
-                Purchase.PurchaseState.PENDING -> {
-                    hasPending = true
-                }
+                Purchase.PurchaseState.PENDING -> hasPending = true
             }
         }
 
         if (!isMixedUpdate) {
-            if (isSubs) {
-                subsActive = hasPurchased
-            } else {
-                inappActive = hasPurchased
-            }
+            if (isSubs) subsActive = hasPurchased else inappActive = hasPurchased
         } else if (hasPurchased) {
-            // Re-query separately right after a live purchase so subs vs inapp flags remain accurate.
             refreshEntitlements()
         }
-
         _state.update { it.copy(hasPendingPurchase = hasPending) }
         recomputeTier()
     }

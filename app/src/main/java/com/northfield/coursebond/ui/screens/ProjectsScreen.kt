@@ -44,6 +44,7 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.northfield.coursebond.R
 import com.northfield.coursebond.domain.ExportFormatter
+import com.northfield.coursebond.domain.WallSpecification
 import com.northfield.coursebond.ui.AppAction
 import com.northfield.coursebond.ui.CourseBondUiState
 import com.northfield.coursebond.ui.WallAction
@@ -65,9 +66,7 @@ fun ProjectsScreen(
         ) { uri ->
             if (uri != null) {
                 runCatching {
-                    context.contentResolver.openInputStream(uri)?.use { stream ->
-                        stream.readBytes()
-                    }
+                    context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
                 }.getOrNull()?.let { bytes ->
                     if (bytes.size <= ExportFormatter.MAX_IMPORT_BYTES) {
                         onWallAction(WallAction.ImportJson(bytes))
@@ -106,25 +105,15 @@ fun ProjectsScreen(
             state = state,
             onAppAction = onAppAction,
             onOpenPrivacy = {
-                val intent =
-                    Intent(
-                        Intent.ACTION_VIEW,
-                        Uri.parse(
-                            "https://maansinghsidhu.github.io/northfield-software-ltd/" +
-                                "privacy-policy.html#course-bond",
-                        ),
-                    )
-                context.startActivity(intent)
+                val url = "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#course-bond"
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
             },
         )
         Spacer(modifier = Modifier.height(16.dp))
     }
 
     if (showNewWall) {
-        NewWallDialog(
-            onDismiss = { showNewWall = false },
-            onCreate = { onWallAction(it) },
-        )
+        NewWallDialog(onDismiss = { showNewWall = false }, onCreate = { onWallAction(it) })
     }
 }
 
@@ -146,10 +135,7 @@ private fun ProjectVaultCard(
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                Text(
-                    text = stringResource(R.string.projects_vault_title),
-                    style = MaterialTheme.typography.titleMedium,
-                )
+                Text(text = stringResource(R.string.projects_vault_title), style = MaterialTheme.typography.titleMedium)
                 Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                     OutlinedButton(
                         onClick = onImportJson,
@@ -174,46 +160,54 @@ private fun ProjectVaultCard(
                 )
             } else {
                 state.walls.forEach { wall ->
-                    val isSelected = wall.id == state.activeWall.id
-                    Surface(
-                        onClick = { onWallAction(WallAction.SelectWall(wall.id)) },
-                        shape = RoundedCornerShape(12.dp),
-                        color =
-                            if (isSelected) {
-                                MaterialTheme.colorScheme.primaryContainer
-                            } else {
-                                MaterialTheme.colorScheme.surfaceVariant
-                            },
-                        modifier = Modifier.fillMaxWidth().testTag("wall_item_${wall.id}"),
-                    ) {
-                        Row(
-                            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
-                            verticalAlignment = Alignment.CenterVertically,
-                        ) {
-                            Column(modifier = Modifier.weight(1f)) {
-                                Text(
-                                    text = "${wall.projectName} · ${wall.wallName}",
-                                    style = MaterialTheme.typography.labelLarge,
-                                )
-                                Text(
-                                    text = "${wall.wallLengthFt}×${wall.wallHeightFt} ft · ${wall.unitType.label}",
-                                    style = MetricSmallMonoStyle,
-                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                )
-                            }
-                            IconButton(
-                                onClick = { onWallAction(WallAction.DeleteWall(wall.id)) },
-                                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_delete_wall_${wall.id}"),
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Default.Delete,
-                                    contentDescription = stringResource(R.string.cd_delete_wall),
-                                )
-                            }
-                        }
-                    }
+                    WallVaultRow(
+                        wall = wall,
+                        isSelected = wall.id == state.activeWall.id,
+                        onSelect = { onWallAction(WallAction.SelectWall(wall.id)) },
+                        onDelete = { onWallAction(WallAction.DeleteWall(wall.id)) },
+                    )
                 }
+            }
+        }
+    }
+}
+
+@Composable
+private fun WallVaultRow(
+    wall: WallSpecification,
+    isSelected: Boolean,
+    onSelect: () -> Unit,
+    onDelete: () -> Unit,
+) {
+    Surface(
+        onClick = onSelect,
+        shape = RoundedCornerShape(12.dp),
+        color =
+            if (isSelected) {
+                MaterialTheme.colorScheme.primaryContainer
+            } else {
+                MaterialTheme.colorScheme.surfaceVariant
+            },
+        modifier = Modifier.fillMaxWidth().testTag("wall_item_${wall.id}"),
+    ) {
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 8.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(text = "${wall.projectName} · ${wall.wallName}", style = MaterialTheme.typography.labelLarge)
+                Text(
+                    text = "${wall.wallLengthFt}×${wall.wallHeightFt} ft · ${wall.unitType.label}",
+                    style = MetricSmallMonoStyle,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            IconButton(
+                onClick = onDelete,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("btn_delete_wall_${wall.id}"),
+            ) {
+                Icon(Icons.Default.Delete, contentDescription = stringResource(R.string.cd_delete_wall))
             }
         }
     }
@@ -425,13 +419,8 @@ private fun SettingsCard(
                     onClick = { onAppAction(AppAction.TogglePaywall(true)) },
                     modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_open_paywall"),
                 ) {
-                    Text(
-                        if (state.isPro) {
-                            stringResource(R.string.action_pro_active)
-                        } else {
-                            stringResource(R.string.action_upgrade_pro)
-                        },
-                    )
+                    val labelRes = if (state.isPro) R.string.action_pro_active else R.string.action_upgrade_pro
+                    Text(stringResource(labelRes))
                 }
                 OutlinedButton(
                     onClick = onOpenPrivacy,

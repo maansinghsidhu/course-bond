@@ -45,17 +45,11 @@ class CloudSyncRepository(private val context: Context) {
         val app = FirebaseApp.getApps(context).firstOrNull()
         if (app == null) {
             _state.update {
-                it.copy(
-                    isFirebaseConfigured = false,
-                    isSignedIn = false,
-                    userEmail = null,
-                    userUid = null,
-                )
+                it.copy(isFirebaseConfigured = false, isSignedIn = false, userEmail = null, userUid = null)
             }
             return
         }
-        val auth = getTenantAuth(app)
-        val user = auth?.currentUser
+        val user = getTenantAuth(app)?.currentUser
         _state.update {
             it.copy(
                 isFirebaseConfigured = true,
@@ -76,9 +70,7 @@ class CloudSyncRepository(private val context: Context) {
             val webClientId = resolveWebClientId()
             if (webClientId.isNullOrBlank()) {
                 return@withContext Result.failure(
-                    IllegalStateException(
-                        "Google OAuth web client ID is not configured for this build; local storage remains active.",
-                    ),
+                    IllegalStateException("Google OAuth client ID not configured; local vault remains active."),
                 )
             }
 
@@ -88,17 +80,11 @@ class CloudSyncRepository(private val context: Context) {
                         .setFilterByAuthorizedAccounts(false)
                         .setServerClientId(webClientId)
                         .build()
-                val request =
-                    GetCredentialRequest.Builder()
-                        .addCredentialOption(googleIdOption)
-                        .build()
-                val credentialManager = CredentialManager.create(activityContext)
-                val result = credentialManager.getCredential(activityContext, request)
+                val request = GetCredentialRequest.Builder().addCredentialOption(googleIdOption).build()
+                val result = CredentialManager.create(activityContext).getCredential(activityContext, request)
                 val googleIdCred = GoogleIdTokenCredential.createFrom(result.credential.data)
                 val firebaseCred = GoogleAuthProvider.getCredential(googleIdCred.idToken, null)
-                val auth =
-                    getTenantAuth(app)
-                        ?: throw IllegalStateException("Tenant authentication unavailable")
+                val auth = checkNotNull(getTenantAuth(app)) { "Tenant authentication unavailable" }
                 auth.signInWithCredential(firebaseCred).await()
                 refreshAuthState()
                 _state.update { it.copy(statusMessage = "Signed in to crew cloud vault") }
@@ -108,8 +94,7 @@ class CloudSyncRepository(private val context: Context) {
         }
 
     fun signOut() {
-        val app = FirebaseApp.getApps(context).firstOrNull()
-        if (app != null) {
+        FirebaseApp.getApps(context).firstOrNull()?.let { app ->
             getTenantAuth(app)?.signOut()
         }
         refreshAuthState()
@@ -127,9 +112,8 @@ class CloudSyncRepository(private val context: Context) {
                     ?: return@withContext Result.failure(
                         IllegalStateException("Firebase not initialized in this build"),
                     )
-            val auth = getTenantAuth(app)
             val uid =
-                auth?.currentUser?.uid
+                getTenantAuth(app)?.currentUser?.uid
                     ?: return@withContext Result.failure(
                         IllegalStateException("Sign in first to sync projects to cloud"),
                     )
@@ -137,71 +121,10 @@ class CloudSyncRepository(private val context: Context) {
             _state.update { it.copy(isSyncing = true, statusMessage = null) }
             return@withContext runCatching {
                 val db = FirebaseFirestore.getInstance(app, BuildConfig.FIRESTORE_DATABASE_ID)
-                var syncedCount = 0
-
-                walls.forEach { wall ->
-                    val payload =
-                        mapOf(
-                            "id" to wall.id,
-                            "projectName" to wall.projectName,
-                            "wallName" to wall.wallName,
-                            "specJson" to ExportFormatter.encodeWallSpecJson(wall),
-                            "updatedAtEpochMs" to wall.updatedAtEpochMs,
-                        )
-                    db.collection("users")
-                        .document(uid)
-                        .collection("records")
-                        .document("masonry_projects")
-                        .collection("items")
-                        .document(wall.id)
-                        .set(payload, SetOptions.merge())
-                        .await()
-                    syncedCount++
-                }
-
-                presets.forEach { preset ->
-                    val payload =
-                        mapOf(
-                            "id" to preset.id,
-                            "name" to preset.name,
-                            "lengthIn" to preset.lengthIn,
-                            "heightIn" to preset.heightIn,
-                            "depthIn" to preset.depthIn,
-                            "defaultMortarTypeName" to preset.defaultMortarTypeName,
-                            "updatedAtEpochMs" to preset.updatedAtEpochMs,
-                        )
-                    db.collection("users")
-                        .document(uid)
-                        .collection("records")
-                        .document("unit_presets")
-                        .collection("items")
-                        .document(preset.id)
-                        .set(payload, SetOptions.merge())
-                        .await()
-                    syncedCount++
-                }
-
-                inspections.forEach { item ->
-                    val payload =
-                        mapOf(
-                            "id" to item.id,
-                            "wallLabel" to item.wallLabel,
-                            "bondPatternDetected" to item.bondPatternDetected,
-                            "unitDimensionDetected" to item.unitDimensionDetected,
-                            "mortarCondition" to item.mortarCondition,
-                            "recommendedMortarType" to item.recommendedMortarType,
-                            "repointingBagsPer100SqFt" to item.repointingBagsPer100SqFt,
-                            "structuralNotes" to item.structuralNotes,
-                            "createdAtEpochMs" to item.createdAtEpochMs,
-                        )
-                    db.collection("users")
-                        .document(uid)
-                        .collection("ai_history")
-                        .document(item.id)
-                        .set(payload, SetOptions.merge())
-                        .await()
-                    syncedCount++
-                }
+                val syncedCount =
+                    uploadWalls(db, uid, walls) +
+                        uploadPresets(db, uid, presets) +
+                        uploadInspections(db, uid, inspections)
 
                 val now = System.currentTimeMillis()
                 _state.update {
@@ -214,16 +137,84 @@ class CloudSyncRepository(private val context: Context) {
                 syncedCount
             }.onFailure { err ->
                 _state.update {
-                    it.copy(
-                        isSyncing = false,
-                        statusMessage = "Sync deferred (offline or unprovisioned): ${err.message}",
-                    )
+                    it.copy(isSyncing = false, statusMessage = "Sync deferred: ${err.message}")
                 }
             }
         }
 
     fun clearStatusMessage() {
         _state.update { it.copy(statusMessage = null) }
+    }
+
+    private suspend fun uploadWalls(
+        db: FirebaseFirestore,
+        uid: String,
+        walls: List<WallSpecification>,
+    ): Int {
+        walls.forEach { wall ->
+            val payload =
+                mapOf(
+                    "id" to wall.id,
+                    "projectName" to wall.projectName,
+                    "wallName" to wall.wallName,
+                    "specJson" to ExportFormatter.encodeWallSpecJson(wall),
+                    "updatedAtEpochMs" to wall.updatedAtEpochMs,
+                )
+            db.collection("users").document(uid)
+                .collection("records").document("masonry_projects")
+                .collection("items").document(wall.id)
+                .set(payload, SetOptions.merge()).await()
+        }
+        return walls.size
+    }
+
+    private suspend fun uploadPresets(
+        db: FirebaseFirestore,
+        uid: String,
+        presets: List<CustomPresetEntity>,
+    ): Int {
+        presets.forEach { preset ->
+            val payload =
+                mapOf(
+                    "id" to preset.id,
+                    "name" to preset.name,
+                    "lengthIn" to preset.lengthIn,
+                    "heightIn" to preset.heightIn,
+                    "depthIn" to preset.depthIn,
+                    "defaultMortarTypeName" to preset.defaultMortarTypeName,
+                    "updatedAtEpochMs" to preset.updatedAtEpochMs,
+                )
+            db.collection("users").document(uid)
+                .collection("records").document("unit_presets")
+                .collection("items").document(preset.id)
+                .set(payload, SetOptions.merge()).await()
+        }
+        return presets.size
+    }
+
+    private suspend fun uploadInspections(
+        db: FirebaseFirestore,
+        uid: String,
+        inspections: List<AiInspectionEntity>,
+    ): Int {
+        inspections.forEach { item ->
+            val payload =
+                mapOf(
+                    "id" to item.id,
+                    "wallLabel" to item.wallLabel,
+                    "bondPatternDetected" to item.bondPatternDetected,
+                    "unitDimensionDetected" to item.unitDimensionDetected,
+                    "mortarCondition" to item.mortarCondition,
+                    "recommendedMortarType" to item.recommendedMortarType,
+                    "repointingBagsPer100SqFt" to item.repointingBagsPer100SqFt,
+                    "structuralNotes" to item.structuralNotes,
+                    "createdAtEpochMs" to item.createdAtEpochMs,
+                )
+            db.collection("users").document(uid)
+                .collection("ai_history").document(item.id)
+                .set(payload, SetOptions.merge()).await()
+        }
+        return inspections.size
     }
 
     private fun getTenantAuth(app: FirebaseApp): FirebaseAuth? {
@@ -238,7 +229,10 @@ class CloudSyncRepository(private val context: Context) {
 
     private fun resolveWebClientId(): String? {
         val resId = context.resources.getIdentifier("default_web_client_id", "string", context.packageName)
-        if (resId == 0) return null
-        return runCatching { context.getString(resId) }.getOrNull()?.takeIf { it.isNotBlank() }
+        return if (resId == 0) {
+            null
+        } else {
+            runCatching { context.getString(resId) }.getOrNull()?.takeIf { it.isNotBlank() }
+        }
     }
 }

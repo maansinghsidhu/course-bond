@@ -3,27 +3,19 @@ package com.northfield.coursebond.ui
 import android.app.Activity
 import android.app.Application
 import android.net.Uri
-import androidx.glance.appwidget.updateAll
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.northfield.coursebond.data.ai.WallAssessmentResult
-import com.northfield.coursebond.data.ai.WallInspectionRepository
 import com.northfield.coursebond.data.billing.AppTier
 import com.northfield.coursebond.data.billing.BillingPlan
 import com.northfield.coursebond.data.billing.BillingUiState
-import com.northfield.coursebond.data.billing.EntitlementRepository
-import com.northfield.coursebond.data.export.PdfBidGenerator
 import com.northfield.coursebond.data.local.AiInspectionEntity
-import com.northfield.coursebond.data.local.AppPreferencesStore
-import com.northfield.coursebond.data.local.CourseBondDatabase
 import com.northfield.coursebond.data.local.CustomPresetEntity
 import com.northfield.coursebond.data.local.UserPreferences
 import com.northfield.coursebond.data.local.WallMappers
-import com.northfield.coursebond.data.sync.CloudSyncRepository
 import com.northfield.coursebond.data.sync.CloudSyncState
 import com.northfield.coursebond.domain.BidCostConfig
 import com.northfield.coursebond.domain.BondPattern
-import com.northfield.coursebond.domain.ExportFormatter
 import com.northfield.coursebond.domain.LintelType
 import com.northfield.coursebond.domain.MasonryBidSummary
 import com.northfield.coursebond.domain.MasonryCalculator
@@ -35,19 +27,15 @@ import com.northfield.coursebond.domain.OpeningKind
 import com.northfield.coursebond.domain.RebarGroutSpacing
 import com.northfield.coursebond.domain.WallOpening
 import com.northfield.coursebond.domain.WallSpecification
-import com.northfield.coursebond.widget.CourseBatchGlanceWidget
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.File
-import java.util.UUID
-import kotlin.math.round
 
 enum class StudioDestination {
     STUDIO,
@@ -166,14 +154,7 @@ data class CourseBondUiState(
 }
 
 class CourseBondViewModel(application: Application) : AndroidViewModel(application) {
-    private val db = CourseBondDatabase.getInstance(application)
-    private val dao = db.masonryDao()
-    private val prefsStore = AppPreferencesStore(application)
-    private val entitlementRepo = EntitlementRepository(application, prefsStore)
-    private val inspectionRepo = WallInspectionRepository(application)
-    private val cloudSyncRepo = CloudSyncRepository(application)
-    private val pdfGenerator = PdfBidGenerator(application)
-
+    private val coordinator = MasonryWorkspaceCoordinator(application)
     private val localUiState = MutableStateFlow(LocalInteractionState())
 
     private data class LocalInteractionState(
@@ -197,24 +178,19 @@ class CourseBondViewModel(application: Application) : AndroidViewModel(applicati
 
     private val domainFlow =
         combine(
-            dao.observeWalls(),
-            dao.observePresets(),
-            dao.observeInspections(),
-            prefsStore.preferencesFlow,
+            coordinator.dao.observeWalls(),
+            coordinator.dao.observePresets(),
+            coordinator.dao.observeInspections(),
+            coordinator.prefsStore.preferencesFlow,
         ) { wallEntities, presets, inspections, prefs ->
-            DomainBundle(
-                walls = wallEntities.map(WallMappers::toDomain),
-                presets = presets,
-                inspections = inspections,
-                prefs = prefs,
-            )
+            DomainBundle(wallEntities.map(WallMappers::toDomain), presets, inspections, prefs)
         }
 
     val uiState: StateFlow<CourseBondUiState> =
         combine(
             domainFlow,
-            entitlementRepo.state,
-            cloudSyncRepo.state,
+            coordinator.entitlementRepo.state,
+            coordinator.cloudSyncRepo.state,
             localUiState,
         ) { domain, billing, sync, local ->
             val activeWall =
@@ -244,63 +220,28 @@ class CourseBondViewModel(application: Application) : AndroidViewModel(applicati
                 toastMessage = local.toastMessage ?: billing.statusMessage ?: sync.statusMessage,
                 errorMessage = local.errorMessage,
             )
-        }.stateIn(
-            scope = viewModelScope,
-            started = SharingStarted.WhileSubscribed(5_000),
-            initialValue = CourseBondUiState(),
-        )
+        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), CourseBondUiState())
 
     init {
         viewModelScope.launch(Dispatchers.IO) {
-            seedInitialWallIfEmpty()
+            coordinator.seedInitialWallIfEmpty()
             localUiState.update { it.copy(isInitialized = true) }
         }
     }
 
     fun onResume() {
-        entitlementRepo.refreshEntitlements()
-        cloudSyncRepo.refreshAuthState()
+        coordinator.entitlementRepo.refreshEntitlements()
+        coordinator.cloudSyncRepo.refreshAuthState()
     }
 
     fun onWallAction(action: WallAction) {
         when (action) {
-            is WallAction.SelectWall -> handleSelectWall(action.wallId)
-            is WallAction.CreateWall -> handleCreateWall(action)
-            is WallAction.DeleteWall -> handleDeleteWall(action.wallId)
-            is WallAction.SetUnitType ->
-                updateActiveWall {
-                    it.copy(
-                        unitType = action.unitType,
-                        useCustomUnit = false,
-                        rebarSpacing = if (action.unitType.isCmu) it.rebarSpacing else RebarGroutSpacing.NONE,
-                    )
-                }
-            is WallAction.SetBondPattern -> updateActiveWall { it.copy(bondPattern = action.bondPattern) }
-            is WallAction.SetDimensions ->
-                updateActiveWall {
-                    it.copy(
-                        wallLengthFt = action.lengthFt.coerceIn(2.0, 250.0),
-                        wallHeightFt = action.heightFt.coerceIn(2.0, 60.0),
-                    )
-                }
-            is WallAction.StepCourses -> handleStepCourses(action.deltaCourses)
-            is WallAction.SetMortar ->
-                updateActiveWall { it.copy(jointSize = action.jointSize, mortarType = action.mortarType) }
-            is WallAction.SetReinforcement ->
-                updateActiveWall {
-                    it.copy(rebarSpacing = action.rebarSpacing, includeWireReinforcement = action.includeWire)
-                }
-            is WallAction.AddOpening -> handleAddOpening(action)
-            is WallAction.RemoveOpening -> {
-                updateActiveWall { w -> w.copy(openings = w.openings.filterNot { it.id == action.openingId }) }
-                localUiState.update {
-                    if (it.selectedOpeningId == action.openingId) it.copy(selectedOpeningId = null) else it
-                }
-            }
-            is WallAction.ApplyPreset -> handleApplyPreset(action.preset)
-            is WallAction.SavePreset -> handleSavePreset(action)
+            is WallAction.SelectWall, is WallAction.CreateWall,
+            is WallAction.DeleteWall, is WallAction.ImportJson,
+            -> handleVaultAction(action)
+            is WallAction.ApplyPreset, is WallAction.SavePreset -> handlePresetAction(action)
             is WallAction.SelectOpening -> localUiState.update { it.copy(selectedOpeningId = action.opening?.id) }
-            is WallAction.ImportJson -> handleImportJson(action.rawBytes)
+            else -> handleWallEditAction(action)
         }
     }
 
@@ -308,274 +249,164 @@ class CourseBondViewModel(application: Application) : AndroidViewModel(applicati
         when (action) {
             is AppAction.Navigate -> localUiState.update { it.copy(destination = action.destination) }
             is AppAction.TogglePaywall -> localUiState.update { it.copy(showPaywallSheet = action.show) }
-            is AppAction.ToggleDynamicColor -> viewModelScope.launch { prefsStore.setDynamicColor(action.enabled) }
-            is AppAction.ToggleDebugPro -> viewModelScope.launch { entitlementRepo.setDebugProPreview(action.enabled) }
-            is AppAction.UpdateBidConfig -> viewModelScope.launch { prefsStore.saveBidCostConfig(action.config) }
-            AppAction.GenerateBidPdf -> handleGeneratePdf()
+            is AppAction.ToggleDynamicColor ->
+                viewModelScope.launch { coordinator.prefsStore.setDynamicColor(action.enabled) }
+            is AppAction.ToggleDebugPro ->
+                viewModelScope.launch { coordinator.entitlementRepo.setDebugProPreview(action.enabled) }
+            is AppAction.UpdateBidConfig ->
+                viewModelScope.launch { coordinator.prefsStore.saveBidCostConfig(action.config) }
             AppAction.ClearPdf -> localUiState.update { it.copy(generatedPdfFile = null) }
-            is AppAction.AssessPhoto -> handleAssessPhoto(action.uri, action.wallLabel)
-            is AppAction.LaunchPurchase -> entitlementRepo.launchPurchase(action.activity, action.plan)
-            AppAction.RestorePurchases -> entitlementRepo.restorePurchases()
-            is AppAction.SignInGoogle -> handleSignIn(action.activity)
-            AppAction.SignOut -> cloudSyncRepo.signOut()
-            AppAction.SyncCloud -> handleSyncCloud()
-            AppAction.RetryLoad -> {
-                viewModelScope.launch(Dispatchers.IO) {
-                    localUiState.update { it.copy(errorMessage = null, isInitialized = false) }
-                    seedInitialWallIfEmpty()
-                    localUiState.update { it.copy(isInitialized = true) }
-                }
-            }
             AppAction.ClearMessages -> {
                 localUiState.update { it.copy(toastMessage = null, errorMessage = null) }
-                entitlementRepo.clearStatusMessage()
-                cloudSyncRepo.clearStatusMessage()
+                coordinator.entitlementRepo.clearStatusMessage()
+                coordinator.cloudSyncRepo.clearStatusMessage()
+            }
+            AppAction.RetryLoad ->
+                viewModelScope.launch(Dispatchers.IO) {
+                    localUiState.update { it.copy(errorMessage = null, isInitialized = false) }
+                    coordinator.seedInitialWallIfEmpty()
+                    localUiState.update { it.copy(isInitialized = true) }
+                }
+            else -> handleProOrBillingAction(action)
+        }
+    }
+
+    private fun handleVaultAction(action: WallAction) {
+        viewModelScope.launch(Dispatchers.IO) {
+            when (action) {
+                is WallAction.SelectWall -> coordinator.selectWall(action.wallId)
+                is WallAction.CreateWall -> {
+                    val created = coordinator.createWall(action)
+                    localUiState.update {
+                        it.copy(
+                            destination = StudioDestination.STUDIO,
+                            selectedOpeningId = null,
+                            toastMessage = created.wallName,
+                        )
+                    }
+                }
+                is WallAction.DeleteWall -> coordinator.deleteWall(action.wallId)
+                is WallAction.ImportJson ->
+                    coordinator.importJson(action.rawBytes)
+                        .onSuccess { w -> localUiState.update { it.copy(toastMessage = w.wallName) } }
+                        .onFailure { e -> localUiState.update { it.copy(errorMessage = e.message) } }
+                else -> Unit
             }
         }
     }
 
-    private fun handleSelectWall(wallId: String) {
-        viewModelScope.launch {
-            prefsStore.setActiveWallId(wallId)
-            dao.getWallById(wallId)?.let { updateWidget(WallMappers.toDomain(it)) }
-        }
-    }
-
-    private fun handleCreateWall(action: WallAction.CreateWall) {
-        viewModelScope.launch(Dispatchers.IO) {
-            val newId = "wall-${UUID.randomUUID().toString().take(8)}"
-            val created =
-                WallSpecification(
-                    id = newId,
-                    projectName = action.projectName.trim().ifBlank { "New Masonry Project" },
-                    wallName = action.wallName.trim().ifBlank { "Wall ${uiState.value.walls.size + 1}" },
-                    unitType = action.unitType,
-                    rebarSpacing = if (action.unitType.isCmu) RebarGroutSpacing.OC_32 else RebarGroutSpacing.NONE,
-                    updatedAtEpochMs = System.currentTimeMillis(),
-                )
-            dao.upsertWall(WallMappers.toEntity(created))
-            prefsStore.setActiveWallId(newId)
-            updateWidget(created)
-            localUiState.update {
-                it.copy(
-                    destination = StudioDestination.STUDIO,
-                    selectedOpeningId = null,
-                    toastMessage = created.wallName,
-                )
-            }
-        }
-    }
-
-    private fun handleDeleteWall(wallId: String) {
-        viewModelScope.launch(Dispatchers.IO) {
-            dao.deleteWall(wallId)
-            val remaining = dao.observeWalls().first()
-            val nextId = remaining.firstOrNull()?.id ?: ""
-            prefsStore.setActiveWallId(nextId)
-            remaining.firstOrNull()?.let { updateWidget(WallMappers.toDomain(it)) }
-        }
-    }
-
-    private fun handleStepCourses(deltaCourses: Int) {
-        val estimate = uiState.value.estimate
-        val targetCourses = (estimate.coursesCount + deltaCourses).coerceIn(2, 120)
-        val newHeightFt = ((targetCourses * estimate.courseHeightIn) / 12.0).coerceIn(1.5, 60.0)
-        updateActiveWall { it.copy(wallHeightFt = round(newHeightFt * 100.0) / 100.0) }
-    }
-
-    private fun handleAddOpening(action: WallAction.AddOpening) {
-        val opening =
-            WallOpening(
-                id = "open-${UUID.randomUUID().toString().take(6)}",
-                label = action.label.trim().ifBlank { action.kind.label },
-                kind = action.kind,
-                offsetFromLeftFt = action.offsetFt,
-                sillHeightFt = if (action.kind == OpeningKind.DOOR) 0.0 else action.sillFt,
-                widthFt = action.widthFt,
-                heightFt = action.heightFt,
-                lintelBearingIn = action.bearingIn.coerceIn(4, 8),
-                lintelType = action.lintelType,
-            )
-        updateActiveWall { it.copy(openings = it.openings + opening) }
-        localUiState.update { it.copy(selectedOpeningId = opening.id) }
-    }
-
-    private fun handleApplyPreset(preset: CustomPresetEntity) {
-        if (!uiState.value.isPro) {
-            localUiState.update { it.copy(showPaywallSheet = true) }
-            return
-        }
-        val mortar = runCatching { MortarType.valueOf(preset.defaultMortarTypeName) }.getOrDefault(MortarType.TYPE_S)
-        updateActiveWall {
-            it.copy(
-                useCustomUnit = true,
-                customUnitName = preset.name,
-                customLengthIn = preset.lengthIn,
-                customHeightIn = preset.heightIn,
-                customDepthIn = preset.depthIn,
-                mortarType = mortar,
-            )
-        }
-        localUiState.update { it.copy(destination = StudioDestination.STUDIO) }
-    }
-
-    private fun handleSavePreset(action: WallAction.SavePreset) {
+    private fun handlePresetAction(action: WallAction) {
         if (!uiState.value.isPro) {
             localUiState.update { it.copy(showPaywallSheet = true) }
             return
         }
         viewModelScope.launch(Dispatchers.IO) {
-            val preset =
-                CustomPresetEntity(
-                    id = "preset-${UUID.randomUUID().toString().take(8)}",
-                    name = action.name.trim().ifBlank { "Regional Unit" },
-                    lengthIn = action.lengthIn.coerceIn(3.0, 24.0),
-                    heightIn = action.heightIn.coerceIn(1.5, 16.0),
-                    depthIn = action.depthIn.coerceIn(2.0, 16.0),
-                    defaultMortarTypeName = action.mortarType.name,
-                    updatedAtEpochMs = System.currentTimeMillis(),
-                )
-            dao.upsertPreset(preset)
-            localUiState.update { it.copy(toastMessage = preset.name) }
-        }
-    }
-
-    private fun handleImportJson(rawBytes: ByteArray) {
-        ExportFormatter.decodeWallSpecJson(rawBytes).onSuccess { spec ->
-            viewModelScope.launch(Dispatchers.IO) {
-                val imported =
-                    spec.copy(
-                        id = "wall-${UUID.randomUUID().toString().take(8)}",
-                        updatedAtEpochMs = System.currentTimeMillis(),
-                    )
-                dao.upsertWall(WallMappers.toEntity(imported))
-                prefsStore.setActiveWallId(imported.id)
-                updateWidget(imported)
-                localUiState.update { it.copy(toastMessage = imported.wallName) }
-            }
-        }.onFailure { err ->
-            localUiState.update { it.copy(errorMessage = err.message ?: "Invalid wall JSON") }
-        }
-    }
-
-    private fun handleGeneratePdf() {
-        if (!uiState.value.isPro) {
-            localUiState.update { it.copy(showPaywallSheet = true) }
-            return
-        }
-        viewModelScope.launch {
-            val snap = uiState.value
-            runCatching {
-                pdfGenerator.generateMasonryBidPdf(
-                    spec = snap.activeWall,
-                    estimate = snap.estimate,
-                    costConfig = snap.bidCostConfig,
-                    bidSummary = snap.bidSummary,
-                )
-            }.onSuccess { pdfFile ->
-                localUiState.update { it.copy(generatedPdfFile = pdfFile, toastMessage = pdfFile.name) }
-            }.onFailure { err ->
-                localUiState.update { it.copy(errorMessage = err.message ?: "Unable to generate PDF") }
+            when (action) {
+                is WallAction.ApplyPreset -> {
+                    val snap = uiState.value
+                    coordinator.saveUpdatedWall(snap.activeWall, snap.walls.isEmpty()) { wall ->
+                        coordinator.applyPresetToWall(wall, action.preset)
+                    }
+                    localUiState.update { it.copy(destination = StudioDestination.STUDIO) }
+                }
+                is WallAction.SavePreset -> {
+                    val preset = coordinator.savePreset(action)
+                    localUiState.update { it.copy(toastMessage = preset.name) }
+                }
+                else -> Unit
             }
         }
     }
 
-    private fun handleAssessPhoto(
-        uri: Uri?,
-        wallLabel: String,
-    ) {
-        if (!uiState.value.isPro) {
-            localUiState.update { it.copy(showPaywallSheet = true) }
-            return
-        }
-        viewModelScope.launch {
-            localUiState.update { it.copy(isAssessingPhoto = true, errorMessage = null) }
-            inspectionRepo.assessWallPhoto(uri, wallLabel).onSuccess { assessment ->
-                val entity =
-                    AiInspectionEntity(
-                        id = "insp-${UUID.randomUUID().toString().take(8)}",
-                        wallLabel = assessment.wallLabel,
-                        bondPatternDetected = assessment.bondPatternDetected,
-                        unitDimensionDetected = assessment.unitDimensionDetected,
-                        mortarCondition = assessment.mortarCondition,
-                        recommendedMortarType = assessment.recommendedMortarType,
-                        repointingBagsPer100SqFt = assessment.repointingBagsPer100SqFt,
-                        structuralNotes = assessment.structuralNotes,
-                        isDemoFallback = assessment.isDemoFallback,
-                        createdAtEpochMs = System.currentTimeMillis(),
-                    )
-                viewModelScope.launch(Dispatchers.IO) { dao.upsertInspection(entity) }
-                localUiState.update { it.copy(isAssessingPhoto = false, latestAssessment = assessment) }
-            }.onFailure { err ->
-                localUiState.update {
-                    it.copy(isAssessingPhoto = false, errorMessage = err.message ?: "Assessment failed")
+    private fun handleWallEditAction(action: WallAction) {
+        val snap = uiState.value
+        viewModelScope.launch(Dispatchers.IO) {
+            coordinator.saveUpdatedWall(snap.activeWall, snap.walls.isEmpty()) { wall ->
+                when (action) {
+                    is WallAction.SetUnitType ->
+                        wall.copy(
+                            unitType = action.unitType,
+                            useCustomUnit = false,
+                            rebarSpacing = if (action.unitType.isCmu) wall.rebarSpacing else RebarGroutSpacing.NONE,
+                        )
+                    is WallAction.SetBondPattern -> wall.copy(bondPattern = action.bondPattern)
+                    is WallAction.SetDimensions ->
+                        wall.copy(
+                            wallLengthFt = action.lengthFt.coerceIn(2.0, 250.0),
+                            wallHeightFt = action.heightFt.coerceIn(2.0, 60.0),
+                        )
+                    is WallAction.StepCourses ->
+                        coordinator.applyCourseStep(
+                            wall,
+                            snap.estimate.coursesCount,
+                            snap.estimate.courseHeightIn,
+                            action.deltaCourses,
+                        )
+                    is WallAction.SetMortar ->
+                        wall.copy(jointSize = action.jointSize, mortarType = action.mortarType)
+                    is WallAction.SetReinforcement ->
+                        wall.copy(rebarSpacing = action.rebarSpacing, includeWireReinforcement = action.includeWire)
+                    is WallAction.AddOpening -> {
+                        val opening = coordinator.buildOpening(action)
+                        localUiState.update { it.copy(selectedOpeningId = opening.id) }
+                        wall.copy(openings = wall.openings + opening)
+                    }
+                    is WallAction.RemoveOpening -> {
+                        localUiState.update {
+                            if (it.selectedOpeningId == action.openingId) it.copy(selectedOpeningId = null) else it
+                        }
+                        wall.copy(openings = wall.openings.filterNot { it.id == action.openingId })
+                    }
+                    else -> wall
                 }
             }
         }
     }
 
-    private fun handleSignIn(activity: Activity) {
-        if (!uiState.value.isPro) {
-            localUiState.update { it.copy(showPaywallSheet = true) }
-            return
-        }
-        viewModelScope.launch { cloudSyncRepo.signInWithGoogle(activity) }
-    }
-
-    private fun handleSyncCloud() {
-        if (!uiState.value.isPro) {
-            localUiState.update { it.copy(showPaywallSheet = true) }
-            return
-        }
-        viewModelScope.launch {
-            val snap = uiState.value
-            cloudSyncRepo.syncToFirestore(snap.walls, snap.customPresets, snap.inspections)
-        }
-    }
-
-    private fun updateActiveWall(transform: (WallSpecification) -> WallSpecification) {
-        viewModelScope.launch(Dispatchers.IO) {
-            val current = uiState.value.activeWall
-            val updated = transform(current).copy(updatedAtEpochMs = System.currentTimeMillis())
-            dao.upsertWall(WallMappers.toEntity(updated))
-            if (uiState.value.walls.isEmpty()) {
-                prefsStore.setActiveWallId(updated.id)
+    private fun handleProOrBillingAction(action: AppAction) {
+        when (action) {
+            is AppAction.LaunchPurchase -> coordinator.entitlementRepo.launchPurchase(action.activity, action.plan)
+            AppAction.RestorePurchases -> coordinator.entitlementRepo.restorePurchases()
+            AppAction.SignOut -> coordinator.cloudSyncRepo.signOut()
+            AppAction.GenerateBidPdf -> runIfPro {
+                viewModelScope.launch {
+                    coordinator.generatePdf(uiState.value)
+                        .onSuccess { file ->
+                            localUiState.update { it.copy(generatedPdfFile = file, toastMessage = file.name) }
+                        }
+                        .onFailure { e -> localUiState.update { it.copy(errorMessage = e.message) } }
+                }
             }
-            updateWidget(updated)
+            is AppAction.AssessPhoto -> runIfPro {
+                viewModelScope.launch {
+                    localUiState.update { it.copy(isAssessingPhoto = true, errorMessage = null) }
+                    coordinator.assessAndSavePhoto(action.uri, action.wallLabel)
+                        .onSuccess { res ->
+                            localUiState.update { it.copy(isAssessingPhoto = false, latestAssessment = res) }
+                        }
+                        .onFailure { e ->
+                            localUiState.update { it.copy(isAssessingPhoto = false, errorMessage = e.message) }
+                        }
+                }
+            }
+            is AppAction.SignInGoogle -> runIfPro {
+                viewModelScope.launch { coordinator.cloudSyncRepo.signInWithGoogle(action.activity) }
+            }
+            AppAction.SyncCloud -> runIfPro {
+                val snap = uiState.value
+                viewModelScope.launch {
+                    coordinator.cloudSyncRepo.syncToFirestore(snap.walls, snap.customPresets, snap.inspections)
+                }
+            }
+            else -> Unit
         }
     }
 
-    private suspend fun seedInitialWallIfEmpty() {
-        if (dao.observeWalls().first().isEmpty()) {
-            val starter =
-                WallSpecification(
-                    id = "default-wall",
-                    projectName = "North Warehouse",
-                    wallName = "South Facade",
-                    unitType = MasonryUnitType.CMU_8,
-                    bondPattern = BondPattern.RUNNING,
-                    wallLengthFt = 24.0,
-                    wallHeightFt = 10.0,
-                    jointSize = MortarJointSize.THREE_EIGHTHS,
-                    mortarType = MortarType.TYPE_S,
-                    rebarSpacing = RebarGroutSpacing.OC_32,
-                    includeWireReinforcement = true,
-                    updatedAtEpochMs = System.currentTimeMillis(),
-                )
-            dao.upsertWall(WallMappers.toEntity(starter))
-            prefsStore.setActiveWallId(starter.id)
-            updateWidget(starter)
+    private inline fun runIfPro(block: () -> Unit) {
+        if (!uiState.value.isPro) {
+            localUiState.update { it.copy(showPaywallSheet = true) }
+        } else {
+            block()
         }
-    }
-
-    private suspend fun updateWidget(spec: WallSpecification) {
-        val est = MasonryCalculator.calculate(spec)
-        val unitShort = if (spec.unitType.isCmu) "blk" else "brk"
-        prefsStore.updateWidgetState(
-            title = spec.wallName,
-            summary = "${est.totalUnitsToOrder} $unitShort · ${est.premixed80LbBags} bags (80lb)",
-            ratio = "Type ${spec.mortarType.code} · ${spec.mortarType.ratioDisplay}",
-        )
-        runCatching { CourseBatchGlanceWidget().updateAll(getApplication()) }
     }
 }

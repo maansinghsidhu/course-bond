@@ -18,7 +18,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -36,7 +35,18 @@ import com.northfield.coursebond.domain.MasonryUnitType
 import com.northfield.coursebond.domain.OpeningKind
 import com.northfield.coursebond.ui.WallAction
 
-@OptIn(ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
+private data class OpeningFormState(
+    val label: String = "",
+    val kind: OpeningKind = OpeningKind.WINDOW,
+    val widthText: String = "4.0",
+    val heightText: String = "3.5",
+    val sillText: String = "3.0",
+    val offsetText: String = "4.0",
+    val bearingIn: Int = 6,
+    val lintelType: LintelType = LintelType.STEEL_ANGLE,
+)
+
+@OptIn(ExperimentalComposeUiApi::class)
 @Composable
 fun AddOpeningDialog(
     maxLengthFt: Double,
@@ -44,14 +54,7 @@ fun AddOpeningDialog(
     onDismiss: () -> Unit,
     onAdd: (WallAction.AddOpening) -> Unit,
 ) {
-    var label by remember { mutableStateOf("") }
-    var kind by remember { mutableStateOf(OpeningKind.WINDOW) }
-    var widthText by remember { mutableStateOf("4.0") }
-    var heightText by remember { mutableStateOf("3.5") }
-    var sillText by remember { mutableStateOf("3.0") }
-    var offsetText by remember { mutableStateOf("4.0") }
-    var bearingIn by remember { mutableIntStateOf(6) }
-    var lintelType by remember { mutableStateOf(LintelType.STEEL_ANGLE) }
+    var form by remember { mutableStateOf(OpeningFormState()) }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -62,111 +65,25 @@ fun AddOpeningDialog(
             )
         },
         text = {
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .semantics { testTagsAsResourceId = true },
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OpeningKind.entries.forEach { k ->
-                        FilterChip(
-                            selected = kind == k,
-                            onClick = {
-                                kind = k
-                                if (k == OpeningKind.DOOR) sillText = "0.0"
-                            },
-                            label = { Text(k.label) },
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("chip_opening_${k.name}"),
-                        )
-                    }
-                }
-                OutlinedTextField(
-                    value = label,
-                    onValueChange = { label = it },
-                    label = { Text(stringResource(R.string.field_opening_label)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("input_opening_label"),
-                )
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = widthText,
-                        onValueChange = { widthText = it },
-                        label = { Text(stringResource(R.string.field_width_ft)) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        singleLine = true,
-                        modifier = Modifier.weight(1f).testTag("input_opening_width"),
-                    )
-                    OutlinedTextField(
-                        value = heightText,
-                        onValueChange = { heightText = it },
-                        label = { Text(stringResource(R.string.field_height_ft)) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        singleLine = true,
-                        modifier = Modifier.weight(1f).testTag("input_opening_height"),
-                    )
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    OutlinedTextField(
-                        value = sillText,
-                        onValueChange = { sillText = it },
-                        enabled = kind != OpeningKind.DOOR,
-                        label = { Text(stringResource(R.string.field_sill_ft)) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        singleLine = true,
-                        modifier = Modifier.weight(1f).testTag("input_opening_sill"),
-                    )
-                    OutlinedTextField(
-                        value = offsetText,
-                        onValueChange = { offsetText = it },
-                        label = { Text(stringResource(R.string.field_offset_ft)) },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                        singleLine = true,
-                        modifier = Modifier.weight(1f).testTag("input_opening_offset"),
-                    )
-                }
-                Text(text = stringResource(R.string.field_lintel_bearing))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf(4, 6, 8).forEach { inches ->
-                        FilterChip(
-                            selected = bearingIn == inches,
-                            onClick = { bearingIn = inches },
-                            label = { Text("${inches}\"") },
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("chip_bearing_$inches"),
-                        )
-                    }
-                }
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    LintelType.entries.forEach { lt ->
-                        FilterChip(
-                            selected = lintelType == lt,
-                            onClick = { lintelType = lt },
-                            label = { Text(lt.label) },
-                            modifier = Modifier.heightIn(min = 48.dp).testTag("chip_lintel_${lt.name}"),
-                        )
-                    }
-                }
-            }
+            AddOpeningFormBody(form = form, onChange = { form = it })
         },
         confirmButton = {
             Button(
                 onClick = {
-                    val w = (widthText.toDoubleOrNull() ?: 3.0).coerceIn(0.5, maxLengthFt)
-                    val h = (heightText.toDoubleOrNull() ?: 3.5).coerceIn(0.5, maxHeightFt)
-                    val sill = (sillText.toDoubleOrNull() ?: 0.0).coerceIn(0.0, maxHeightFt)
-                    val off = (offsetText.toDoubleOrNull() ?: 2.0).coerceIn(0.0, maxLengthFt)
+                    val w = (form.widthText.toDoubleOrNull() ?: 3.0).coerceIn(0.5, maxLengthFt)
+                    val h = (form.heightText.toDoubleOrNull() ?: 3.5).coerceIn(0.5, maxHeightFt)
+                    val sill = (form.sillText.toDoubleOrNull() ?: 0.0).coerceIn(0.0, maxHeightFt)
+                    val off = (form.offsetText.toDoubleOrNull() ?: 2.0).coerceIn(0.0, maxLengthFt)
                     onAdd(
                         WallAction.AddOpening(
-                            label = label.ifBlank { "${kind.label} ${w}x${h}" },
-                            kind = kind,
+                            label = form.label.ifBlank { "${form.kind.label} ${w}x$h" },
+                            kind = form.kind,
                             widthFt = w,
                             heightFt = h,
                             sillFt = sill,
                             offsetFt = off,
-                            bearingIn = bearingIn,
-                            lintelType = lintelType,
+                            bearingIn = form.bearingIn,
+                            lintelType = form.lintelType,
                         ),
                     )
                     onDismiss()
@@ -185,6 +102,100 @@ fun AddOpeningDialog(
             }
         },
     )
+}
+
+@OptIn(ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
+@Composable
+private fun AddOpeningFormBody(
+    form: OpeningFormState,
+    onChange: (OpeningFormState) -> Unit,
+) {
+    Column(
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .verticalScroll(rememberScrollState())
+                .semantics { testTagsAsResourceId = true },
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OpeningKind.entries.forEach { k ->
+                FilterChip(
+                    selected = form.kind == k,
+                    onClick = {
+                        onChange(form.copy(kind = k, sillText = if (k == OpeningKind.DOOR) "0.0" else form.sillText))
+                    },
+                    label = { Text(k.label) },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("chip_opening_${k.name}"),
+                )
+            }
+        }
+        OutlinedTextField(
+            value = form.label,
+            onValueChange = { onChange(form.copy(label = it)) },
+            label = { Text(stringResource(R.string.field_opening_label)) },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth().testTag("input_opening_label"),
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+                value = form.widthText,
+                onValueChange = { onChange(form.copy(widthText = it)) },
+                label = { Text(stringResource(R.string.field_width_ft)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                singleLine = true,
+                modifier = Modifier.weight(1f).testTag("input_opening_width"),
+            )
+            OutlinedTextField(
+                value = form.heightText,
+                onValueChange = { onChange(form.copy(heightText = it)) },
+                label = { Text(stringResource(R.string.field_height_ft)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                singleLine = true,
+                modifier = Modifier.weight(1f).testTag("input_opening_height"),
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            OutlinedTextField(
+                value = form.sillText,
+                onValueChange = { onChange(form.copy(sillText = it)) },
+                enabled = form.kind != OpeningKind.DOOR,
+                label = { Text(stringResource(R.string.field_sill_ft)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                singleLine = true,
+                modifier = Modifier.weight(1f).testTag("input_opening_sill"),
+            )
+            OutlinedTextField(
+                value = form.offsetText,
+                onValueChange = { onChange(form.copy(offsetText = it)) },
+                label = { Text(stringResource(R.string.field_offset_ft)) },
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+                singleLine = true,
+                modifier = Modifier.weight(1f).testTag("input_opening_offset"),
+            )
+        }
+        Text(text = stringResource(R.string.field_lintel_bearing))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            listOf(4, 6, 8).forEach { inches ->
+                FilterChip(
+                    selected = form.bearingIn == inches,
+                    onClick = { onChange(form.copy(bearingIn = inches)) },
+                    label = { Text("${inches}\"") },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("chip_bearing_$inches"),
+                )
+            }
+        }
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            LintelType.entries.forEach { lt ->
+                FilterChip(
+                    selected = form.lintelType == lt,
+                    onClick = { onChange(form.copy(lintelType = lt)) },
+                    label = { Text(lt.label) },
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("chip_lintel_${lt.name}"),
+                )
+            }
+        }
+    }
 }
 
 @OptIn(ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)

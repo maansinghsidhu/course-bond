@@ -32,8 +32,7 @@ class WallInspectionRepository(private val context: Context) {
                         IllegalStateException("Unable to decode selected masonry photo"),
                     )
 
-            val firebaseReady = FirebaseApp.getApps(context).isNotEmpty()
-            if (!firebaseReady) {
+            if (FirebaseApp.getApps(context).isEmpty()) {
                 bitmap.recycle()
                 return@withContext Result.success(demoAssessment(wallLabel, isBrick = true))
             }
@@ -42,21 +41,7 @@ class WallInspectionRepository(private val context: Context) {
                 val model =
                     Firebase.ai(backend = GenerativeBackend.googleAI())
                         .generativeModel("gemini-2.5-flash")
-                val prompt =
-                    """
-                    Analyze this masonry wall photo for a contractor. Return ONLY valid JSON with these exact keys:
-                    {
-                      "wallLabel": "$wallLabel",
-                      "bondPatternDetected": "Running Bond | Stack Bond | Flemish Bond",
-                      "unitDimensionDetected": "e.g. Modular Brick or 8-inch CMU Block",
-                      "mortarCondition": "brief condition summary",
-                      "repointingSeverity": "Sound | Light | Moderate | Severe",
-                      "estimatedJointDepthIn": 0.625,
-                      "recommendedMortarType": "Type M | Type S | Type N | Type O",
-                      "repointingBagsPer100SqFt": 5,
-                      "structuralNotes": "concise repointing and structural guidance"
-                    }
-                    """.trimIndent()
+                val prompt = buildInspectionPrompt(wallLabel)
                 val response =
                     model.generateContent(
                         content {
@@ -65,8 +50,7 @@ class WallInspectionRepository(private val context: Context) {
                         },
                     )
                 bitmap.recycle()
-                val raw = response.text?.trim().orEmpty()
-                parseStructuredJson(raw, wallLabel)
+                parseStructuredJson(response.text?.trim().orEmpty(), wallLabel)
             }.recoverCatching {
                 bitmap.recycle()
                 demoAssessment(wallLabel, isBrick = true).copy(
@@ -116,24 +100,37 @@ class WallInspectionRepository(private val context: Context) {
         }
     }
 
-    private fun decodeBoundedBitmap(uri: Uri): Bitmap? {
-        val bytes =
-            context.contentResolver.openInputStream(uri)?.use { stream ->
-                stream.readBytes()
-            } ?: return null
-        if (bytes.isEmpty() || bytes.size > 15 * 1024 * 1024) return null
+    private fun buildInspectionPrompt(wallLabel: String): String =
+        """
+        Analyze this masonry wall photo for a contractor. Return ONLY valid JSON with these exact keys:
+        {
+          "wallLabel": "$wallLabel",
+          "bondPatternDetected": "Running Bond | Stack Bond | Flemish Bond",
+          "unitDimensionDetected": "e.g. Modular Brick or 8-inch CMU Block",
+          "mortarCondition": "brief condition summary",
+          "repointingSeverity": "Sound | Light | Moderate | Severe",
+          "estimatedJointDepthIn": 0.625,
+          "recommendedMortarType": "Type M | Type S | Type N | Type O",
+          "repointingBagsPer100SqFt": 5,
+          "structuralNotes": "concise repointing and structural guidance"
+        }
+        """.trimIndent()
 
-        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-        BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
-        val maxDim = max(bounds.outWidth, bounds.outHeight)
-        val sampleSize =
-            if (maxDim > 1280) {
-                (maxDim / 1280).coerceAtLeast(1)
-            } else {
-                1
-            }
-        val opts = BitmapFactory.Options().apply { inSampleSize = sampleSize }
-        return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, opts)
+    private fun decodeBoundedBitmap(uri: Uri): Bitmap? {
+        val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
+        val validBytes = bytes?.takeIf { it.isNotEmpty() && it.size <= 15 * 1024 * 1024 }
+        return validBytes?.let { data ->
+            val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(data, 0, data.size, bounds)
+            val maxDim = max(bounds.outWidth, bounds.outHeight)
+            val sampleSize = if (maxDim > 1280) (maxDim / 1280).coerceAtLeast(1) else 1
+            BitmapFactory.decodeByteArray(
+                data,
+                0,
+                data.size,
+                BitmapFactory.Options().apply { inSampleSize = sampleSize },
+            )
+        }
     }
 
     private fun parseStructuredJson(
