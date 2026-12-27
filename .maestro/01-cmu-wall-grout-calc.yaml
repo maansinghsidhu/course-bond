@@ -1,0 +1,38 @@
+appId: com.northfield.coursebond
+---
+- launchApp
+- assertVisible:
+    id: "course_elevation_canvas"
+- assertVisible:
+    id: "haptic_course_ruler"
+- assertVisible:
+    id: "kpi_total_units"
+- assertVisible:
+    id: "kpi_mortar_bags"
+- assertVisible:
+    id: "kpi_grout_yd"
+- tapOn:
+    id: "btn_ruler_course_up"
+- tapOn:
+    id: "btn_canvas_zoom_in"
+- tapOn:
+    id: "btn_canvas_reset"
+- scrollUntilVisible:
+    element:
+      id: "chip_unit_CMU_8"
+    direction: DOWN
+- tapOn:
+    id: "chip_unit_CMU_8"
+- scrollUntilVisible:
+    element:
+      id: "chip_rebar_OC_24"
+    direction: DOWN
+- tapOn:
+    id: "chip_rebar_OC_24"
+- tapOn:
+    id: "nav_SCHEDULE"
+- assertVisible:
+    id: "val_schedule_units"
+- assertVisible:
+    id: "val_schedule_grout"
+- takeScreenshot: "01-cmu-wall-grout-calc"

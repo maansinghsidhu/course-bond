@@ -1,0 +1,47 @@
+appId: com.northfield.coursebond
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "course_elevation_canvas"
+- scrollUntilVisible:
+    element:
+      id: "chip_unit_MODULAR_BRICK"
+    direction: DOWN
+- tapOn:
+    id: "chip_unit_MODULAR_BRICK"
+- scrollUntilVisible:
+    element:
+      id: "chip_bond_FLEMISH"
+    direction: DOWN
+- tapOn:
+    id: "chip_bond_FLEMISH"
+- scrollUntilVisible:
+    element:
+      id: "btn_add_opening"
+    direction: DOWN
+- tapOn:
+    id: "btn_add_opening"
+- assertVisible:
+    id: "chip_opening_DOOR"
+- tapOn:
+    id: "chip_opening_DOOR"
+- tapOn:
+    id: "input_opening_label"
+- inputText: "Loading Door"
+- hideKeyboard
+- tapOn:
+    id: "chip_bearing_8"
+- tapOn:
+    id: "btn_save_opening"
+- scrollUntilVisible:
+    element:
+      id: "course_elevation_canvas"
+    direction: UP
+- assertVisible:
+    id: "course_elevation_canvas"
+- tapOn:
+    id: "nav_SCHEDULE"
+- assertVisible:
+    id: "val_schedule_units"
+- takeScreenshot: "02-brick-opening-lintel-deduct"

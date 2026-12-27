@@ -22,6 +22,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -46,8 +47,8 @@ fun StudioScreen(
     onWallAction: (WallAction) -> Unit,
     onAppAction: (AppAction) -> Unit,
 ) {
-    var showAddOpening by remember { mutableStateOf(false) }
-    var showNewWall by remember { mutableStateOf(false) }
+    var showAddOpening by rememberSaveable { mutableStateOf(false) }
+    var showNewWall by rememberSaveable { mutableStateOf(false) }
 
     if (state.walls.isEmpty()) {
         EmptyStudioState(
@@ -130,7 +131,7 @@ fun StudioScreen(
 @Composable
 private fun EmptyStudioState(onCreateFirstWall: () -> Unit) {
     Column(
-        modifier = Modifier.fillMaxSize().padding(24.dp),
+        modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(24.dp),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,
     ) {

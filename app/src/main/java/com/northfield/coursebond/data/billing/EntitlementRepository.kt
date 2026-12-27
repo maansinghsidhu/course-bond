@@ -170,8 +170,20 @@ class EntitlementRepository(
             startConnection()
             return
         }
-        refreshEntitlements()
-        _state.update { it.copy(statusMessage = "Purchases refreshed from Google Play") }
+        BillingClientQueries.queryPurchases(billingClient, BillingClient.ProductType.SUBS) { subs ->
+            handlePurchases(subs, isSubs = true, isMixedUpdate = false)
+            BillingClientQueries.queryPurchases(billingClient, BillingClient.ProductType.INAPP) { inapp ->
+                handlePurchases(inapp, isSubs = false, isMixedUpdate = false)
+                val restored = (subs + inapp).any { it.purchaseState == Purchase.PurchaseState.PURCHASED }
+                val message =
+                    if (restored) {
+                        "Purchases restored from Google Play"
+                    } else {
+                        "No active Google Play purchases found"
+                    }
+                _state.update { it.copy(statusMessage = message) }
+            }
+        }
     }
 
     fun launchPurchase(
@@ -243,7 +255,7 @@ class EntitlementRepository(
             productDetailsMap[details.productId] = details
             val priceText =
                 details.subscriptionOfferDetails?.firstOrNull()?.pricingPhases
-                    ?.pricingPhaseList?.firstOrNull()?.formattedPrice
+                    ?.pricingPhaseList?.lastOrNull()?.formattedPrice
                     ?: details.oneTimePurchaseOfferDetails?.formattedPrice
             if (!priceText.isNullOrBlank()) updatedPrices[details.productId] = priceText
         }

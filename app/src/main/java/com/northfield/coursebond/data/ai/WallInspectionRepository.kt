@@ -12,6 +12,7 @@ import com.google.firebase.ai.type.content
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import java.io.ByteArrayOutputStream
 import kotlin.math.max
 
 class WallInspectionRepository(private val context: Context) {
@@ -117,8 +118,21 @@ class WallInspectionRepository(private val context: Context) {
         """.trimIndent()
 
     private fun decodeBoundedBitmap(uri: Uri): Bitmap? {
-        val bytes = context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-        val validBytes = bytes?.takeIf { it.isNotEmpty() && it.size <= 15 * 1024 * 1024 }
+        val maxBytes = 15 * 1024 * 1024
+        val validBytes =
+            context.contentResolver.openInputStream(uri)?.use { stream ->
+                val buffer = ByteArray(8192)
+                val out = ByteArrayOutputStream()
+                var total = 0
+                while (true) {
+                    val read = stream.read(buffer)
+                    if (read <= 0) break
+                    total += read
+                    if (total > maxBytes) return@use null
+                    out.write(buffer, 0, read)
+                }
+                out.toByteArray().takeIf { it.isNotEmpty() }
+            }
         return validBytes?.let { data ->
             val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             BitmapFactory.decodeByteArray(data, 0, data.size, bounds)

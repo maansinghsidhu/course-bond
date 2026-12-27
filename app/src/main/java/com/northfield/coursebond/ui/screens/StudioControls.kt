@@ -278,6 +278,7 @@ private fun OpeningsHeaderRow(
         Text(
             text = stringResource(R.string.label_openings_count, count),
             style = MaterialTheme.typography.titleMedium,
+            modifier = Modifier.weight(1f),
         )
         Button(
             onClick = onOpenAddOpening,

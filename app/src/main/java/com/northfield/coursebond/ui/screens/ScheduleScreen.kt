@@ -6,6 +6,8 @@ import android.content.Context
 import android.content.Intent
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -196,6 +198,7 @@ private fun ReinforcementScheduleCard(
     }
 }
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun YardOrderExportCard(
     onCopyText: () -> Unit,
@@ -209,22 +212,26 @@ private fun YardOrderExportCard(
     ) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(text = stringResource(R.string.schedule_export_title), style = MaterialTheme.typography.titleMedium)
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 OutlinedButton(
                     onClick = onCopyText,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_copy_yard_order"),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_copy_yard_order"),
                 ) {
                     Text(stringResource(R.string.action_copy_order))
                 }
                 OutlinedButton(
                     onClick = onShareCsv,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_export_csv"),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_export_csv"),
                 ) {
                     Text(stringResource(R.string.action_export_csv))
                 }
                 OutlinedButton(
                     onClick = onShareJson,
-                    modifier = Modifier.weight(1f).heightIn(min = 48.dp).testTag("btn_export_json"),
+                    modifier = Modifier.heightIn(min = 48.dp).testTag("btn_export_json"),
                 ) {
                     Text(stringResource(R.string.action_export_json))
                 }
