@@ -1,19 +1,26 @@
 package com.northfield.coursebond.ui.screens
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -21,6 +28,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
@@ -29,6 +37,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import com.northfield.coursebond.R
 import com.northfield.coursebond.domain.LintelType
 import com.northfield.coursebond.domain.MasonryUnitType
@@ -48,6 +58,54 @@ private data class OpeningFormState(
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
+private fun StudioDialogShell(
+    title: String,
+    onDismiss: () -> Unit,
+    confirmButton: @Composable () -> Unit,
+    dismissButton: @Composable () -> Unit,
+    body: @Composable () -> Unit,
+) {
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false),
+    ) {
+        Box(
+            modifier =
+                Modifier
+                    .fillMaxSize()
+                    .padding(16.dp)
+                    .semantics { testTagsAsResourceId = true },
+            contentAlignment = Alignment.Center,
+        ) {
+            Surface(
+                shape = RoundedCornerShape(24.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                tonalElevation = 6.dp,
+                modifier = Modifier.fillMaxWidth().widthIn(max = 520.dp).heightIn(max = 620.dp),
+            ) {
+                Column(
+                    modifier = Modifier.fillMaxWidth().padding(20.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Text(text = title, style = MaterialTheme.typography.headlineSmall)
+                    Box(modifier = Modifier.weight(1f, fill = false)) {
+                        body()
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.End,
+                    ) {
+                        dismissButton()
+                        Spacer(modifier = Modifier.widthIn(min = 8.dp))
+                        confirmButton()
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
 fun AddOpeningDialog(
     maxLengthFt: Double,
     maxHeightFt: Double,
@@ -56,15 +114,9 @@ fun AddOpeningDialog(
 ) {
     var form by remember { mutableStateOf(OpeningFormState()) }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = stringResource(R.string.dialog_add_opening_title),
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
-            )
-        },
-        text = { AddOpeningFormBody(form = form, onChange = { form = it }) },
+    StudioDialogShell(
+        title = stringResource(R.string.dialog_add_opening_title),
+        onDismiss = onDismiss,
         confirmButton = {
             Button(
                 onClick = {
@@ -99,7 +151,9 @@ fun AddOpeningDialog(
                 Text(stringResource(R.string.action_cancel))
             }
         },
-    )
+    ) {
+        AddOpeningFormBody(form = form, onChange = { form = it })
+    }
 }
 
 @OptIn(ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
@@ -204,7 +258,7 @@ private fun OpeningDimensionFields(
     }
 }
 
-@OptIn(ExperimentalComposeUiApi::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun NewWallDialog(
     onDismiss: () -> Unit,
@@ -214,54 +268,9 @@ fun NewWallDialog(
     var wallName by remember { mutableStateOf("") }
     var unitType by remember { mutableStateOf(MasonryUnitType.CMU_8) }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
-            Text(
-                text = stringResource(R.string.dialog_new_wall_title),
-                modifier = Modifier.semantics { testTagsAsResourceId = true },
-            )
-        },
-        text = {
-            Column(
-                modifier =
-                    Modifier
-                        .fillMaxWidth()
-                        .verticalScroll(rememberScrollState())
-                        .semantics { testTagsAsResourceId = true },
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                OutlinedTextField(
-                    value = projectName,
-                    onValueChange = { projectName = it },
-                    label = { Text(stringResource(R.string.field_project_name)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("input_new_project_name"),
-                )
-                OutlinedTextField(
-                    value = wallName,
-                    onValueChange = { wallName = it },
-                    label = { Text(stringResource(R.string.field_wall_name)) },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("input_new_wall_name"),
-                )
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                    listOf(
-                        MasonryUnitType.MODULAR_BRICK,
-                        MasonryUnitType.STANDARD_BRICK,
-                        MasonryUnitType.CMU_8,
-                        MasonryUnitType.CMU_12,
-                    ).forEach { unit ->
-                        FilterChip(
-                            selected = unitType == unit,
-                            onClick = { unitType = unit },
-                            label = { Text(unit.name.replace('_', ' ')) },
-                            modifier = Modifier.heightIn(min = 48.dp),
-                        )
-                    }
-                }
-            }
-        },
+    StudioDialogShell(
+        title = stringResource(R.string.dialog_new_wall_title),
+        onDismiss = onDismiss,
         confirmButton = {
             Button(
                 onClick = {
@@ -281,5 +290,40 @@ fun NewWallDialog(
                 Text(stringResource(R.string.action_cancel))
             }
         },
-    )
+    ) {
+        Column(
+            modifier = Modifier.fillMaxWidth().verticalScroll(rememberScrollState()),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
+            OutlinedTextField(
+                value = projectName,
+                onValueChange = { projectName = it },
+                label = { Text(stringResource(R.string.field_project_name)) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth().testTag("input_new_project_name"),
+            )
+            OutlinedTextField(
+                value = wallName,
+                onValueChange = { wallName = it },
+                label = { Text(stringResource(R.string.field_wall_name)) },
+                singleLine = true,
+                modifier = Modifier.fillMaxWidth().testTag("input_new_wall_name"),
+            )
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                listOf(
+                    MasonryUnitType.MODULAR_BRICK,
+                    MasonryUnitType.STANDARD_BRICK,
+                    MasonryUnitType.CMU_8,
+                    MasonryUnitType.CMU_12,
+                ).forEach { unit ->
+                    FilterChip(
+                        selected = unitType == unit,
+                        onClick = { unitType = unit },
+                        label = { Text(unit.name.replace('_', ' ')) },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    )
+                }
+            }
+        }
+    }
 }

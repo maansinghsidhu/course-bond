@@ -30,9 +30,12 @@ class CourseBondUiTest {
         composeRule.onNodeWithTag("btn_ruler_course_up").performClick()
 
         composeRule.onNodeWithTag("btn_add_opening").performScrollTo().performClick()
-        composeRule.onNodeWithTag("input_opening_label").assertIsDisplayed()
-        composeRule.onNodeWithTag("chip_opening_DOOR").performClick()
-        composeRule.onNodeWithTag("chip_bearing_8").performClick()
+        composeRule.waitUntil(timeoutMillis = 5_000) {
+            composeRule.onAllNodesWithTag("input_opening_label").fetchSemanticsNodes().isNotEmpty()
+        }
+        composeRule.onNodeWithTag("input_opening_label").performScrollTo().assertIsDisplayed()
+        composeRule.onNodeWithTag("chip_opening_DOOR").performScrollTo().performClick()
+        composeRule.onNodeWithTag("chip_bearing_8").performScrollTo().performClick()
         composeRule.onNodeWithTag("btn_save_opening").performClick()
 
         composeRule.onNodeWithTag("nav_SCHEDULE").performClick()

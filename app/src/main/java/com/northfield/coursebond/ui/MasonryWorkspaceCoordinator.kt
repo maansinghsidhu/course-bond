@@ -5,8 +5,6 @@ import android.appwidget.AppWidgetManager
 import android.content.ComponentName
 import android.net.Uri
 import androidx.glance.appwidget.updateAll
-import com.northfield.coursebond.widget.CourseBatchGlanceWidget
-import com.northfield.coursebond.widget.CourseBatchWidgetReceiver
 import com.northfield.coursebond.data.ai.WallAssessmentResult
 import com.northfield.coursebond.data.ai.WallInspectionRepository
 import com.northfield.coursebond.data.billing.EntitlementRepository
@@ -27,6 +25,8 @@ import com.northfield.coursebond.domain.OpeningKind
 import com.northfield.coursebond.domain.RebarGroutSpacing
 import com.northfield.coursebond.domain.WallOpening
 import com.northfield.coursebond.domain.WallSpecification
+import com.northfield.coursebond.widget.CourseBatchGlanceWidget
+import com.northfield.coursebond.widget.CourseBatchWidgetReceiver
 import kotlinx.coroutines.flow.first
 import java.io.File
 import java.util.UUID
