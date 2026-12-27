@@ -1,8 +1,12 @@
 package com.northfield.coursebond.ui
 
 import android.app.Application
+import android.appwidget.AppWidgetManager
+import android.content.ComponentName
 import android.net.Uri
 import androidx.glance.appwidget.updateAll
+import com.northfield.coursebond.widget.CourseBatchGlanceWidget
+import com.northfield.coursebond.widget.CourseBatchWidgetReceiver
 import com.northfield.coursebond.data.ai.WallAssessmentResult
 import com.northfield.coursebond.data.ai.WallInspectionRepository
 import com.northfield.coursebond.data.billing.EntitlementRepository
@@ -23,7 +27,6 @@ import com.northfield.coursebond.domain.OpeningKind
 import com.northfield.coursebond.domain.RebarGroutSpacing
 import com.northfield.coursebond.domain.WallOpening
 import com.northfield.coursebond.domain.WallSpecification
-import com.northfield.coursebond.widget.CourseBatchGlanceWidget
 import kotlinx.coroutines.flow.first
 import java.io.File
 import java.util.UUID
@@ -211,6 +214,12 @@ internal class MasonryWorkspaceCoordinator(private val app: Application) {
             summary = "${est.totalUnitsToOrder} $unitShort · ${est.premixed80LbBags} bags (80lb)",
             ratio = "Type ${spec.mortarType.code} · ${spec.mortarType.ratioDisplay}",
         )
-        runCatching { CourseBatchGlanceWidget().updateAll(app) }
+        runCatching {
+            val manager = AppWidgetManager.getInstance(app)
+            val ids = manager.getAppWidgetIds(ComponentName(app, CourseBatchWidgetReceiver::class.java))
+            if (ids.isNotEmpty()) {
+                CourseBatchGlanceWidget().updateAll(app)
+            }
+        }
     }
 }

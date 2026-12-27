@@ -132,6 +132,9 @@ ksp {
 
 tasks.withType<Test>().configureEach {
     maxHeapSize = "2048m"
+    testLogging {
+        exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+    }
     systemProperty(
         "robolectric.dependency.repo.url",
         "https://maven-central.storage-download.googleapis.com/maven2",
